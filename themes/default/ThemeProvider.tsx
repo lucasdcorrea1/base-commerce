@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { ThemeProvider as MUIThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import MuiButton from '@/components/Button';
 
 type Theme = 'dark' | 'light';
 
@@ -27,9 +28,9 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 	const muiTheme = createTheme({
 		palette: {
 			mode: theme,
-			background: {
-				default: '#ff00ee',
-			},
+			// background: {
+			// default: '#ff00ee',
+			// },
 		},
 
 		// Você pode expandir o tema com mais customizações aqui
@@ -40,6 +41,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 			<MUIThemeProvider theme={muiTheme}>
 				<CssBaseline />
 				{children}
+				<MuiButton onClick={toggleTheme}>Mudar tema</MuiButton>
 			</MUIThemeProvider>
 		</StoreThemeContext.Provider>
 	);
