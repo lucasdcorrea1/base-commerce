@@ -15,10 +15,10 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children }) => {
-	const [theme, setTheme] = useState<string>('revolution');
+	const [theme, setTheme] = useState<string>('default');
 
 	const toggleTheme = () => {
-		setTheme(currentTheme => (currentTheme === 'newage' ? 'revolution' : 'newage'));
+		setTheme(currentTheme => (currentTheme === 'default' ? 'newage' : 'default'));
 	};
 	const value = { theme, setTheme, toggleTheme };
 
