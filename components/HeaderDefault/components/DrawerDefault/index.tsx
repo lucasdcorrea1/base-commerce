@@ -2,13 +2,16 @@ import React from 'react';
 
 import { MuiDrawer, MuiPaper } from './style';
 import { Box } from '@mui/material';
+import MenuDefault from '../MenuDefault';
+import { Menu } from '@/contexts/Header/HeaderContext';
 
 type DrawerDefaultProps = {
 	open: boolean;
+	menu: Menu;
 	onClose: () => void;
 };
 
-const DrawerDefault = ({ open, onClose }: DrawerDefaultProps) => {
+const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 	return (
 		<MuiDrawer open={open} onClose={onClose} anchor="left">
 			<Box
@@ -25,7 +28,7 @@ const DrawerDefault = ({ open, onClose }: DrawerDefaultProps) => {
 				}}
 			>
 				{/* Seu conteúdo aqui */}
-				<MuiPaper />
+				<MenuDefault menu={menu}></MenuDefault>
 			</Box>
 		</MuiDrawer>
 	);

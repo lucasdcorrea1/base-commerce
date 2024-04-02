@@ -10,7 +10,6 @@ export const MuiContainer = styled(Container).attrs({ fixed: true })`
 
 export const MuiBox = styled(Box).attrs({ display: 'flex' })`
 	& {
-		width: 100%;
 		height: 60px;
 		align-items: center;
 	}

@@ -2,19 +2,19 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 
 // Interface para definir a estrutura dos dados do produto
 
-interface Menu {
+export interface Menu {
 	id: number;
 	item: Item[];
 }
 
-interface Item {
+export interface Item {
 	id: number;
 	itemName: string;
 	route: string;
-	subitem: SubItem[];
+	subitem: SubItem[] | null;
 }
 
-interface SubItem {
+export interface SubItem {
 	id: number;
 	itemName: string;
 	route: string;
@@ -72,12 +72,25 @@ export const HeaderProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 							id: 1,
 							itemName: 'Início',
 							route: '/',
+							subitem: null,
+						},
+						{
+							id: 2,
+							itemName: 'Produtos',
+							route: '/products',
 							subitem: [
 								{
 									id: 1,
-									itemName: 'Teste',
+									itemName: 'Categorias',
 									route: '/',
-									subitem: null,
+									subitem: [
+										{
+											id: 1,
+											itemName: 'Categorias',
+											route: '/',
+											subitem: [],
+										},
+									],
 								},
 							],
 						},
