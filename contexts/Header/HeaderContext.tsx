@@ -77,22 +77,34 @@ export const HeaderProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 						{
 							id: 2,
 							itemName: 'Produtos',
-							route: '/products',
+							route: '',
 							subitem: [
 								{
 									id: 1,
 									itemName: 'Categorias',
-									route: '/',
+									route: '',
 									subitem: [
 										{
 											id: 1,
-											itemName: 'Categorias',
-											route: '/',
+											itemName: 'Colete',
+											route: '/product',
 											subitem: [],
 										},
 									],
 								},
+								{
+									id: 2,
+									itemName: 'Best Seller',
+									route: '/product',
+									subitem: [],
+								},
 							],
+						},
+						{
+							id: 3,
+							itemName: 'Política',
+							route: '/',
+							subitem: null,
 						},
 					],
 				},

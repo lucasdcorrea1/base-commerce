@@ -7,15 +7,12 @@ export const MuiContainer = styled(Container).attrs({ fixed: true })`
 	display: flex;
 `;
 
-
-
 export const MuiGrid = styled(Grid).attrs({ display: 'flex' })`
 	& {
 		height: 60px;
 		align-items: center;
 	}
 `;
-
 
 export const MuiButton = styled(IconButton)`
 	& {

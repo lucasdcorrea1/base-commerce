@@ -1,7 +1,7 @@
 // themes/newage/ProductProvider.tsx
 
 import React, { ReactNode } from 'react';
-import { StoreThemeProvider } from '../ThemeProvider';
+import { StoreThemeProvider } from './ThemeProvider';
 import ProductIndex from '../Product/ProductIndex';
 StoreThemeProvider;
 

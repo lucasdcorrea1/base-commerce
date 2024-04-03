@@ -1,7 +1,7 @@
 // themes/newage/HomeProvider.tsx
 
 import React, { ReactNode } from 'react';
-import { StoreThemeProvider } from '../ThemeProvider';
+import { StoreThemeProvider } from './ThemeProvider';
 import HomeIndex from '../Home/HomeIndex';
 
 StoreThemeProvider;

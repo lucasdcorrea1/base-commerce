@@ -39,7 +39,7 @@ const MenuDefault = ({ menu }: MenuDefaultProps) => {
 	};
 	return (
 		<>
-			<List component="nav" sx={{ display: 'flex', flexDirection: isLargeScreen ? 'row' : 'column' }}>
+			<List component="nav" sx={{ margin: 0, width: '100%', display: 'flex', flexDirection: isLargeScreen ? 'row' : 'column' }}>
 				{menu.item.map((menuItem: any) => (
 					<ListItem key={menuItem.id} disablePadding>
 						<Button aria-controls="simple-menu" aria-haspopup="true" onClick={e => handleClick(e, menuItem)}>
