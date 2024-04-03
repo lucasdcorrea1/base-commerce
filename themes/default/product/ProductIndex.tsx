@@ -1,19 +1,16 @@
 import { useProductContext } from '@/contexts/ProductContext';
 import React from 'react';
-import { MyProductList, MyButton, AnimatedImage } from './ProductStyle';
+import { AnimatedImage } from './ProductStyle';
 
 const ProductIndex = () => {
-	const { products } = useProductContext();
-
 	return (
 		<>
-
-			{/* <AnimatedImage
+			<AnimatedImage
 				alt="banana"
 				width={200}
 				height={200}
 				src="https://www.imagensempng.com.br/wp-content/uploads/2022/03/9721-1.png"
-			></AnimatedImage> */}
+			></AnimatedImage>
 
 			{/* new age */}
 			{/* <MyButton>butom</MyButton> */}
