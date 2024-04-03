@@ -1,5 +1,4 @@
-import ProductList from '@/components/ProductList';
-import { Badge, Box, Container, IconButton } from '@mui/material';
+import { Badge, Box, Container, Grid, IconButton } from '@mui/material';
 import styled from 'styled-components';
 
 export const MuiContainer = styled(Container).attrs({ fixed: true })`
@@ -8,12 +7,15 @@ export const MuiContainer = styled(Container).attrs({ fixed: true })`
 	display: flex;
 `;
 
-export const MuiBox = styled(Box).attrs({ display: 'flex' })`
+
+
+export const MuiGrid = styled(Grid).attrs({ display: 'flex' })`
 	& {
 		height: 60px;
 		align-items: center;
 	}
 `;
+
 
 export const MuiButton = styled(IconButton)`
 	& {
