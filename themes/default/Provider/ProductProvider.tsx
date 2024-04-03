@@ -2,7 +2,7 @@
 
 import React, { ReactNode } from 'react';
 import { StoreThemeProvider } from '../ThemeProvider';
-import ProductIndex from './ProductIndex';
+import ProductIndex from '../Product/ProductIndex';
 StoreThemeProvider;
 
 interface ProductProviderProps {

@@ -6,7 +6,7 @@ const HomeIndex = () => {
 
 	return (
 		<>
-
+	home
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}

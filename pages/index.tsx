@@ -16,7 +16,7 @@ const HomePage: React.FC = () => {
 	useEffect(() => {
 		const getProductProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/product/ProductProvider.tsx`);
+				const module = await import(`@/themes/${theme}/Provider/HomeProvider.tsx`);
 				setProductProviderComponent(() => module.default);
 				// setProductProviderComponent(() => ProductProvider);
 			} catch (error) {

@@ -1,20 +1,21 @@
-// themes/newage/ProductProvider.tsx
+// themes/newage/HomeProvider.tsx
 
 import React, { ReactNode } from 'react';
 import { StoreThemeProvider } from '../ThemeProvider';
-import ProductIndex from './ProductIndex';
+import HomeIndex from '../Home/HomeIndex';
+
 StoreThemeProvider;
 
-interface ProductProviderProps {
+interface HomeProviderProps {
 	// children?: ReactNode; // Aqui você define que pode receber children...
 }
 
-const ProductProvider: React.FC<ProductProviderProps> = () => {
+const HomeProvider: React.FC<HomeProviderProps> = () => {
 	return (
 		<StoreThemeProvider>
-			<ProductIndex />
+			<HomeIndex />
 		</StoreThemeProvider>
 	);
 };
 
-export default ProductProvider;
+export default HomeProvider;
