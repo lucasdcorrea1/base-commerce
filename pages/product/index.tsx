@@ -35,10 +35,9 @@ const ProductPage: React.FC = () => {
 	return (
 		<ProductProvider>
 			<ProductProviderComponent />
-			<Button variant="contained" onClick={toggleTheme}>
-				{' '}
+			{/* <Button variant="contained" onClick={toggleTheme}>
 				alterar tema
-			</Button>
+			</Button> */}
 		</ProductProvider>
 	);
 };
