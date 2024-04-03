@@ -3,6 +3,7 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { ThemeProvider as MUIThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import MuiButton from '@/components/Button';
+import Header from './Header';
 
 type Theme = 'dark' | 'light';
 
@@ -39,6 +40,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 	return (
 		<StoreThemeContext.Provider value={{ theme, toggleTheme }}>
 			<MUIThemeProvider theme={muiTheme}>
+			<Header />
 				<CssBaseline />
 				{children}
 				<MuiButton onClick={toggleTheme}>Mudar tema</MuiButton>
