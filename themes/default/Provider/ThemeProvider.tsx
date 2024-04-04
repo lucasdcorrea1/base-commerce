@@ -4,6 +4,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Header from '../Header';
 import { Public_Sans } from 'next/font/google';
+import MarqueeText from '@/components/ScrollingBanner';
 
 const publicaSans = Public_Sans({
 	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -110,6 +111,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 			<ThemeProvider theme={theme}>
 				{/* <PageTransition> */}
 				<CssBaseline enableColorScheme={true} />
+				<MarqueeText />
 				<Header />
 				{children}
 				{/* </PageTransition> */}
