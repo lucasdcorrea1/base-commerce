@@ -11,6 +11,8 @@ const HomeIndex = () => {
 			<ServiceList />
 
 			<ProductList title="Promoção Verão 2022" />
+			<ProductList title="Black Friday" />
+
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}

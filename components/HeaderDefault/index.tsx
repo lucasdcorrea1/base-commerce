@@ -23,7 +23,7 @@ const Header = () => {
 
 	return (
 		<>
-			<MuiContainer>
+			<MuiContainer fixed>
 				{isLargeScreen ? (
 					<MuiGrid container>
 						<MuiGrid item xs={1}>

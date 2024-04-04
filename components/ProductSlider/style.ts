@@ -1,14 +1,14 @@
 import { Button, Typography } from '@mui/material';
-import styled from 'styled-components';
 import MuiContainer from '../shared/MuiContainer';
+import { styled } from '@mui/material/styles';
 
-export const MuiTypography = styled(Typography).attrs({ variant: 'h5', fontWeight: '900' })`
+export const MuiTypography = styled(Typography)`
 	padding: 12px 0;
 	display: flex;
 	justify-content: space-between;
 `;
 
-export const MuiButton = styled(Button).attrs({ variant: 'text' })`
+export const MuiButton = styled(Button)`
 	&& {
 		color: black;
 		text-transform: none;

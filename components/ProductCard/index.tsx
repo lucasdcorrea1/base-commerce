@@ -19,11 +19,17 @@ const ProductCard = ({ title, price, imgUrl, rating }: ProductCardProps) => {
 					<MuiImage src={imgUrl} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
 
-				<TitleProduct>{title}</TitleProduct>
+				<TitleProduct variant="subtitle2" gutterBottom>
+					{title}
+				</TitleProduct>
 
-				<PriceProduct>{price}</PriceProduct>
-				<MuiRatting value={rating} />
-				<MuiButton>Adicionar no Carrinho</MuiButton>
+				<PriceProduct variant="subtitle1" gutterBottom fontWeight="bold">
+					{price}
+				</PriceProduct>
+				<MuiRatting value={rating} precision={0.5} />
+				<MuiButton variant="outlined" disableElevation>
+					Adicionar no Carrinho
+				</MuiButton>
 			</MuiPaper>
 		</MuiContainerShared>
 	);

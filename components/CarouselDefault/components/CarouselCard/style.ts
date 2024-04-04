@@ -1,10 +1,8 @@
 import { Box, Paper, Typography } from '@mui/material';
 import Image from 'next/image';
-import styled from 'styled-components';
+import { styled } from '@mui/material/styles';
 
-export const MuiPaper = styled(Paper).attrs(props => ({
-	...props,
-}))`
+export const MuiPaper = styled(Paper)`
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -14,9 +12,9 @@ export const MuiPaper = styled(Paper).attrs(props => ({
 	position: relative;
 `;
 
-export const TitleCarousel = styled(Typography).attrs({ variant: 'h4', gutterBottom: true })``;
+export const TitleCarousel = styled(Typography)``;
 
-export const DescriptionCarousel = styled(Typography).attrs({ variant: 'subtitle1', gutterBottom: true })`
+export const DescriptionCarousel = styled(Typography)`
 	text-align: center;
 `;
 

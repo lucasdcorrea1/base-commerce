@@ -99,7 +99,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 	};
 	return (
 		<MuiDrawer open={open} onClose={onClose} anchor="left">
-			<MuiContainer>
+			<MuiContainer fixed>
 				<MuiIconButton onClick={onClose}>
 					<Close />
 				</MuiIconButton>
@@ -131,14 +131,14 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 						</MenuItem>
 					))}
 			</Menu>
-			<MuiContainerFooter>
-				<MuiContainerDarkMode>
+			<MuiContainerFooter fixed>
+				<MuiContainerDarkMode fixed>
 					<MuiPaper variant="outlined">
 						Modo noturno
 						<MaterialUISwitch checked={toggle} theme={theme} onChange={handleChangeToggle} />
 					</MuiPaper>
 				</MuiContainerDarkMode>
-				<MuiTypographyFooter onClick={handleCreatedBy}>
+				<MuiTypographyFooter variant="inherit" onClick={handleCreatedBy}>
 					Desenvolvido com ❤ <br /> por Codecrafterrs
 				</MuiTypographyFooter>
 			</MuiContainerFooter>

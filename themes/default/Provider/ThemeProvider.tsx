@@ -60,6 +60,15 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 			},
 			// Definições adicionais para h3, h4, body1, body2, etc., conforme necessário
 		},
+		breakpoints: {
+			values: {
+				xs: 0,
+				sm: 600,
+				md: 960,
+				lg: 1280,
+				xl: 1920,
+			},
+		},
 	});
 
 	const darkTheme = createTheme({

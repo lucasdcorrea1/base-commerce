@@ -1,10 +1,8 @@
 import { Box, Button, Paper, Rating, Typography } from '@mui/material';
 import Image from 'next/image';
-import styled, { css } from 'styled-components';
+import { styled } from '@mui/material/styles';
 
-export const MuiPaper = styled(Paper).attrs(props => ({
-	...props,
-}))`
+export const MuiPaper = styled(Paper)`
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -14,23 +12,23 @@ export const MuiPaper = styled(Paper).attrs(props => ({
 	position: relative;
 `;
 
-export const TitleProduct = styled(Typography).attrs({ variant: 'subtitle2', gutterBottom: true })``;
+export const TitleProduct = styled(Typography)``;
 
-export const PriceProduct = styled(Typography).attrs({ variant: 'subtitle1', gutterBottom: true, fontWeight: 'bold' })``;
+export const PriceProduct = styled(Typography)``;
 
-export const MuiRatting = styled(Rating).attrs({ precision: 0.5 })``;
+export const MuiRatting = styled(Rating)``;
 
-export const MuiButton = styled(Button).attrs({ variant: 'outlined', disableElevation: true })`
+export const MuiButton = styled(Button)`
 	&& {
-		color: #2b3445;
-		border-color: #2b3445;
+		color: ${({ theme }) => theme.palette.primary.dark};
+		border-color: ${({ theme }) => theme.palette.primary.dark};
 		margin: 16px;
 		border-radius: 24px;
 	}
-`;
 
-export const DescriptionCarousel = styled(Typography).attrs({ variant: 'subtitle1', gutterBottom: true })`
-	text-align: center;
+	${({ theme }) => theme.breakpoints.up('md')} {
+		font-size: 12px;
+	}
 `;
 
 export const MuiContainer = styled(Box)`

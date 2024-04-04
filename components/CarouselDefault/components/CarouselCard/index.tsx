@@ -41,9 +41,13 @@ const CarouselCard = ({
 				p: 4,
 			}}
 		>
-			{title && <TitleCarousel color={textColor ? textColor : 'white'}>{title}</TitleCarousel>}
+			{title && (
+				<TitleCarousel variant="h4" gutterBottom color={textColor ? textColor : 'white'}>
+					{title}
+				</TitleCarousel>
+			)}
 			{description && (
-				<DescriptionCarousel theme={theme} color={textColor ? textColor : 'white'}>
+				<DescriptionCarousel variant="subtitle1" gutterBottom theme={theme} color={textColor ? textColor : 'white'}>
 					{description}
 				</DescriptionCarousel>
 			)}

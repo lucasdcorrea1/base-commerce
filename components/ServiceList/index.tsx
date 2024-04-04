@@ -6,7 +6,7 @@ import { LocalShippingOutlined, PaymentOutlined, SecurityOutlined, ShoppingBag, 
 const ServiceList = () => {
 	return (
 		<MuiContainer>
-			<MuiPaper>
+			<MuiPaper elevation={0}>
 				<MuiGrid container>
 					<MuiGrid item xs={12} md={6} lg={3}>
 						<MuiBox>

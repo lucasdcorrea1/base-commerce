@@ -17,12 +17,12 @@ const ProductSlider = ({ title }: ProductSliderProps) => {
 		desktop: {
 			breakpoint: { max: 3000, min: 1024 },
 			items: 4,
-			slidesToSlide: 8,
+			slidesToSlide: 1,
 		},
 		tablet: {
 			breakpoint: { max: 1024, min: 464 },
 			items: 2,
-			slidesToSlide: 2,
+			slidesToSlide: 1,
 		},
 		mobile: {
 			breakpoint: { max: 464, min: 0 },
@@ -93,9 +93,9 @@ const ProductSlider = ({ title }: ProductSliderProps) => {
 	return (
 		<MuiContainerBody>
 			<MuiContainerPadding>
-				<MuiTypography>
+				<MuiTypography variant="h5" fontWeight={900}>
 					{title}
-					<MuiButton>
+					<MuiButton variant="text">
 						Ver tudo
 						<KeyboardArrowRight fontSize="small" />
 					</MuiButton>
