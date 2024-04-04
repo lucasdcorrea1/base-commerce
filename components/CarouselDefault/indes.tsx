@@ -48,7 +48,7 @@ const Carousel = () => {
 				backgroundPositionY="top"
 			/>
 			<CarouselCard
-				imgUrl="/assets/images/banners/nike_02.jpeg"
+				imgUrl="/assets/images/banners/nike_02.2.jpeg"
 				imgBackground={true}
 				backgroundPositionX="start"
 				backgroundPositionY="bottom"
