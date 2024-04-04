@@ -4,8 +4,6 @@ import React, { ReactNode } from 'react';
 import { StoreThemeProvider } from './ThemeProvider';
 import HomeIndex from '../Home/HomeIndex';
 
-StoreThemeProvider;
-
 interface HomeProviderProps {
 	// children?: ReactNode; // Aqui você define que pode receber children...
 }

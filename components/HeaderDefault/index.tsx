@@ -7,7 +7,7 @@ import DrawerDefault from './components/DrawerDefault';
 import { useHeaderContext } from '@/contexts/Header/HeaderContext';
 import MenuDefault from './components/MenuDefault';
 import { useTheme } from '@mui/material/styles';
-import {  useMediaQuery } from '@mui/material';
+import { useMediaQuery } from '@mui/material';
 
 const Header = () => {
 	const { headers } = useHeaderContext();
@@ -18,7 +18,7 @@ const Header = () => {
 
 	const openDrawer = () => setDrawer(true);
 	const handleCloseDrawer = () => {
-		setDrawer(false)
+		setDrawer(false);
 	};
 
 	return (
@@ -27,7 +27,7 @@ const Header = () => {
 				{isLargeScreen ? (
 					<MuiGrid container>
 						<MuiGrid item xs={1}>
-							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg"/>
+							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
 						<MuiGrid item xs={6} justifyContent="start">
 							<MenuDefault menu={headers.menu} />
@@ -44,31 +44,30 @@ const Header = () => {
 						</MuiGrid>
 					</MuiGrid>
 				) : (
-						<MuiGrid container>
-							<MuiGrid item xs={5}>
-								<MuiButton onClick={openDrawer}>
-									<Menu fontSize="medium" />
-								</MuiButton>
-								<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={headers.menu} />
-							</MuiGrid>
-							<MuiGrid item xs={2} justifyContent="center">
-								<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg"/>
-							</MuiGrid>
-							<MuiGrid item xs={5} justifyContent="end">
-								<MuiButton>
-									<SearchOutlined fontSize="medium" />
-								</MuiButton>
-								<MuiButton>
-									<PersonOutline fontSize="medium" />
-								</MuiButton>
-								<MuiButton>
-									<MuiBadge badgeContent={4} color="primary">
-										<ShoppingBagOutlinedIcon fontSize="medium" />
-									</MuiBadge>
-								</MuiButton>
-							</MuiGrid>
+					<MuiGrid container>
+						<MuiGrid item xs={5}>
+							<MuiButton onClick={openDrawer}>
+								<Menu fontSize="medium" />
+							</MuiButton>
+							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={headers.menu} />
 						</MuiGrid>
-						
+						<MuiGrid item xs={2} justifyContent="center">
+							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
+						</MuiGrid>
+						<MuiGrid item xs={5} justifyContent="end">
+							<MuiButton>
+								<SearchOutlined fontSize="medium" />
+							</MuiButton>
+							<MuiButton>
+								<PersonOutline fontSize="medium" />
+							</MuiButton>
+							<MuiButton>
+								<MuiBadge badgeContent={4} color="primary">
+									<ShoppingBagOutlinedIcon fontSize="medium" />
+								</MuiBadge>
+							</MuiButton>
+						</MuiGrid>
+					</MuiGrid>
 				)}
 			</MuiContainer>
 		</>

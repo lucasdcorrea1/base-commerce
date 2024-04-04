@@ -25,7 +25,7 @@ export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children 
 	return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
-export const useTheme = () => {
+export const useThemeContext = () => {
 	const context = useContext(ThemeContext);
 	if (!context) {
 		throw new Error('useTheme must be used within a ThemeProvider');

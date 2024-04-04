@@ -1,12 +1,12 @@
 import { useProductContext } from '@/contexts/ProductContext';
 import React from 'react';
 import { MyProductList, MyButton, AnimatedImage } from './ProductStyle';
+import MyCarouselComponent from '@/components/CarouselDefault/indes';
 
 const HomeIndex = () => {
-
 	return (
 		<>
-	home
+			<MyCarouselComponent />
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}

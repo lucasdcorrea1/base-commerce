@@ -1,10 +1,15 @@
-// themes/florzinha-1/ThemeProvider.tsx
+// themes/default/ThemeProvider.tsx
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import MuiButton from '@/components/Button';
 import Header from '../Header';
-// import { MuiThemeProvider } from '@mui/system';
+import { Public_Sans } from 'next/font/google';
+
+const publicaSans = Public_Sans({
+	weight: ['300', '400'],
+	style: ['normal', 'italic'],
+	subsets: ['latin'],
+});
 
 type Theme = 'dark' | 'light';
 
@@ -44,18 +49,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 			},
 		},
 		typography: {
-			fontFamily: [
-				'-apple-system',
-				'BlinkMacSystemFont',
-				'"Segoe UI"',
-				'Roboto',
-				'"Helvetica Neue"',
-				'Arial',
-				'sans-serif',
-				'"Apple Color Emoji"',
-				'"Segoe UI Emoji"',
-				'"Segoe UI Symbol"',
-			].join(','),
+			fontFamily: publicaSans.style.fontFamily,
 			h1: {
 				fontSize: '2.25rem',
 				fontWeight: 500,
@@ -116,9 +110,11 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 	return (
 		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme }}>
 			<ThemeProvider theme={theme}>
+				{/* <PageTransition> */}
 				<CssBaseline enableColorScheme={true} />
 				<Header />
 				{children}
+				{/* </PageTransition> */}
 			</ThemeProvider>
 		</StoreThemeContext.Provider>
 	);

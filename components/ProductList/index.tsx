@@ -9,6 +9,7 @@ type ProductProps = {
 	id: number;
 	price: number;
 };
+
 const ProductList = (props: ProductListProps) => {
 	return (
 		<div>

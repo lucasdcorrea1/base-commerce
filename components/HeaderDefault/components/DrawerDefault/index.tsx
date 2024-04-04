@@ -24,7 +24,6 @@ import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import { Typography, useTheme } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Close } from '@mui/icons-material';
-import { useTheme as useThemeContexts } from '@/contexts/ThemeContexts';
 import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
 
 type DrawerDefaultProps = {
@@ -43,7 +42,7 @@ const DrawerMenuItem = ({ item, level = 0 }: any) => {
 
 	const handleItemClick = (route: string) => {
 		if (!item.subitem || item.subitem.length === 0) {
-			router.push(route);
+			router.push(route, undefined, { shallow: true });
 		}
 	};
 

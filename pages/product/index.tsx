@@ -3,11 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { ProductProvider } from '@/contexts/ProductContext';
-import { useTheme } from '@/contexts/ThemeContexts';
+import { useThemeContext } from '@/contexts/ThemeContexts';
 import { Button } from '@mui/material';
 
 const ProductPage: React.FC = () => {
-	const { toggleTheme } = useTheme();
+	const { toggleTheme } = useThemeContext();
 	const context = React.useContext(ThemeContext);
 	const theme = context?.theme;
 
@@ -28,18 +28,11 @@ const ProductPage: React.FC = () => {
 		getProductProvider();
 	}, [theme]);
 
-	if (!ProductProviderComponent) {
-		return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	}
+	// if (!ProductProviderComponent) {
+	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
+	// }
 	// Renderiza o componente dinâmico com suporte para children
-	return (
-		<ProductProvider>
-			<ProductProviderComponent />
-			{/* <Button variant="contained" onClick={toggleTheme}>
-				alterar tema
-			</Button> */}
-		</ProductProvider>
-	);
+	return <ProductProvider>{ProductProviderComponent && <ProductProviderComponent />}</ProductProvider>;
 };
 
 export default ProductPage;

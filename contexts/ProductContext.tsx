@@ -1,3 +1,4 @@
+// /context/ProductContext.tsx
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 // Interface para definir a estrutura dos dados do produto
@@ -34,7 +35,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 				{ id: 3, name: 'Produto 3', price: 30 },
 			]);
 			setLoading(false);
-		}, 1000);
+		}, 10000);
 	};
 
 	useEffect(() => {

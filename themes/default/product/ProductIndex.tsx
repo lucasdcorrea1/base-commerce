@@ -11,10 +11,6 @@ const ProductIndex = () => {
 				height={200}
 				src="https://www.imagensempng.com.br/wp-content/uploads/2022/03/9721-1.png"
 			></AnimatedImage>
-
-			{/* new age */}
-			{/* <MyButton>butom</MyButton> */}
-			{/* <MyProductList products={products} /> */}
 		</>
 	);
 };
