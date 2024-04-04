@@ -1,0 +1,96 @@
+import React from 'react';
+import MultiCarousel from 'react-multi-carousel';
+
+import CarouselCard from './components/ProductCard';
+
+import 'react-multi-carousel/lib/styles.css';
+import { MuiButton, MuiContainerPadding, MuiTypography } from './style';
+import MuiContainer from '../shared/MuiContainer';
+
+import { KeyboardArrowRight } from '@mui/icons-material';
+
+type ProductSliderProps = {
+	title?: string;
+};
+
+const ProductSlider = ({ title }: ProductSliderProps) => {
+	const responsive = {
+		desktop: {
+			breakpoint: { max: 3000, min: 1024 },
+			items: 4,
+			slidesToSlide: 8,
+		},
+		tablet: {
+			breakpoint: { max: 1024, min: 464 },
+			items: 2,
+			slidesToSlide: 2,
+		},
+		mobile: {
+			breakpoint: { max: 464, min: 0 },
+			items: 1,
+			slidesToSlide: 1,
+		},
+	};
+
+	const products = [
+		{
+			imgUrl:
+				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
+			title: 'Camiseta preta e branca',
+			price: 'R$ 99,99',
+			rating: 3.5,
+		},
+		{
+			imgUrl:
+				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
+			title: 'Camiseta aconchegante verde',
+			price: 'R$ 299,99',
+			rating: 4.5,
+		},
+		{
+			imgUrl:
+				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
+			title: 'Roupa Amarela Casual',
+			price: 'R$ 59,99',
+			rating: 4.5,
+		},
+		{
+			imgUrl:
+				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
+			title: 'Calça Jeans',
+			price: 'R$ 119,99',
+			rating: 4.5,
+		},
+	];
+
+	return (
+		<>
+			<MuiContainerPadding>
+				<MuiTypography>
+					{title}
+					<MuiButton>
+						Ver tudo
+						<KeyboardArrowRight fontSize="small" />
+					</MuiButton>
+				</MuiTypography>
+			</MuiContainerPadding>
+			<MultiCarousel
+				arrows={true}
+				swipeable={true}
+				draggable={true}
+				responsive={responsive}
+				ssr={true}
+				infinite={true}
+				autoPlay={false}
+				keyBoardControl={true}
+				transitionDuration={1500}
+			>
+				{products.map(product => (
+					<CarouselCard imgUrl={product.imgUrl} title={product.title} price={product.price} rating={product.rating} />
+				))}
+			</MultiCarousel>
+		</>
+	);
+};
+
+export default ProductSlider;

@@ -1,0 +1,10 @@
+import { Container } from '@mui/material';
+import styled from 'styled-components';
+
+const MuiContainer = styled(Container)`
+	&& {
+		padding: 16px;
+	}
+`;
+
+export default MuiContainer;

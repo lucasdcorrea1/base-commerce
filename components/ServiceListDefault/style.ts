@@ -2,7 +2,7 @@ import { Box, Grid, Paper } from '@mui/material';
 import styled from 'styled-components';
 
 export const MuiPaper = styled(Paper).attrs({ elevation: 0 })`
-	margin: 16px;
+	/* margin: 16px; */
 	padding: 16px 0;
 `;
 
