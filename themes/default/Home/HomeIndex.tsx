@@ -1,12 +1,12 @@
-import { useProductContext } from '@/contexts/ProductContext';
 import React from 'react';
-import { MyProductList, MyButton, AnimatedImage } from './ProductStyle';
 import MyCarouselComponent from '@/components/CarouselDefault/indes';
+import ServiceList from '@/components/ServiceListDefault/indes';
 
 const HomeIndex = () => {
 	return (
 		<>
 			<MyCarouselComponent />
+			<ServiceList />
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}
