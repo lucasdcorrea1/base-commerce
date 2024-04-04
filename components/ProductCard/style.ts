@@ -20,8 +20,9 @@ export const MuiRatting = styled(Rating)``;
 
 export const MuiButton = styled(Button)`
 	&& {
-		color: ${({ theme }) => theme.palette.primary.dark};
-		border-color: ${({ theme }) => theme.palette.primary.dark};
+		color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.dark)};
+
+		border-color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.dark)};
 		margin: 16px;
 		border-radius: 24px;
 	}

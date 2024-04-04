@@ -25,7 +25,8 @@ export const BoxService = styled(Box)`
 export const MuiGrid = styled(Grid)``;
 
 export const ServiceTitle = styled('p')`
-	color: #2b3445;
+	color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : '#2b3445')};
+
 	font-weight: 100;
 	margin: 0;
 	font-size: 18px;
@@ -38,7 +39,7 @@ export const ServiceTitle = styled('p')`
 export const ServiceDescription = styled('p')`
 	font-weight: 100;
 	font-size: 14px;
-	color: #7d879c;
+	color: ${({ theme }) => (theme.palette.mode === 'dark' ? '#cbcbcb' : '#7d879c')};
 	margin: 0;
 	padding: 0;
 	display: flex;

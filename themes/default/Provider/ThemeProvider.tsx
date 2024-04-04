@@ -89,18 +89,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 			},
 		},
 		typography: {
-			fontFamily: [
-				'-apple-system',
-				'BlinkMacSystemFont',
-				'"Segoe UI"',
-				'Roboto',
-				'"Helvetica Neue"',
-				'Arial',
-				'sans-serif',
-				'"Apple Color Emoji"',
-				'"Segoe UI Emoji"',
-				'"Segoe UI Symbol"',
-			].join(','),
+			fontFamily: publicaSans.style.fontFamily,
 			h1: {
 				fontSize: '2.25rem',
 				fontWeight: 500,
