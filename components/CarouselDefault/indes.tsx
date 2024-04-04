@@ -12,8 +12,8 @@ const MyCarouselComponent = () => {
 		},
 		tablet: {
 			breakpoint: { max: 1024, min: 464 },
-			items: 2,
-			slidesToSlide: 2,
+			items: 1,
+			slidesToSlide: 1,
 		},
 		mobile: {
 			breakpoint: { max: 464, min: 0 },
@@ -49,13 +49,8 @@ const MyCarouselComponent = () => {
 				buttonLink="#"
 				buttonText="Comprar agora"
 			/>
-			<CarouselCard
-				title="Coleção Nike"
-				description="Frete grátis para compras acima de R$399,90"
-				textColor="black"
-				imgUrl="/assets/images/products/nike-black.png"
-			/>
-			<CarouselCard textColor="black" imgUrl="/assets/images/products/furniture-1.jpg" imgBackground={true} />
+			<CarouselCard imgUrl="/assets/images/banners/nike_02.jpeg" imgBackground={true} imgPosition="start" />
+			<CarouselCard textColor="black" imgUrl="/assets/images/banners/nike_01.jpeg" imgPosition="start" imgBackground={true} />
 		</Carousel>
 	);
 };

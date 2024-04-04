@@ -9,12 +9,13 @@ type CarouselCardProps = {
 	description?: string;
 	imgUrl: string;
 	imgBackground?: boolean;
+	imgPosition?: 'start' | 'center' | 'end';
 	textColor?: 'black' | 'white';
 	buttonLink?: string;
 	buttonText?: string;
 };
 
-const CarouselCard = ({ title, description, imgUrl, imgBackground, textColor, buttonLink, buttonText }: CarouselCardProps) => {
+const CarouselCard = ({ title, description, imgUrl, imgBackground, imgPosition, textColor, buttonLink, buttonText }: CarouselCardProps) => {
 	const theme = useTheme();
 
 	return (
@@ -22,7 +23,7 @@ const CarouselCard = ({ title, description, imgUrl, imgBackground, textColor, bu
 			sx={{
 				backgroundImage: imgBackground ? `url(${imgUrl})` : undefined,
 				backgroundSize: imgBackground ? 'cover' : undefined,
-				backgroundPosition: imgBackground ? 'center' : undefined,
+				backgroundPosition: imgBackground ? (imgPosition ? imgPosition : 'center') : undefined,
 				backgroundRepeat: imgBackground ? 'no-repeat' : undefined,
 				color: theme.palette.common.white,
 				p: 4,

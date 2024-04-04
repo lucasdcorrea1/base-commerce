@@ -1,4 +1,4 @@
-import { Badge, Box, Container, Grid, IconButton } from '@mui/material';
+import { Badge, Container, Grid, IconButton } from '@mui/material';
 import styled from 'styled-components';
 
 export const MuiContainer = styled(Container).attrs({ fixed: true })`
