@@ -1,8 +1,7 @@
 import React from 'react';
 import 'react-multi-carousel/lib/styles.css';
-import { MuiGrid, BoxService, MuiBox, MuiPaper, ServiceDescription, ServiceTitle } from './style';
+import { MuiGrid, BoxService, MuiBox, MuiPaper, ServiceDescription, ServiceTitle, MuiContainer } from './style';
 import { LocalShippingOutlined, PaymentOutlined, SecurityOutlined, ShoppingBag, ShoppingBagOutlined, WhatsApp } from '@mui/icons-material';
-import MuiContainer from '../shared/MuiContainer';
 
 const ServiceList = () => {
 	return (

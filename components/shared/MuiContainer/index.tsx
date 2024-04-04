@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 const MuiContainer = styled(Container)`
 	&& {
-		padding: 16px;
+		padding: 0 16px;
 	}
 `;
 

@@ -1,9 +1,15 @@
-import { Box, Grid, Paper } from '@mui/material';
+import { Box, Container, Grid, Paper } from '@mui/material';
 import styled from 'styled-components';
 
 export const MuiPaper = styled(Paper).attrs({ elevation: 0 })`
 	/* margin: 16px; */
 	padding: 16px 0;
+`;
+
+export const MuiContainer = styled(Container)`
+	&& {
+		padding: 16px;
+	}
 `;
 
 export const MuiBox = styled(Box)`

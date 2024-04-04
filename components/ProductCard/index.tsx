@@ -4,14 +4,14 @@ import MuiContainerShared from '@/components/shared/MuiContainer';
 import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
 
-type CarouselCardProps = {
+type ProductCardProps = {
 	title?: string;
 	price?: string;
 	imgUrl: string;
 	rating?: number;
 };
 
-const CarouselCard = ({ title, price, imgUrl, rating }: CarouselCardProps) => {
+const ProductCard = ({ title, price, imgUrl, rating }: ProductCardProps) => {
 	return (
 		<MuiContainerShared>
 			<MuiPaper>
@@ -29,4 +29,4 @@ const CarouselCard = ({ title, price, imgUrl, rating }: CarouselCardProps) => {
 	);
 };
 
-export default CarouselCard;
+export default ProductCard;

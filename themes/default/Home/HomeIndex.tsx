@@ -1,8 +1,8 @@
 import React from 'react';
 
 import Carousel from '@/components/CarouselDefault';
-import ServiceList from '@/components/ServiceListDefault';
-import ProductList from '@/components/ProductListDefault';
+import ServiceList from '@/components/ServiceList';
+import ProductList from '@/components/ProductSlider';
 
 const HomeIndex = () => {
 	return (

@@ -3,7 +3,7 @@ import MultiCarousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
 import CarouselCard from './components/CarouselCard';
 
-const CarouselDefault = () => {
+const Carousel = () => {
 	const responsive = {
 		desktop: {
 			breakpoint: { max: 3000, min: 1024 },
@@ -64,4 +64,4 @@ const CarouselDefault = () => {
 	);
 };
 
-export default CarouselDefault;
+export default Carousel;
