@@ -1,11 +1,11 @@
 import React from 'react';
-import MyCarouselComponent from '@/components/CarouselDefault/indes';
+import Carousel from '@/components/CarouselDefault/indes';
 import ServiceList from '@/components/ServiceListDefault/indes';
 
 const HomeIndex = () => {
 	return (
 		<>
-			<MyCarouselComponent />
+			<Carousel />
 			<ServiceList />
 			{/* <AnimatedImage
 				alt="banana"

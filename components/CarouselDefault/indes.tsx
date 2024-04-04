@@ -1,9 +1,9 @@
 import React from 'react';
-import Carousel from 'react-multi-carousel';
+import MultiCarousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
 import CarouselCard from './components/CarouselCard/indes';
 
-const MyCarouselComponent = () => {
+const Carousel = () => {
 	const responsive = {
 		desktop: {
 			breakpoint: { max: 3000, min: 1024 },
@@ -23,7 +23,7 @@ const MyCarouselComponent = () => {
 	};
 
 	return (
-		<Carousel
+		<MultiCarousel
 			swipeable={true}
 			draggable={true}
 			showDots={true}
@@ -42,17 +42,26 @@ const MyCarouselComponent = () => {
 			// itemClass="carousel-item-padding-40-px"
 		>
 			<CarouselCard
-				title="Coleção Nike"
-				description="Frete grátis para compras acima de R$399,90"
-				textColor="black"
-				imgUrl="/assets/images/products/nike-black.png"
-				buttonLink="#"
-				buttonText="Comprar agora"
+				imgUrl="/assets/images/banners/nike_01.jpeg"
+				imgBackground={true}
+				backgroundPositionX="start"
+				backgroundPositionY="top"
 			/>
-			<CarouselCard imgUrl="/assets/images/banners/nike_02.jpeg" imgBackground={true} imgPosition="start" />
-			<CarouselCard textColor="black" imgUrl="/assets/images/banners/nike_01.jpeg" imgPosition="start" imgBackground={true} />
-		</Carousel>
+			<CarouselCard
+				imgUrl="/assets/images/banners/nike_02.jpeg"
+				imgBackground={true}
+				backgroundPositionX="start"
+				backgroundPositionY="bottom"
+			/>
+			<CarouselCard
+				textColor="black"
+				imgUrl="/assets/images/banners/nike_03.jpeg"
+				backgroundPositionX="start"
+				backgroundPositionY="bottom"
+				imgBackground={true}
+			/>
+		</MultiCarousel>
 	);
 };
 
-export default MyCarouselComponent;
+export default Carousel;
