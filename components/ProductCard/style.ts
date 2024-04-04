@@ -7,14 +7,18 @@ export const MuiPaper = styled(Paper)`
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: center;
-	padding: 32px;
+	padding: 16px;
 	height: 450px;
 	position: relative;
 `;
 
-export const TitleProduct = styled(Typography)``;
+export const TitleProduct = styled(Typography)`
+	text-align: center;
+`;
 
-export const PriceProduct = styled(Typography)``;
+export const PriceProduct = styled(Typography)`
+	text-align: center;
+`;
 
 export const MuiRatting = styled(Rating)``;
 

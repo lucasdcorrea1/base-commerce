@@ -35,7 +35,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 		palette: {
 			mode: 'light',
 			primary: {
-				main: '#556cd6', // Uma cor azul suave para o tema claro
+				main: '#b42844', // Uma cor azul suave para o tema claro
 			},
 			secondary: {
 				main: '#19857b', // Uma cor verde azulado para o tema claro

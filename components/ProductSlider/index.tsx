@@ -33,57 +33,49 @@ const ProductSlider = ({ title }: ProductSliderProps) => {
 
 	const products = [
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
 			title: 'Camiseta preta e branca',
 			price: 'R$ 99,99',
 			rating: 3.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
 			title: 'Camiseta aconchegante verde',
 			price: 'R$ 299,99',
 			rating: 4.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
 			title: 'Roupa Amarela Casual',
 			price: 'R$ 59,99',
 			rating: 4.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
 			title: 'Calça Jeans',
 			price: 'R$ 119,99',
 			rating: 4.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
 			title: 'Camiseta preta e branca',
 			price: 'R$ 99,99',
 			rating: 3.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
 			title: 'Camiseta aconchegante verde',
 			price: 'R$ 299,99',
 			rating: 4.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
 			title: 'Roupa Amarela Casual',
 			price: 'R$ 59,99',
 			rating: 4.5,
 		},
 		{
-			imgUrl:
-				'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
+			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
 			title: 'Calça Jeans',
 			price: 'R$ 119,99',
 			rating: 4.5,
@@ -113,7 +105,9 @@ const ProductSlider = ({ title }: ProductSliderProps) => {
 				transitionDuration={1500}
 			>
 				{products.map(product => (
-					<ProductCard imgUrl={product.imgUrl} title={product.title} price={product.price} rating={product.rating} />
+					<MuiContainer>
+						<ProductCard src={product.src} title={product.title} price={product.price} rating={product.rating} />
+					</MuiContainer>
 				))}
 			</MultiCarousel>
 		</MuiContainerBody>

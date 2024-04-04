@@ -3,7 +3,7 @@ import { styled } from '@mui/material/styles';
 
 const MuiContainer = styled(Container)`
 	&& {
-		padding: 0 16px;
+		padding: 16px;
 	}
 `;
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import MuiContainerShared from '@/components/shared/MuiContainer';
 
 import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
@@ -7,16 +6,17 @@ import 'react-multi-carousel/lib/styles.css';
 type ProductCardProps = {
 	title?: string;
 	price?: string;
-	imgUrl: string;
+	src: string;
 	rating?: number;
+	buttonText?: string;
 };
 
-const ProductCard = ({ title, price, imgUrl, rating }: ProductCardProps) => {
+const ProductCard = ({ title, price, src, rating, buttonText }: ProductCardProps) => {
 	return (
-		<MuiContainerShared>
+		<>
 			<MuiPaper>
 				<MuiContainer>
-					<MuiImage src={imgUrl} alt="Imagem banner" layout="fill" objectFit="contain" />
+					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
 
 				<TitleProduct variant="subtitle2" gutterBottom>
@@ -28,10 +28,10 @@ const ProductCard = ({ title, price, imgUrl, rating }: ProductCardProps) => {
 				</PriceProduct>
 				<MuiRatting value={rating} precision={0.5} />
 				<MuiButton variant="outlined" disableElevation>
-					Adicionar no Carrinho
+					{buttonText ? buttonText : 'Adicionar no Carrinho'}
 				</MuiButton>
 			</MuiPaper>
-		</MuiContainerShared>
+		</>
 	);
 };
 

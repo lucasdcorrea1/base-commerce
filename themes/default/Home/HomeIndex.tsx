@@ -2,7 +2,8 @@ import React from 'react';
 
 import Carousel from '@/components/CarouselDefault';
 import ServiceList from '@/components/ServiceList';
-import ProductList from '@/components/ProductSlider';
+import ProductSlider from '@/components/ProductSlider';
+import ProductList from '@/components/ProductList';
 
 const HomeIndex = () => {
 	return (
@@ -10,9 +11,9 @@ const HomeIndex = () => {
 			<Carousel />
 			<ServiceList />
 
-			<ProductList title="Promoção Verão 2022" />
-			<ProductList title="Black Friday" />
-
+			<ProductSlider title="Promoção Verão 2022" />
+			<ProductSlider title="Black Friday" />
+			<ProductList title="Mais vendidos" maxItems={6} />
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}

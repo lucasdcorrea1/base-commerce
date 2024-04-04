@@ -17,18 +17,7 @@ export const MuiAccordion = styled(Accordion)`
 	}
 `;
 
-export const MuiAccordionSummary = styled(({ expanded, ...rest }: any) => <AccordionSummary {...rest} />)`
-	${({ expanded }) =>
-		expanded &&
-		css`
-			& .MuiAccordionSummary-content {
-				& p {
-					font-weight: bold;
-				}
-				margin: 0;
-			}
-		`}
-
+export const MuiAccordionSummary = styled(AccordionSummary)`
 	& .MuiAccordionSummary-content {
 		margin: 0;
 	}
@@ -36,6 +25,7 @@ export const MuiAccordionSummary = styled(({ expanded, ...rest }: any) => <Accor
 	&.Mui-expanded {
 		& .MuiTypography-root {
 			font-weight: bold;
+			color: ${({ theme }: any) => theme.palette.primary.main};
 		}
 	}
 
