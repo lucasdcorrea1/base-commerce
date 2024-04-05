@@ -14,10 +14,10 @@ const HomeIndex = () => {
 			<ServiceList />
 			<ProductSlider title="Promoção Verão 2022" />
 			<ProductSlider title="Black Friday" />
-			<PromotionalBanner />
+			<PromotionalBanner src="/assets/images/banners/promo_01.jpg" />
 			<ProductList title="Mais vendidos" maxItems={6} />
-			<PromotionalBanner2 />
-			<PromotionalBanner />
+			<PromotionalBanner2 src="https://bazaar.ui-lib.com/assets/images/products/bg-gradient.png" />
+			<PromotionalBanner src="/assets/images/banners/promo_02.jpeg" />
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}

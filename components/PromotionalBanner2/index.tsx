@@ -1,15 +1,17 @@
 import React from 'react';
 
 import 'react-multi-carousel/lib/styles.css';
-import { MuiPaper, MuiBox, MuiTypographyTitle, MuiTypographySubtitle, MuiTypographyDescription, MuiButton } from './style';
+import { MuiPaper, MuiBox, MuiTypographyTitle, MuiTypographySubtitle, MuiButton } from './style';
 import { WhatsApp } from '@mui/icons-material';
 
-type PromotionalBanner2Props = {};
+type PromotionalBanner2Props = {
+	src: string;
+};
 
-const PromotionalBanner2 = ({}: PromotionalBanner2Props) => {
+const PromotionalBanner2 = ({ src }: PromotionalBanner2Props) => {
 	return (
 		<>
-			<MuiPaper elevation={0} color="none" src="https://bazaar.ui-lib.com/assets/images/products/bg-gradient.png">
+			<MuiPaper elevation={0} color="none" src={src}>
 				<MuiBox display="flex" justifyContent="center" alignContent="center" flexDirection="column">
 					<MuiTypographyTitle gap="10px" color="white" variant="h5" fontWeight={900}>
 						Ainda está em dúvida? Converse com nossos especialistas

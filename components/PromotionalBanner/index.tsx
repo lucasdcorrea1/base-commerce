@@ -3,12 +3,14 @@ import React from 'react';
 import 'react-multi-carousel/lib/styles.css';
 import { MuiPaper, MuiBox, MuiTypographyTitle, MuiTypographySubtitle, MuiTypographyDescription, MuiButton } from './style';
 
-type PromotionalBannerProps = {};
+type PromotionalBannerProps = {
+	src: string;
+};
 
-const PromotionalBanner = ({}: PromotionalBannerProps) => {
+const PromotionalBanner = ({ src }: PromotionalBannerProps) => {
 	return (
 		<>
-			<MuiPaper color="none" src="/assets/images/banners/promo_01.jpg">
+			<MuiPaper color="none" src={src}>
 				<MuiBox display="flex" justifyContent="center" alignContent="center" flexDirection="column">
 					<MuiTypographySubtitle gap="10px" color="white" variant="subtitle1" fontWeight={500} textAlign="center">
 						Compras acima de <span color="primary">R$ 399,90</span>
