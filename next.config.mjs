@@ -35,6 +35,12 @@ const nextConfig = {
 				port: '',
 				pathname: '/_next/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'static.netshoes.com.br',
+				port: '',
+				pathname: '/produtos/**',
+			},
 		],
 	},
 

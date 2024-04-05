@@ -5,17 +5,19 @@ import ServiceList from '@/components/ServiceList';
 import ProductSlider from '@/components/ProductSlider';
 import ProductList from '@/components/ProductList';
 import PromotionalBanner from '@/components/PromotionalBanner';
+import PromotionalBanner2 from '@/components/PromotionalBanner2';
 
 const HomeIndex = () => {
 	return (
 		<>
 			<Carousel />
 			<ServiceList />
-
 			<ProductSlider title="Promoção Verão 2022" />
 			<ProductSlider title="Black Friday" />
 			<PromotionalBanner />
 			<ProductList title="Mais vendidos" maxItems={6} />
+			<PromotionalBanner2 />
+			<PromotionalBanner />
 			{/* <AnimatedImage
 				alt="banana"
 				width={200}

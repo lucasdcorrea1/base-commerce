@@ -14,7 +14,7 @@ type ProductCardProps = {
 const ProductCard = ({ title, price, src, rating, buttonText }: ProductCardProps) => {
 	return (
 		<>
-			<MuiPaper>
+			<MuiPaper elevation={0}>
 				<MuiContainer>
 					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
