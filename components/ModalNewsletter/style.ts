@@ -19,11 +19,7 @@ export const MuiPaper = styled(Paper)<CustomPaperProps>`
 	${({ src }) => src && `background-image: linear-gradient(to right, rgb(255, 255, 255) 75%, transparent) , url(${src});`}
 `;
 
-export const MuiDialog = styled(Dialog)`
-	right: 0;
-	display: flex;
-	justify-content: end;
-`;
+export const MuiDialog = styled(Dialog)``;
 
 export const MuiDialogTitle = styled(DialogTitle)`
 	right: 0;
