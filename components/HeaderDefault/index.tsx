@@ -50,13 +50,6 @@ const Header = () => {
 		setLoginModal(false);
 	};
 
-	useEffect(() => {
-		console.log('drawer', drawer);
-		console.log('drawerCart', drawerCart);
-		console.log('drawerSearch', drawerSearch);
-		console.log('loginModal', loginModal);
-	}, [drawer, drawerCart, drawerSearch, loginModal]);
-
 	return (
 		<>
 			<DrawerCart open={drawerCart} onClose={handleCloseDrawerCart} />
