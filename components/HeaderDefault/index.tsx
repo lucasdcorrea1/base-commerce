@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MuiBadge, MuiButton, MuiContainer, MuiGrid } from './style';
 import { Menu, PersonOutline, SearchOutlined } from '@mui/icons-material';
 import Image from 'next/image';
@@ -8,10 +8,12 @@ import { useHeaderContext } from '@/contexts/Header/HeaderContext';
 import MenuDefault from './components/MenuDefault';
 import { useTheme } from '@mui/material/styles';
 import { useMediaQuery } from '@mui/material';
+import DrawerCarts from './components/DrawerCart';
 
 const Header = () => {
 	const { headers } = useHeaderContext();
 	const [drawer, setDrawer] = useState<boolean>(false);
+	const [drawerCart, setDrawerCart] = useState<boolean>(false);
 
 	const theme = useTheme();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
@@ -21,8 +23,17 @@ const Header = () => {
 		setDrawer(false);
 	};
 
+	const openDrawerCart = () => {
+		!drawerCart && setDrawerCart(true);
+	};
+	const handleCloseDrawerCart = () => {
+		setDrawerCart(false);
+	};
+
 	return (
 		<>
+			<DrawerCarts open={drawerCart} onClose={handleCloseDrawerCart} />
+
 			<MuiContainer fixed>
 				{isLargeScreen ? (
 					<MuiGrid container>
@@ -36,7 +47,7 @@ const Header = () => {
 							<MuiButton>
 								<PersonOutline fontSize="medium" />
 							</MuiButton>
-							<MuiButton>
+							<MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={4} color="primary">
 									<ShoppingBagOutlinedIcon fontSize="medium" />
 								</MuiBadge>
@@ -61,7 +72,7 @@ const Header = () => {
 							<MuiButton>
 								<PersonOutline fontSize="medium" />
 							</MuiButton>
-							<MuiButton>
+							<MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={4} color="primary">
 									<ShoppingBagOutlinedIcon fontSize="medium" />
 								</MuiBadge>
