@@ -9,10 +9,13 @@ import MenuDefault from './components/MenuDefault';
 import { useTheme } from '@mui/material/styles';
 import { useMediaQuery } from '@mui/material';
 import DrawerCarts from './components/DrawerCart';
+import ModalLogin from './components/ModalLogin';
 
 const Header = () => {
 	const { headers } = useHeaderContext();
 	const [drawer, setDrawer] = useState<boolean>(false);
+
+	const [loginModal, setLoginModal] = useState<boolean>(false);
 	const [drawerCart, setDrawerCart] = useState<boolean>(false);
 
 	const theme = useTheme();
@@ -30,10 +33,17 @@ const Header = () => {
 		setDrawerCart(false);
 	};
 
+	const openLoginModal = () => {
+		setLoginModal(true);
+	};
+	const handleCloseModalLogin = () => {
+		setLoginModal(false);
+	};
+
 	return (
 		<>
 			<DrawerCarts open={drawerCart} onClose={handleCloseDrawerCart} />
-
+			<ModalLogin open={loginModal} onClose={handleCloseModalLogin} />
 			<MuiContainer fixed>
 				{isLargeScreen ? (
 					<MuiGrid container>
@@ -44,7 +54,7 @@ const Header = () => {
 							<MenuDefault menu={headers.menu} />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
-							<MuiButton>
+							<MuiButton onClick={openLoginModal}>
 								<PersonOutline fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
@@ -69,7 +79,7 @@ const Header = () => {
 							<MuiButton>
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
-							<MuiButton>
+							<MuiButton onClick={openLoginModal}>
 								<PersonOutline fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>

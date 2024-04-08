@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import Carousel from '@/components/CarouselDefault';
 import ServiceList from '@/components/ServiceList';
@@ -6,10 +6,14 @@ import ProductSlider from '@/components/ProductSlider';
 import ProductList from '@/components/ProductList';
 import PromotionalBanner from '@/components/PromotionalBanner';
 import PromotionalBanner2 from '@/components/PromotionalBanner2';
+import ModalNewsletter from '@/components/ModalNewsletter';
 
 const HomeIndex = () => {
+	const [openModalNewsletter, setOpenModalNewsletter] = useState(false);
+	const handleCloseModalNewsLetter = () => setOpenModalNewsletter(false);
 	return (
 		<>
+			<ModalNewsletter open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />
 			<Carousel />
 			<ServiceList />
 			<ProductSlider title="Promoção Verão 2022" />
