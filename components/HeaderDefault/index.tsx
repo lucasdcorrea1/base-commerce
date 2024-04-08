@@ -8,24 +8,32 @@ import { useHeaderContext } from '@/contexts/Header/HeaderContext';
 import MenuDefault from './components/MenuDefault';
 import { useTheme } from '@mui/material/styles';
 import { useMediaQuery } from '@mui/material';
-import DrawerCarts from './components/DrawerCart';
+import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
+import DrawerSearch from './components/DrawerSearch';
 
 const Header = () => {
 	const { headers } = useHeaderContext();
-	const [drawer, setDrawer] = useState<boolean>(false);
 
-	const [loginModal, setLoginModal] = useState<boolean>(false);
-	const [drawerCart, setDrawerCart] = useState<boolean>(false);
+	// Menu Pesquisa
+	const [drawerSearch, setDrawerSearch] = useState<boolean>(false);
+	const openDrawerSearch = () => setDrawerSearch(true);
+	const handleCloseDrawerSearch = () => {
+		setDrawerSearch(false);
+	};
 
 	const theme = useTheme();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 
+	// Menu Hamburguer
+	const [drawer, setDrawer] = useState<boolean>(false);
 	const openDrawer = () => setDrawer(true);
 	const handleCloseDrawer = () => {
 		setDrawer(false);
 	};
 
+	// Menu Carrinho
+	const [drawerCart, setDrawerCart] = useState<boolean>(false);
 	const openDrawerCart = () => {
 		!drawerCart && setDrawerCart(true);
 	};
@@ -33,6 +41,8 @@ const Header = () => {
 		setDrawerCart(false);
 	};
 
+	// Modal Login
+	const [loginModal, setLoginModal] = useState<boolean>(false);
 	const openLoginModal = () => {
 		setLoginModal(true);
 	};
@@ -40,10 +50,18 @@ const Header = () => {
 		setLoginModal(false);
 	};
 
+	useEffect(() => {
+		console.log('drawer', drawer);
+		console.log('drawerCart', drawerCart);
+		console.log('drawerSearch', drawerSearch);
+		console.log('loginModal', loginModal);
+	}, [drawer, drawerCart, drawerSearch, loginModal]);
+
 	return (
 		<>
-			<DrawerCarts open={drawerCart} onClose={handleCloseDrawerCart} />
+			<DrawerCart open={drawerCart} onClose={handleCloseDrawerCart} />
 			<ModalLogin open={loginModal} onClose={handleCloseModalLogin} />
+			<DrawerSearch open={drawerSearch} onClose={handleCloseDrawerSearch} />
 			<MuiContainer fixed>
 				{isLargeScreen ? (
 					<MuiGrid container>
@@ -76,7 +94,7 @@ const Header = () => {
 							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
-							<MuiButton>
+							<MuiButton onClick={openDrawerSearch}>
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openLoginModal}>
