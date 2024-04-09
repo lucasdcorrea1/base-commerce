@@ -24,7 +24,7 @@ const HomeIndex = () => {
 			<ProductSlider products={products} loading={loadingProducts} title="Promoção Verão 2022" />
 			<ProductSlider products={products} loading={loadingProducts} title="Black Friday" />
 			<PromotionalBanner src="/assets/images/banners/promo_01.jpg" />
-			<ProductList title="Mais vendidos" maxItems={6} />
+			<ProductList products={products} loading={loadingProducts} title="Mais vendidos" maxItems={6} />
 			<PromotionalBanner2 src="https://bazaar.ui-lib.com/assets/images/products/bg-gradient.png" />
 			<PromotionalBanner src="/assets/images/banners/promo_02.jpeg" />
 			{/* <AnimatedImage
