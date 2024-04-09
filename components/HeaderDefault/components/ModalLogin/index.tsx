@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { ButtonFacebook, ButtonGoogle, ButtonLogin, MuiBox, MuiDialog } from './style';
-import * as MenuContext from '@/contexts/Header/HeaderContext';
+import * as MenuContext from '@/contexts/HeaderContext';
 
 import { Box, Button, DialogContent, Divider, TextField, Typography, useTheme } from '@mui/material';
 import { useRouter } from 'next/router';

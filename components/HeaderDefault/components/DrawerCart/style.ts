@@ -42,3 +42,19 @@ export const MuiButton = styled(Button)`
 `;
 
 export const MuiIconButton = styled(IconButton)``;
+
+export const MuiBoxCartEmpty = styled(Box)`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	align-items: center;
+`;
+
+export const CartEmpty = styled('div')`
+	width: 100%;
+	text-align: center;
+	font-size: 18px;
+	font-weight: 700;
+`;

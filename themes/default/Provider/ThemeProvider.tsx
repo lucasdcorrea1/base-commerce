@@ -7,6 +7,7 @@ import { Public_Sans } from 'next/font/google';
 import MarqueeText from '@/components/ScrollingBanner';
 import Footer from '@/components/Footer';
 import { useHomeContext } from '@/contexts/HomeContext';
+import { CartProvider } from '@/contexts/CartContext';
 
 const publicaSans = Public_Sans({
 	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -113,13 +114,13 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 	return (
 		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme }}>
 			<ThemeProvider theme={theme}>
-				{/* <PageTransition> */}
 				<CssBaseline enableColorScheme={true} />
-				<MarqueeText />
-				<Header />
-				{children}
-				<Footer />
-				{/* </PageTransition> */}
+				<CartProvider>
+					<MarqueeText />
+					<Header />
+					{children}
+					<Footer />
+				</CartProvider>
 			</ThemeProvider>
 		</StoreThemeContext.Provider>
 	);

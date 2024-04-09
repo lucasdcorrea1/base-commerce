@@ -1,7 +1,6 @@
 // HomeApi.ts
 
-import { Menu, User } from '@/contexts/Header/HeaderContext';
-import { useState } from 'react';
+import { Menu, User } from '@/contexts/HeaderContext';
 
 export type HomePage = {
 	menu: Menu;

@@ -3,16 +3,23 @@ import React from 'react';
 import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
+import { useCartContext } from '@/contexts/CartContext';
 
 type ProductCardProps = {
-	title?: string;
-	price?: number;
+	id: number;
+	title: string;
+	price: number;
 	src: string;
 	rating?: number;
 	buttonText?: string;
 };
 
-const ProductCard = ({ title, price, src, rating, buttonText }: ProductCardProps) => {
+const ProductCard = ({ id, title, price, src, rating, buttonText }: ProductCardProps) => {
+	const { addToCart } = useCartContext();
+
+	const handleAddToCart = () => {
+		addToCart({ id: id, title: title, src: src, price, quantity: 1 });
+	};
 	return (
 		<>
 			<MuiPaper elevation={0}>
@@ -28,7 +35,7 @@ const ProductCard = ({ title, price, src, rating, buttonText }: ProductCardProps
 					{toMoney(price)}
 				</PriceProduct>
 				<MuiRatting value={rating} precision={0.5} />
-				<MuiButton variant="outlined" disableElevation>
+				<MuiButton variant="outlined" disableElevation onClick={handleAddToCart}>
 					{buttonText ? buttonText : 'Adicionar no Carrinho'}
 				</MuiButton>
 			</MuiPaper>

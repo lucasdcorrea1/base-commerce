@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { useMediaQuery } from '@mui/material';
 
-import * as MenuContext from '@/contexts/Header/HeaderContext';
+import * as MenuContext from '@/contexts/HeaderContext';
 import { useTheme } from '@mui/material/styles';
 import { MuiButton, MuiList, MuiListItem, MuiMenu, MuiMenuItem, MuiPaper, NextLink } from './style';
 import { useRouter } from 'next/router';

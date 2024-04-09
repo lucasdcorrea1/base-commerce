@@ -13,7 +13,7 @@ import {
 	MuiTypographyFooter,
 } from './style';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
-import * as MenuContext from '@/contexts/Header/HeaderContext';
+import * as MenuContext from '@/contexts/HeaderContext';
 
 import Link from 'next/link';
 import List from '@mui/material/List';

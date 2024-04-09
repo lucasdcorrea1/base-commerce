@@ -4,7 +4,7 @@ import { Menu, PersonOutline, SearchOutlined } from '@mui/icons-material';
 import Image from 'next/image';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import DrawerDefault from './components/DrawerDefault';
-import { useHeaderContext } from '@/contexts/Header/HeaderContext';
+import { useHeaderContext } from '@/contexts/HeaderContext';
 import MenuDefault from './components/MenuDefault';
 import { useTheme } from '@mui/material/styles';
 import { useMediaQuery } from '@mui/material';
@@ -12,10 +12,11 @@ import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
 import DrawerSearch from './components/DrawerSearch';
 import { useHomeContext } from '@/contexts/HomeContext';
+import { useCartContext } from '@/contexts/CartContext';
 
 const Header = () => {
 	const { headers } = useHeaderContext();
-
+	const { cartItems } = useCartContext();
 	const { home } = useHomeContext();
 	const { menu } = home;
 
@@ -73,7 +74,7 @@ const Header = () => {
 								<PersonOutline fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
-								<MuiBadge badgeContent={4} color="primary">
+								<MuiBadge badgeContent={cartItems.length} color="primary">
 									<ShoppingBagOutlinedIcon fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
@@ -98,7 +99,7 @@ const Header = () => {
 								<PersonOutline fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
-								<MuiBadge badgeContent={4} color="primary">
+								<MuiBadge badgeContent={cartItems.length} color="primary">
 									<ShoppingBagOutlinedIcon fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
