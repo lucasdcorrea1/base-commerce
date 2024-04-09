@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { MuiBadge, MuiButton, MuiContainer, MuiGrid } from './style';
+import { MuiBadge, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
 import { Menu, PersonOutline, SearchOutlined } from '@mui/icons-material';
 import Image from 'next/image';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
@@ -57,7 +57,7 @@ const Header = () => {
 			<DrawerSearch open={drawerSearch} onClose={handleCloseDrawerSearch} />
 			<MuiContainer fixed>
 				{isLargeScreen ? (
-					<MuiGrid container>
+					<MuiGridContainer container>
 						<MuiGrid item xs={1}>
 							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
@@ -74,9 +74,9 @@ const Header = () => {
 								</MuiBadge>
 							</MuiButton>
 						</MuiGrid>
-					</MuiGrid>
+					</MuiGridContainer>
 				) : (
-					<MuiGrid container>
+					<MuiGridContainer container>
 						<MuiGrid item xs={5}>
 							<MuiButton onClick={openDrawer}>
 								<Menu fontSize="medium" />
@@ -99,7 +99,7 @@ const Header = () => {
 								</MuiBadge>
 							</MuiButton>
 						</MuiGrid>
-					</MuiGrid>
+					</MuiGridContainer>
 				)}
 			</MuiContainer>
 		</>

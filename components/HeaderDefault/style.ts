@@ -15,6 +15,14 @@ export const MuiGrid = styled(Grid)`
 	}
 `;
 
+export const MuiGridContainer = styled(Grid)`
+	& {
+		display: flex;
+		height: 60px;
+		align-items: center;
+	}
+`;
+
 export const MuiButton = styled(IconButton)`
 	& {
 		align-items: center;
