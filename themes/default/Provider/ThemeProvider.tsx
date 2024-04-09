@@ -6,8 +6,8 @@ import Header from '../Header';
 import { Public_Sans } from 'next/font/google';
 import MarqueeText from '@/components/ScrollingBanner';
 import Footer from '@/components/Footer';
-import { useHomeContext } from '@/contexts/HomeContext';
 import { CartProvider } from '@/contexts/CartContext';
+import { NotificationProvider } from '@/contexts/NotificationContext';
 
 const publicaSans = Public_Sans({
 	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -108,20 +108,20 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 		},
 	});
 	const theme = themeName === 'light' ? lightTheme : darkTheme;
-	const { home } = useHomeContext();
 
-	const { menu, seo, products, banners } = home;
 	return (
 		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme }}>
-			<ThemeProvider theme={theme}>
-				<CssBaseline enableColorScheme={true} />
-				<CartProvider>
-					<MarqueeText />
-					<Header />
-					{children}
-					<Footer />
-				</CartProvider>
-			</ThemeProvider>
+			<NotificationProvider>
+				<ThemeProvider theme={theme}>
+					<CssBaseline enableColorScheme={true} />
+					<CartProvider>
+						<MarqueeText />
+						<Header />
+						{children}
+						<Footer />
+					</CartProvider>
+				</ThemeProvider>
+			</NotificationProvider>
 		</StoreThemeContext.Provider>
 	);
 };

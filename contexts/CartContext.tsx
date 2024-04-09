@@ -1,6 +1,7 @@
 // CartContext.js
 
 import React, { ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import { useNotification } from './NotificationContext';
 
 // Definindo a interface dos itens do carrinho para TypeScript, se necessário
 export interface CartItem {
@@ -31,6 +32,7 @@ const getStoredCart = (): CartItem[] => {
 
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [cartItems, setCartItems] = useState<CartItem[]>(getStoredCart);
+	const { showAlert } = useNotification();
 
 	// Salva o carrinho atualizado no localStorage sempre que cartItems mudar
 	useEffect(() => {
@@ -49,10 +51,12 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				return [...prevItems, newItem];
 			}
 		});
+		showAlert(`${newItem.title} adicionado ao carrinho!`, 'success');
 	};
 
 	const removeFromCart = (itemId: number) => {
 		setCartItems(prevItems => prevItems.filter(item => item.id !== itemId));
+		showAlert(`Removido com sucesso!`, 'success');
 	};
 
 	const updateItemCart = (itemId: number, quantity: number) => {
