@@ -21,7 +21,7 @@ export const MuiPaper = styled(Paper)<CustomPaperProps>`
 `;
 
 export const MuiBox = styled(Box)`
-	width: 40%;
+	width: ${({ theme }) => (theme.breakpoints.up('lg') ? '100%' : '40%')};
 `;
 export const MuiTypographyTitle = styled(Typography)`
 	color: #000;
@@ -35,7 +35,8 @@ export const MuiButton = styled(Button)`
 	color: #25d366;
 	display: flex;
 	align-items: center;
-	width: 40%;
+
+	width: ${({ theme }) => (theme.breakpoints.up('lg') ? '100%' : '40%')};
 	text-transform: none;
 	border-radius: 0;
 	font-weight: 200;
