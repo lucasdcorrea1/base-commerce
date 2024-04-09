@@ -2,10 +2,11 @@ import React from 'react';
 
 import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
+import { toMoney } from '@/utils/mask';
 
 type ProductCardProps = {
 	title?: string;
-	price?: string;
+	price?: number;
 	src: string;
 	rating?: number;
 	buttonText?: string;
@@ -24,7 +25,7 @@ const ProductCard = ({ title, price, src, rating, buttonText }: ProductCardProps
 				</TitleProduct>
 
 				<PriceProduct variant="subtitle1" gutterBottom fontWeight="bold">
-					{price}
+					{toMoney(price)}
 				</PriceProduct>
 				<MuiRatting value={rating} precision={0.5} />
 				<MuiButton variant="outlined" disableElevation>

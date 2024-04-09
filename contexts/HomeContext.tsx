@@ -1,49 +1,86 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import HomeApi, { HomePage } from '@/service/api/HomeApi';
 
-// Interface para definir a estrutura dos dados do produto
-export interface Home {
+export interface SeoData {
+	title: string;
+	description: string;
+	keywords: string[];
+}
+
+export interface Banner {
 	id: number;
-	name: string;
-	price: number;
+	imageUrl: string;
+	link: string;
 }
 
-// Interface para definir o formato do contexto
 export interface HomeContextType {
-	homes: Home[];
-	loading: boolean;
-	fetchHome: () => void;
+	home: HomePage;
+	banners: Banner[];
+	loadingProducts: boolean;
+	loadingBanners: boolean;
+	fetchHomeData: () => void;
 }
 
-// Criação do contexto de produtos
 const HomeContext = createContext<HomeContextType | undefined>(undefined);
 
-// Provedor de contexto de produtos
 export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const [homes, setHomes] = useState<Home[]>([]);
-	const [loading, setLoading] = useState<boolean>(false);
+	const [home, setHome] = useState<HomePage>({
+		menu: { id: 0, item: [] },
+		seo: { title: '', description: '', keywords: [] },
+		shopName: '',
+		user: { id: 0, userName: '' },
+		products: [],
+		banners: [],
+	});
 
-	// Função para buscar os produtos (simulada aqui)
-	const fetchHome = () => {
+	const [banners, setBanners] = useState<Banner[]>([]);
+	const [loading, setLoading] = useState<boolean>(true);
+	const [loadingProducts, setLoadingProducts] = useState<boolean>(true);
+	const [loadingBanners, setLoadingBanners] = useState<boolean>(true);
+
+	const fetchHomePage = async () => {
 		setLoading(true);
+		const homePage = await HomeApi.fetchHomePage();
+		setHome(homePage);
+		console.log('mandatory ok');
+		setLoading(false);
+	};
+	const fetchProducts = async () => {
+		setLoadingProducts(true);
+		const products = await HomeApi.fetchProducts();
 
-		setTimeout(() => {
-			setHomes([
-				{ id: 1, name: 'teste 1', price: 10 },
-				{ id: 2, name: 'Produto 2', price: 20 },
-				{ id: 3, name: 'Produto 3', price: 30 },
-			]);
-			setLoading(false);
-		}, 1000);
+		setHome(prevState => ({
+			...prevState,
+			products: products,
+		}));
+		setLoadingProducts(false);
+	};
+
+	const fetchBanners = async () => {
+		setLoadingBanners(true);
+		const banners = await HomeApi.fetchBanners();
+		console.log('banners ok');
+		//setBanners(banners);
+		setLoadingBanners(false);
+	};
+
+	const fetchHomeData = () => {
+		fetchHomePage().then(() => {
+			fetchProducts();
+			fetchBanners();
+		});
 	};
 
 	useEffect(() => {
-		fetchHome();
-	}, []); // Executa apenas uma vez no carregamento inicial
+		fetchHomeData();
+	}, []);
 
-	return <HomeContext.Provider value={{ homes, loading, fetchHome }}>{children}</HomeContext.Provider>;
+	if (loading) {
+		return <div>Carregando...</div>;
+	}
+	return <HomeContext.Provider value={{ home, banners, loadingProducts, loadingBanners, fetchHomeData }}>{children}</HomeContext.Provider>;
 };
 
-// Hook personalizado para acessar o contexto de produtos
 export const useHomeContext = () => {
 	const context = useContext(HomeContext);
 	if (!context) {

@@ -7,12 +7,18 @@ import MuiContainer from '../shared/MuiContainer';
 
 import { KeyboardArrowRight } from '@mui/icons-material';
 import ProductCard from '../ProductCard';
+import { Product } from '@/service/api/HomeApi';
+import { Grid, Skeleton, useMediaQuery, useTheme } from '@mui/material';
+import ProductCardSkeleton from '../ProductCard/Skeleton';
 
 type ProductSliderProps = {
 	title?: string;
+	loading?: boolean;
+	products: Product[];
 };
 
-const ProductSlider = ({ title }: ProductSliderProps) => {
+const ProductSlider = ({ title, products, loading }: ProductSliderProps) => {
+	const theme = useTheme();
 	const responsive = {
 		desktop: {
 			breakpoint: { max: 3000, min: 1024 },
@@ -30,66 +36,33 @@ const ProductSlider = ({ title }: ProductSliderProps) => {
 			slidesToSlide: 1,
 		},
 	};
+	const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // telas pequenas: abaixo de 600px
+	const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md')); // telas médias: entre 600px e 960px
+	const isDesktop = useMediaQuery(theme.breakpoints.up('md')); // telas grandes: acima de 960px
 
-	const products = [
-		{
-			id: 1,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
-			title: 'Camiseta preta e branca',
-			price: 'R$ 99,99',
-			rating: 3.5,
-		},
-		{
-			id: 2,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
-			title: 'Camiseta aconchegante verde',
-			price: 'R$ 299,99',
-			rating: 4.5,
-		},
-		{
-			id: 3,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
-			title: 'Roupa Amarela Casual',
-			price: 'R$ 59,99',
-			rating: 4.5,
-		},
-		{
-			id: 4,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
-			title: 'Calça Jeans',
-			price: 'R$ 119,99',
-			rating: 4.5,
-		},
-		{
-			id: 5,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F19.BlackWhiteSweater.png&w=384&q=75',
-			title: 'Camiseta preta e branca',
-			price: 'R$ 99,99',
-			rating: 3.5,
-		},
-		{
-			id: 6,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F1.SilverHighNeckSweater.png&w=384&q=75',
-			title: 'Camiseta aconchegante verde',
-			price: 'R$ 299,99',
-			rating: 4.5,
-		},
-		{
-			id: 7,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F21.YellowCasualSweater.png&w=384&q=75',
-			title: 'Roupa Amarela Casual',
-			price: 'R$ 59,99',
-			rating: 4.5,
-		},
-		{
-			id: 8,
-			src: 'https://bazaar.ui-lib.com/_next/image?url=%2Fassets%2Fimages%2Fproducts%2FFashion%2FClothes%2F4.DenimBlueJeans.png&w=384&q=75',
-			title: 'Calça Jeans',
-			price: 'R$ 119,99',
-			rating: 4.5,
-		},
-	];
+	// Decide quantos skeletons renderizar baseado no tamanho da tela
+	let skeletonsToRender = 4; // Padrão para desktop
+	if (isMobile) {
+		skeletonsToRender = 1; // Apenas 1 para mobile
+	} else if (isTablet) {
+		skeletonsToRender = 3; // 3 para tablet
+	}
 
+	if (loading)
+		return (
+			<MuiContainerBody>
+				<MuiContainerPadding>
+					<Skeleton variant="rounded" width="100%" height={30} />
+				</MuiContainerPadding>
+				<Grid container>
+					{Array.from({ length: skeletonsToRender }, (_, index) => (
+						<Grid item md={3} xs={12} key={index}>
+							<ProductCardSkeleton />
+						</Grid>
+					))}
+				</Grid>
+			</MuiContainerBody>
+		);
 	return (
 		<MuiContainerBody>
 			<MuiContainerPadding>
@@ -101,6 +74,7 @@ const ProductSlider = ({ title }: ProductSliderProps) => {
 					</MuiButton>
 				</MuiTypography>
 			</MuiContainerPadding>
+
 			<MultiCarousel
 				arrows={true}
 				swipeable={true}

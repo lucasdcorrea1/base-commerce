@@ -24,6 +24,7 @@ export const MuiContainerBody = styled(MuiContainer)`
 `;
 
 export const MuiContainerPadding = styled(MuiContainer)`
+	padding: 18px 16px 0 16px;
 	&& {
 		padding: 18px 16px 0 16px;
 	}

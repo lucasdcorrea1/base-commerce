@@ -1,37 +1,38 @@
 // pages/product/index.tsx
 
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
-import { ProductProvider } from '@/contexts/ProductContext';
+import { HomeProvider } from '@/contexts/HomeContext';
 
 const HomePage: React.FC = () => {
-	const context = React.useContext(ThemeContext);
+	const context = useContext(ThemeContext);
+
 	const theme = context?.theme;
 
-	const [ProductProviderComponent, setProductProviderComponent] = useState<React.ComponentType<any> | null>(null);
+	const [HomeProviderComponent, setHomeProviderComponent] = useState<React.ComponentType<any> | null>(null);
 
 	useEffect(() => {
-		const getProductProvider = async () => {
+		const getHomeProvider = async () => {
 			try {
 				const module = await import(`@/themes/${theme}/Provider/HomeProvider.tsx`);
-				setProductProviderComponent(() => module.default);
+				setHomeProviderComponent(() => module.default);
 			} catch (error) {
-				console.error(`Failed to load ProductProvider for theme "${theme}"`, error);
-				setProductProviderComponent(null); // Considerar definir um fallback aqui
+				console.error(`Failed to load HomeProvider for theme "${theme}"`, error);
+				setHomeProviderComponent(null); // Considerar definir um fallback aqui
 			}
 		};
 
-		getProductProvider();
+		getHomeProvider();
 	}, [theme]);
 
-	if (!ProductProviderComponent) {
-		return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
+	if (!HomeProviderComponent) {
+		return <div>Carregando provedor home ou componente não encontrado...</div>;
 	}
 
 	return (
-		<ProductProvider>
-			<ProductProviderComponent />
-		</ProductProvider>
+		<HomeProvider>
+			<HomeProviderComponent />
+		</HomeProvider>
 	);
 };
 

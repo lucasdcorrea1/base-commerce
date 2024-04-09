@@ -11,9 +11,13 @@ import { useMediaQuery } from '@mui/material';
 import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
 import DrawerSearch from './components/DrawerSearch';
+import { useHomeContext } from '@/contexts/HomeContext';
 
 const Header = () => {
 	const { headers } = useHeaderContext();
+
+	const { home } = useHomeContext();
+	const { menu } = home;
 
 	// Menu Pesquisa
 	const [drawerSearch, setDrawerSearch] = useState<boolean>(false);
@@ -62,7 +66,7 @@ const Header = () => {
 							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
 						<MuiGrid item xs={6} justifyContent="start">
-							<MenuDefault menu={headers.menu} />
+							<MenuDefault menu={menu} />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={openLoginModal}>
@@ -81,7 +85,7 @@ const Header = () => {
 							<MuiButton onClick={openDrawer}>
 								<Menu fontSize="medium" />
 							</MuiButton>
-							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={headers.menu} />
+							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={menu} />
 						</MuiGrid>
 						<MuiGrid item xs={2} justifyContent="center">
 							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />

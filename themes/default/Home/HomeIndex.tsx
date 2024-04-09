@@ -7,17 +7,22 @@ import ProductList from '@/components/ProductList';
 import PromotionalBanner from '@/components/PromotionalBanner';
 import PromotionalBanner2 from '@/components/PromotionalBanner2';
 import ModalNewsletter from '@/components/ModalNewsletter';
+import { useHomeContext } from '@/contexts/HomeContext';
 
 const HomeIndex = () => {
+	const { home, loadingBanners, loadingProducts } = useHomeContext();
+
+	const { products, banners } = home;
+
 	const [openModalNewsletter, setOpenModalNewsletter] = useState(false);
 	const handleCloseModalNewsLetter = () => setOpenModalNewsletter(false);
 	return (
 		<>
 			<ModalNewsletter open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />
-			<Carousel />
+			<Carousel loading={loadingBanners} />
 			<ServiceList />
-			<ProductSlider title="Promoção Verão 2022" />
-			<ProductSlider title="Black Friday" />
+			<ProductSlider products={products} loading={loadingProducts} title="Promoção Verão 2022" />
+			<ProductSlider products={products} loading={loadingProducts} title="Black Friday" />
 			<PromotionalBanner src="/assets/images/banners/promo_01.jpg" />
 			<ProductList title="Mais vendidos" maxItems={6} />
 			<PromotionalBanner2 src="https://bazaar.ui-lib.com/assets/images/products/bg-gradient.png" />
