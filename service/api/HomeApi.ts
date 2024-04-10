@@ -1,12 +1,10 @@
 // HomeApi.ts
 
-import { Menu, User } from '@/contexts/HeaderContext';
+// import { Menu} from '@/contexts/HeaderContext';
 
 export type HomePage = {
-	menu: Menu;
 	seo: SeoData;
 	shopName: string;
-	user: User;
 	products: Product[];
 	banners: Banner[];
 };
@@ -37,59 +35,12 @@ class HomeApi {
 		return new Promise(resolve => {
 			setTimeout(() => {
 				resolve({
-					menu: {
-						id: 1,
-						item: [
-							{
-								id: 1,
-								itemName: 'Início',
-								route: '/',
-								subitem: null,
-							},
-							{
-								id: 2,
-								itemName: 'Produtos',
-								route: '',
-								subitem: [
-									{
-										id: 1,
-										itemName: 'Categorias',
-										route: '',
-										subitem: [
-											{
-												id: 1,
-												itemName: 'Colete',
-												route: '/product',
-												subitem: [],
-											},
-										],
-									},
-									{
-										id: 2,
-										itemName: 'Best Seller',
-										route: '/product',
-										subitem: [],
-									},
-								],
-							},
-							{
-								id: 3,
-								itemName: 'Política',
-								route: '/',
-								subitem: null,
-							},
-						],
-					},
 					seo: {
 						title: 'Home',
 						description: 'Descrição da Home',
 						keywords: ['Home', 'SEO', 'React'],
 					},
 					shopName: 'Loja do React',
-					user: {
-						id: 1,
-						userName: 'John Doe',
-					},
 					products: [],
 					banners: [],
 				});

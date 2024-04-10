@@ -12,17 +12,17 @@ import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
 import DrawerSearch from './components/DrawerSearch';
 
-import { useHomeContext } from '@/contexts/HomeContext';
 import { useCartContext } from '@/contexts/CartContext';
 
 import { MuiBadge, NextImage, MuiAvatar, MuiMenuItem, MuiMenu, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
+import { useHeaderContext } from '@/contexts/HeaderContext';
 
 const Header = () => {
 	const { cartItems } = useCartContext();
+	const { headers } = useHeaderContext();
 	const { data: session, status } = useSession();
 
-	const { home } = useHomeContext();
-	const { menu } = home;
+	const { menu } = headers;
 
 	const theme = useTheme();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
@@ -52,6 +52,7 @@ const Header = () => {
 			setLoginModal(true);
 		}
 	};
+
 	const handleCloseModalLogin = () => {
 		setAnchorEl(null);
 		setLoginModal(false);

@@ -25,10 +25,8 @@ const HomeContext = createContext<HomeContextType | undefined>(undefined);
 
 export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [home, setHome] = useState<HomePage>({
-		menu: { id: 0, item: [] },
 		seo: { title: '', description: '', keywords: [] },
 		shopName: '',
-		user: { id: 0, userName: '' },
 		products: [],
 		banners: [],
 	});
