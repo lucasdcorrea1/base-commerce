@@ -1,5 +1,6 @@
-import { Badge, Container, Grid, IconButton } from '@mui/material';
+import { Avatar, Badge, Container, Grid, IconButton, Menu, MenuItem } from '@mui/material';
 import { styled } from '@mui/material/styles';
+import Image from 'next/image';
 
 export const MuiContainer = styled(Container)`
 	height: 60px;
@@ -30,3 +31,11 @@ export const MuiButton = styled(IconButton)`
 `;
 
 export const MuiBadge = styled(Badge)``;
+
+export const MuiAvatar = styled(Avatar)`
+	width: 30px;
+	height: 30px;
+`;
+export const MuiMenuItem = styled(MenuItem)``;
+export const MuiMenu = styled(Menu)``;
+export const NextImage = styled(Image)``;

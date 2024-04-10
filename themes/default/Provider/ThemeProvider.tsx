@@ -8,6 +8,7 @@ import MarqueeText from '@/components/ScrollingBanner';
 import Footer from '@/components/Footer';
 import { CartProvider } from '@/contexts/CartContext';
 import { NotificationProvider } from '@/contexts/NotificationContext';
+import { SessionProvider } from 'next-auth/react';
 
 const publicaSans = Public_Sans({
 	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -111,17 +112,19 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 
 	return (
 		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme }}>
-			<NotificationProvider>
-				<ThemeProvider theme={theme}>
-					<CssBaseline enableColorScheme={true} />
-					<CartProvider>
-						<MarqueeText />
-						<Header />
-						{children}
-						<Footer />
-					</CartProvider>
-				</ThemeProvider>
-			</NotificationProvider>
+			<SessionProvider>
+				<NotificationProvider>
+					<ThemeProvider theme={theme}>
+						<CssBaseline enableColorScheme={true} />
+						<CartProvider>
+							<MarqueeText />
+							<Header />
+							{children}
+							<Footer />
+						</CartProvider>
+					</ThemeProvider>
+				</NotificationProvider>
+			</SessionProvider>
 		</StoreThemeContext.Provider>
 	);
 };

@@ -1,58 +1,66 @@
-import React, { useEffect, useState } from 'react';
-import { MuiBadge, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
-import { Menu, PersonOutline, SearchOutlined } from '@mui/icons-material';
-import Image from 'next/image';
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import DrawerDefault from './components/DrawerDefault';
-import { useHeaderContext } from '@/contexts/HeaderContext';
-import MenuDefault from './components/MenuDefault';
-import { useTheme } from '@mui/material/styles';
+import React, { useState } from 'react';
+import { signOut, useSession } from 'next-auth/react';
+
+import { Menu, PersonOutline, SearchOutlined, ShoppingBagOutlined } from '@mui/icons-material';
 import { useMediaQuery } from '@mui/material';
+
+import { useTheme } from '@mui/material/styles';
+
+import DrawerDefault from './components/DrawerDefault';
+import MenuDefault from './components/MenuDefault';
 import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
 import DrawerSearch from './components/DrawerSearch';
+
 import { useHomeContext } from '@/contexts/HomeContext';
 import { useCartContext } from '@/contexts/CartContext';
 
+import { MuiBadge, NextImage, MuiAvatar, MuiMenuItem, MuiMenu, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
+
 const Header = () => {
-	const { headers } = useHeaderContext();
 	const { cartItems } = useCartContext();
+	const { data: session, status } = useSession();
+
 	const { home } = useHomeContext();
 	const { menu } = home;
-
-	// Menu Pesquisa
-	const [drawerSearch, setDrawerSearch] = useState<boolean>(false);
-	const openDrawerSearch = () => setDrawerSearch(true);
-	const handleCloseDrawerSearch = () => {
-		setDrawerSearch(false);
-	};
 
 	const theme = useTheme();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 
+	// Menu Pesquisa
+	const [drawerSearch, setDrawerSearch] = useState<boolean>(false);
+	const openDrawerSearch = () => setDrawerSearch(true);
+	const handleCloseDrawerSearch = () => setDrawerSearch(false);
+
 	// Menu Hamburguer
 	const [drawer, setDrawer] = useState<boolean>(false);
 	const openDrawer = () => setDrawer(true);
-	const handleCloseDrawer = () => {
-		setDrawer(false);
-	};
+	const handleCloseDrawer = () => setDrawer(false);
 
 	// Menu Carrinho
 	const [drawerCart, setDrawerCart] = useState<boolean>(false);
-	const openDrawerCart = () => {
-		!drawerCart && setDrawerCart(true);
-	};
-	const handleCloseDrawerCart = () => {
-		setDrawerCart(false);
-	};
+	const openDrawerCart = () => !drawerCart && setDrawerCart(true);
+	const handleCloseDrawerCart = () => setDrawerCart(false);
 
 	// Modal Login
 	const [loginModal, setLoginModal] = useState<boolean>(false);
-	const openLoginModal = () => {
-		setLoginModal(true);
+	const openLoginModal = (event: React.MouseEvent<HTMLButtonElement>) => {
+		if (status === 'authenticated') {
+			setAnchorEl(event.currentTarget);
+		} else {
+			setAnchorEl(null);
+			setLoginModal(true);
+		}
 	};
 	const handleCloseModalLogin = () => {
+		setAnchorEl(null);
 		setLoginModal(false);
+	};
+	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+	const open = Boolean(anchorEl);
+
+	const handleSignOut = () => {
+		signOut();
 	};
 
 	return (
@@ -60,22 +68,36 @@ const Header = () => {
 			<DrawerCart open={drawerCart} onClose={handleCloseDrawerCart} />
 			<ModalLogin open={loginModal} onClose={handleCloseModalLogin} />
 			<DrawerSearch open={drawerSearch} onClose={handleCloseDrawerSearch} />
+
+			<MuiMenu
+				id="basic-menu"
+				anchorEl={anchorEl}
+				open={open}
+				onClose={handleCloseModalLogin}
+				MenuListProps={{
+					'aria-labelledby': 'basic-button',
+				}}
+			>
+				<MuiMenuItem>Olá, {session?.user?.name}</MuiMenuItem>
+				<MuiMenuItem onClick={() => console.log('click')}>Minha Conta</MuiMenuItem>
+				<MuiMenuItem onClick={handleSignOut}>Sair</MuiMenuItem>
+			</MuiMenu>
 			<MuiContainer fixed>
 				{isLargeScreen ? (
 					<MuiGridContainer container>
 						<MuiGrid item xs={1}>
-							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
+							<NextImage alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
 						<MuiGrid item xs={6} justifyContent="start">
 							<MenuDefault menu={menu} />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={openLoginModal}>
-								<PersonOutline fontSize="medium" />
+								{status === 'authenticated' ? <MuiAvatar src={session?.user?.image ?? ''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={cartItems.length} color="primary">
-									<ShoppingBagOutlinedIcon fontSize="medium" />
+									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
 						</MuiGrid>
@@ -89,18 +111,18 @@ const Header = () => {
 							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={menu} />
 						</MuiGrid>
 						<MuiGrid item xs={2} justifyContent="center">
-							<Image alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
+							<NextImage alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={openDrawerSearch}>
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openLoginModal}>
-								<PersonOutline fontSize="medium" />
+								{status === 'authenticated' ? <MuiAvatar src={session?.user?.image ?? ''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={cartItems.length} color="primary">
-									<ShoppingBagOutlinedIcon fontSize="medium" />
+									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
 						</MuiGrid>

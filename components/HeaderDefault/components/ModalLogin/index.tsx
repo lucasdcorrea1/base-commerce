@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { ButtonFacebook, ButtonGoogle, ButtonLogin, MuiBox, MuiDialog } from './style';
-import * as MenuContext from '@/contexts/HeaderContext';
 
-import { Box, Button, DialogContent, Divider, TextField, Typography, useTheme } from '@mui/material';
+import { Button, DialogContent, Divider, TextField, Typography, useTheme } from '@mui/material';
 import { useRouter } from 'next/router';
-import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
 import { FacebookRounded, Google } from '@mui/icons-material';
+import { signIn } from 'next-auth/react';
 
 type ModalLoginProps = {
 	open: boolean;
@@ -14,13 +13,13 @@ type ModalLoginProps = {
 };
 
 const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
-	const theme = useTheme();
-	const { toggleTheme } = useStoreTheme();
 	const router = useRouter();
 
-	const handleClose = () => {
-		// setAnchorEl(null);
-		// setCurrentSubmenu([]);
+	const handleFacebookLogin = () => {
+		// signIn('facebook', { callbackUrl: 'http://localhost:3000' });
+	};
+	const handleGoogleLogin = () => {
+		signIn('google', { callbackUrl: 'http://localhost:4000' });
 	};
 
 	return (
@@ -42,11 +41,11 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 					</Typography>
 				</Divider>
 				<MuiBox>
-					<ButtonFacebook disableElevation variant="contained">
+					<ButtonFacebook onClick={handleFacebookLogin} disableElevation variant="contained">
 						<FacebookRounded fontSize="small" />
 						Entrar com Facebook
 					</ButtonFacebook>
-					<ButtonGoogle disableElevation variant="contained">
+					<ButtonGoogle onClick={handleGoogleLogin} disableElevation variant="contained">
 						<Google fontSize="small" />
 						Entrar com Google
 					</ButtonGoogle>
