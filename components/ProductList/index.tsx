@@ -15,21 +15,23 @@ type ProductList = {
 	maxItems?: number;
 	loading: boolean;
 	products: Product[];
+	xs?: number;
+	priority: 'h2' | 'component';
 };
 
-const ProductList = ({ title, maxItems, loading, products }: ProductList) => {
+const ProductList = ({ title, maxItems, loading, products, priority, xs }: ProductList) => {
 	if (loading) {
 		return (
 			<MuiContainerBody>
 				<MuiContainerPadding>
-					<MuiTypography variant="h5" fontWeight={900}>
+					<MuiTypography>
 						<Skeleton variant="rounded" width="100%" height={30} />
 					</MuiTypography>
 				</MuiContainerPadding>
 				<MuiContainer>
 					<Grid container spacing={1}>
 						{Array.from({ length: 6 }, (_, index) => (
-							<Grid item xs={6} md={4} lg={2}>
+							<Grid item xs={xs ?? 6} md={4} lg={2}>
 								<ProductListSkeleton />
 							</Grid>
 						))}
@@ -41,19 +43,29 @@ const ProductList = ({ title, maxItems, loading, products }: ProductList) => {
 	return (
 		<MuiContainerBody>
 			<MuiContainerPadding>
-				<MuiTypography variant="h5" fontWeight={900}>
+				<MuiTypography variant={priority === 'h2' ? 'h2' : 'h6'} fontWeight={900}>
 					{title}
-					<MuiButton variant="text">
-						Ver tudo
-						<KeyboardArrowRight fontSize="small" />
-					</MuiButton>
+					{priority === 'component' && (
+						<MuiButton variant="text">
+							Ver tudo
+							<KeyboardArrowRight fontSize="small" />
+						</MuiButton>
+					)}
 				</MuiTypography>
 			</MuiContainerPadding>
 			<MuiContainer>
 				<Grid container spacing={1}>
 					{products.slice(0, maxItems ? maxItems : products.length).map(product => (
-						<Grid item xs={6} md={4} lg={2}>
-							<ProductCard buttonText="Ver" src={product.src} title={product.title} price={product.price} rating={product.rating} />
+						<Grid item xs={xs ?? 12} md={4} lg={2}>
+							<ProductCard
+								key={product.id}
+								buttonText="Ver"
+								id={product.id}
+								src={product.src}
+								title={product.title}
+								price={product.price}
+								rating={product.rating}
+							/>
 						</Grid>
 					))}
 				</Grid>

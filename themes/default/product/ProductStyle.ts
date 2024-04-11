@@ -1,5 +1,5 @@
 import { styled } from '@mui/material/styles';
-import { Fab, Grid, Box, Paper, Typography, Rating, Button } from '@mui/material';
+import { Fab, Typography } from '@mui/material';
 
 export const MuiFab = styled(Fab)`
 	position: fixed;
@@ -7,8 +7,3 @@ export const MuiFab = styled(Fab)`
 	right: 10px;
 	text-transform: none;
 `;
-
-export const MuiPageTitle = styled(Typography)``;
-export const MuiGrid = styled(Grid)``;
-
-export const MuiPaper = styled(Paper)``;
