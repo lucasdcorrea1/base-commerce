@@ -1,5 +1,5 @@
 import HeaderApi from '@/service/api/HeaderApi';
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 
 // Interface para definir a estrutura dos dados do produto
 
@@ -35,37 +35,41 @@ export interface HeaderContextType {
 }
 
 const HeaderContext = createContext<HeaderContextType | undefined>(undefined);
+interface SessionCache {
+	headers: Header | null;
+}
+
+let sessionCache: SessionCache = {
+	headers: null,
+};
 
 export const HeaderProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const [headers, setHeaders] = useState<Header>({
-		shopName: '',
-		menu: {
-			id: 0,
-			item: [],
-		},
-	});
+	const [headers, setHeaders] = useState<Header>({ shopName: '', menu: { id: 0, item: [] } });
+	const [loading, setLoading] = useState(true);
 
-	const [loading, setLoading] = useState<boolean>(true);
+	const fetchHeaders = useCallback(async () => {
+		if (sessionCache.headers) {
+			setHeaders(sessionCache.headers);
+			setLoading(false);
+			return;
+		}
 
-	const fetchMenu = async () => {
-		setLoading(true);
-
-		const homePage = await HeaderApi.fetchMenu();
-		setHeaders(homePage);
-		setLoading(false);
-	};
-
-	const fetchHeaders = () => {
-		fetchMenu();
-	};
+		try {
+			setLoading(true);
+			const fetchedHeaders = await HeaderApi.fetchMenu();
+			sessionCache.headers = fetchedHeaders;
+			setHeaders(fetchedHeaders);
+		} catch (error) {
+			console.error('Failed to fetch headers:', error);
+		} finally {
+			setLoading(false);
+		}
+	}, []);
 
 	useEffect(() => {
 		fetchHeaders();
-	}, []);
+	}, [fetchHeaders]);
 
-	if (loading) {
-		return <div>Carregando...</div>;
-	}
 	return <HeaderContext.Provider value={{ headers, loading, fetchHeaders }}>{children}</HeaderContext.Provider>;
 };
 

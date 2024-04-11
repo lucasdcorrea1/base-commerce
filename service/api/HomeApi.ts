@@ -110,7 +110,7 @@ class HomeApi {
 						rating: 4.5,
 					},
 				]);
-			}, 8000); // Simula uma chamada de API assíncrona
+			}, 8900); // Simula uma chamada de API assíncrona
 		});
 	}
 
@@ -125,7 +125,7 @@ class HomeApi {
 						link: 'https://example.com',
 					},
 				]);
-			}, 4000); // Simula uma chamada de API assíncrona
+			}, 8000); // Simula uma chamada de API assíncrona
 		});
 	}
 

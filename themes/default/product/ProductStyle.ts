@@ -1,24 +1,14 @@
-// import styled, { keyframes } from 'styled-components';
-import Image from 'next/image';
-// Estilizando o componente Button do MUI
+import { styled } from '@mui/material/styles';
+import { Fab, Grid, Box, Paper, Typography, Rating, Button } from '@mui/material';
 
-// Keyframes para a rotação e mudança de cor
-// const rotate = keyframes`
-//   from {
-//     transform: rotate(0deg);
-//   }
-//   to {
-//     transform: rotate(360deg);
-//   }
-// `;
+export const MuiFab = styled(Fab)`
+	position: fixed;
+	bottom: 10px;
+	right: 10px;
+	text-transform: none;
+`;
 
-// const changeColors = keyframes`
-//   0% { filter: hue-rotate(0deg); }
-//   50% { filter: hue-rotate(180deg); }
-//   100% { filter: hue-rotate(360deg); }
-// `;
+export const MuiPageTitle = styled(Typography)``;
+export const MuiGrid = styled(Grid)``;
 
-// // Componente de imagem estilizado com animações
-// export const AnimatedImage = styled(Image)`
-// 	animation: ${rotate} 5s linear infinite, ${changeColors} 8s linear infinite;
-// `;
+export const MuiPaper = styled(Paper)``;

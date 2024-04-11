@@ -1,12 +1,15 @@
 // /context/ProductContext.tsx
+import ProductApi from '@/service/api/ProductApi';
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 // Interface para definir a estrutura dos dados do produto
-export interface Product {
+export type Product = {
 	id: number;
-	name: string;
+	title: string;
+	src: string;
+	rating: number;
 	price: number;
-}
+};
 
 // Interface para definir o formato do contexto
 export interface ProductContextType {
@@ -18,38 +21,47 @@ export interface ProductContextType {
 // Criação do contexto de produtos
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
-// Provedor de contexto de produtos
 export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const [products, setProducts] = useState<Product[]>([]);
-	const [loading, setLoading] = useState<boolean>(false);
+	const [products, setProducts] = useState<Product[]>([
+		{
+			id: 0,
+			title: '',
+			src: '',
+			rating: 0,
+			price: 0,
+		},
+	]);
 
-	// Função para buscar os produtos (simulada aqui)
-	const fetchProducts = () => {
+	const [loading, setLoading] = useState<boolean>(true);
+
+	const fetchHomePage = async () => {
 		setLoading(true);
-		// Aqui você faria a requisição real para buscar os produtos
-		// Por simplicidade, vamos simular uma requisição com um timeout
-		setTimeout(() => {
-			setProducts([
-				{ id: 1, name: 'teste 1', price: 10 },
-				{ id: 2, name: 'Produto 2', price: 20 },
-				{ id: 3, name: 'Produto 3', price: 30 },
-			]);
-			setLoading(false);
-		}, 10000);
+		const fetchedProducts = await ProductApi.fetchProducts();
+
+		if (fetchedProducts) {
+			setProducts(fetchedProducts);
+		}
+		setLoading(false);
+	};
+
+	const fetchProducts = () => {
+		fetchHomePage().then(() => {});
 	};
 
 	useEffect(() => {
 		fetchProducts();
-	}, []); // Executa apenas uma vez no carregamento inicial
+	}, []);
 
-	return <ProductContext.Provider value={{ products, loading, fetchProducts }}>{children}</ProductContext.Provider>;
+	if (loading) {
+		return <div>Carregando...</div>;
+	}
+	return <ProductContext.Provider value={{ loading, products, fetchProducts }}>{children}</ProductContext.Provider>;
 };
 
-// Hook personalizado para acessar o contexto de produtos
 export const useProductContext = () => {
 	const context = useContext(ProductContext);
 	if (!context) {
-		throw new Error('useProductContext must be used within a ProductProvider');
+		throw new Error('useHomeContext must be used within a ProductProvider');
 	}
 	return context;
 };
