@@ -23,7 +23,7 @@ const MenuDefault = ({ menu }: MenuDefaultProps) => {
 	const [currentSubmenu, setCurrentSubmenu] = useState<MenuContext.SubItem[]>([]);
 	const [currentSubmenuSubItem, setCurrentSubmenuSubItem] = useState<MenuContext.SubItem | null>(null);
 
-	const handleClick = (event: React.MouseEvent<HTMLDivElement>, item: MenuContext.Item) => {
+	const handleClick = (event: any, item: MenuContext.Item) => {
 		if (!item.subitem) {
 			router.push(item.route);
 			return;

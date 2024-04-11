@@ -16,9 +16,10 @@ type ProductFilterProps = {
 	onClose: () => void;
 };
 const ProductFilter = ({ onClose }: ProductFilterProps) => {
-	// const theme = useTheme();
+	const theme = useTheme();
 	// const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 	// const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md'));
+	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 
 	// let skeletonsToRender = 4; // Padrão para desktop
 	// if (isMobile) {
@@ -104,11 +105,13 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 
 	return (
 		<MuiContainerBody>
-			<MuiBoxClose>
-				<IconButton onClick={handleCLose}>
-					<Close />
-				</IconButton>
-			</MuiBoxClose>
+			{!isLargeScreen && (
+				<MuiBoxClose>
+					<IconButton onClick={handleCLose}>
+						<Close />
+					</IconButton>
+				</MuiBoxClose>
+			)}
 			<TitleFilter>Categorias</TitleFilter>
 
 			{category.map(item => (

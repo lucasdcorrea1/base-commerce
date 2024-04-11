@@ -1,5 +1,5 @@
 import { styled } from '@mui/material/styles';
-import { Box, Drawer, Fab } from '@mui/material';
+import { Box, Drawer, Fab, Paper } from '@mui/material';
 
 export const MuiFab = styled(Fab)`
 	position: fixed;
@@ -24,3 +24,10 @@ export const MuiDrawer = styled(Drawer)`
 `;
 
 export const MuiBox = styled(Box)``;
+
+export const MuiPaper = styled(Paper)`
+	margin-top: 20%;
+	border-radius: 24px;
+	height: 90%;
+	padding: 12px;
+`;
