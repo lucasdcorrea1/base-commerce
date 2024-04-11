@@ -1,22 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-import MuiContainer from '@/components/shared/MuiContainer';
-import { useProductContext } from '@/contexts/ProductContext';
 import { useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { MuiFab } from './ProductStyle';
+import { MuiBox, MuiDrawer, MuiFab } from './ProductStyle';
 import { FilterAltOutlined } from '@mui/icons-material';
+
+import { useProductContext } from '@/contexts/ProductContext';
+
 import ProductList from '@/components/ProductList';
+import ProductFilter from '@/components/ProductFilter';
 
 const ProductIndex = () => {
 	const theme = useTheme();
 	const { products } = useProductContext();
 
+	const [drawer, setDrawer] = useState<boolean>(false);
+	const openDrawer = () => setDrawer(true);
+	const handleCloseDrawer = () => setDrawer(false);
+
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
+
 	return (
-		<MuiContainer>
+		<>
+			<MuiDrawer anchor="bottom" open={drawer} onClose={handleCloseDrawer}>
+				<MuiBox>
+					<ProductFilter onClose={handleCloseDrawer} />
+				</MuiBox>
+			</MuiDrawer>
 			{!isLargeScreen && (
-				<MuiFab variant="extended" color="secondary">
+				<MuiFab onClick={openDrawer} variant="extended" color="secondary">
 					<FilterAltOutlined sx={{ mr: 1 }} />
 					Filtros
 				</MuiFab>
@@ -29,7 +41,7 @@ const ProductIndex = () => {
 				height={200}
 				src="https://www.imagensempng.com.br/wp-content/uploads/2022/03/9721-1.png"
 			></AnimatedImage> */}
-		</MuiContainer>
+		</>
 	);
 };
 
