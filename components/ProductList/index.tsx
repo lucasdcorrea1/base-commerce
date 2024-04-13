@@ -7,10 +7,11 @@ import MuiContainer from '../shared/MuiContainer';
 import { KeyboardArrowRight } from '@mui/icons-material';
 import ProductCard from '../ProductCard';
 import { Grid, Skeleton } from '@mui/material';
-import { Product } from '@/service/api/HomeApi';
-import ProductListSkeleton from './Skeleton';
 
-type ProductList = {
+import ProductListSkeleton from './Skeleton';
+import { Product } from '@/models/ProductInterface';
+
+type ProductListProps = {
 	title?: string;
 	maxItems?: number;
 	loading: boolean;
@@ -19,7 +20,7 @@ type ProductList = {
 	priority: 'h2' | 'component';
 };
 
-const ProductList = ({ title, maxItems, loading, products, priority, xs }: ProductList) => {
+const ProductList = ({ title, maxItems, loading, products, priority, xs }: ProductListProps) => {
 	if (loading) {
 		return (
 			<MuiContainerBody>

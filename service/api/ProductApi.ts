@@ -1,6 +1,6 @@
 // ProductApi.ts
 
-import { Product } from '@/contexts/ProductContext';
+import { Product } from '@/models/ProductInterface';
 
 class ProductApi {
 	static async fetchProducts(): Promise<Product[]> {

@@ -1,18 +1,12 @@
 // /context/ProductContext.tsx
+import { Product } from '@/models/ProductInterface';
 import ProductApi from '@/service/api/ProductApi';
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 // Interface para definir a estrutura dos dados do produto
-export type Product = {
-	id: number;
-	title: string;
-	src: string;
-	rating: number;
-	price: number;
-};
 
 // Interface para definir o formato do contexto
-export interface ProductContextType {
+interface ProductContextType {
 	products: Product[];
 	loading: boolean;
 	fetchProducts: () => void;

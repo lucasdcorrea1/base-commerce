@@ -1,7 +1,5 @@
 // AccountAddressApi.ts
-
-import { AddressInterface } from '@/components/Account/Address';
-
+import { AddressInterface } from '@/models/AddressInterface';
 class AccountAddressApi {
 	static async fetchAddresses(): Promise<AddressInterface[]> {
 		return new Promise(resolve => {
