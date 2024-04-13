@@ -3,6 +3,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AccountApi from '@/service/api/AccountApi'; // Ajuste conforme o caminho correto do seu API service
 // Ajuste conforme o caminho correto da sua interface
 import { useNotification } from './NotificationContext';
+import { AccountAddressProvider } from './AddressContext';
 export interface AccountInterface {
 	id?: number;
 	name: string;
@@ -68,7 +69,11 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
 		fetchAccountData();
 	}, []);
 
-	return <AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData }}>{children}</AccountContext.Provider>;
+	return (
+		<AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData }}>
+			<AccountAddressProvider>{children}</AccountAddressProvider>
+		</AccountContext.Provider>
+	);
 };
 
 export const useAccountContext = () => {

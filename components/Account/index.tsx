@@ -57,7 +57,7 @@ const Account = () => {
 	};
 
 	useEffect(() => {
-		isLargeScreen && setState('address');
+		isLargeScreen && setState('account');
 	}, [isLargeScreen]);
 	const menu = (
 		<Box>
