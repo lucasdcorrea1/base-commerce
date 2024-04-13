@@ -5,18 +5,6 @@ import { AddressInterface } from '@/components/Account/Address';
 import { stringToNumber } from '@/utils/typeof';
 import { useNotification } from './NotificationContext';
 
-export interface SeoData {
-	title: string;
-	description: string;
-	keywords: string[];
-}
-
-export interface Banner {
-	id: number;
-	imageUrl: string;
-	link: string;
-}
-
 export interface AccountAddressContextType {
 	addressess: AddressInterface[];
 	loading: boolean;

@@ -5,7 +5,7 @@ import MuiContainer from '@/components/shared/MuiContainer';
 import { Add } from '@mui/icons-material';
 import AddressModal from './components/AddressModal';
 import ConfirmModal from '@/components/ConfirmModal';
-import { useAccountAddressContext } from '@/contexts/AccountAddressContext';
+import { useAccountAddressContext } from '@/contexts/AddressContext';
 
 export interface AddressInterface {
 	id?: number;

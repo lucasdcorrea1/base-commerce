@@ -1,83 +1,38 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import HomeApi, { HomePage } from '@/service/api/HomeApi';
 
-export interface SeoData {
-	title: string;
-	description: string;
-	keywords: string[];
-}
+import AccountAddressApi from '@/service/api/AccountAddressApi';
+import { AddressInterface } from '@/components/Account/Address';
 
-export interface Banner {
-	id: number;
-	imageUrl: string;
-	link: string;
-}
+import { useNotification } from './NotificationContext';
+import { AccountAddressProvider } from './AddressContext';
 
 export interface AccountContextType {
-	home: HomePage;
-	banners: Banner[];
-	loadingProducts: boolean;
-	loadingBanners: boolean;
-	fetchHomeData: () => void;
+	addressess: AddressInterface[];
+	loading: boolean;
 }
 
 const AccountContext = createContext<AccountContextType | undefined>(undefined);
 
 export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const [home, setHome] = useState<HomePage>({
-		seo: { title: '', description: '', keywords: [] },
-		shopName: '',
-		products: [],
-		banners: [],
-	});
-
-	const [banners, setBanners] = useState<Banner[]>([]);
+	const [addressess, setAddressess] = useState<AddressInterface[]>([]);
 	const [loading, setLoading] = useState<boolean>(true);
-	const [loadingProducts, setLoadingProducts] = useState<boolean>(true);
-	const [loadingBanners, setLoadingBanners] = useState<boolean>(true);
+	const { showAlert } = useNotification();
 
-	const fetchHomePage = async () => {
+	const fetchAccountesData = async () => {
 		setLoading(true);
-		const homePage = await HomeApi.fetchHomePage();
-		setHome(homePage);
-		console.log('mandatory ok');
+		const addressessList = await AccountAddressApi.fetchAddresses();
+		setAddressess(addressessList);
 		setLoading(false);
-	};
-	const fetchProducts = async () => {
-		setLoadingProducts(true);
-		const products = await HomeApi.fetchProducts();
-
-		setHome(prevState => ({
-			...prevState,
-			products: products,
-		}));
-		setLoadingProducts(false);
-	};
-
-	const fetchBanners = async () => {
-		setLoadingBanners(true);
-		const banners = await HomeApi.fetchBanners();
-		console.log('banners ok');
-		//setBanners(banners);
-		setLoadingBanners(false);
-	};
-
-	const fetchHomeData = () => {
-		fetchHomePage().then(() => {
-			fetchProducts();
-			fetchBanners();
-		});
 	};
 
 	useEffect(() => {
-		fetchHomeData();
+		fetchAccountesData();
 	}, []);
 
-	if (loading) {
-		return <div>Carregando...</div>;
-	}
 	return (
-		<AccountContext.Provider value={{ home, banners, loadingProducts, loadingBanners, fetchHomeData }}>{children}</AccountContext.Provider>
+		<AccountContext.Provider value={{ addressess, loading }}>
+			<AccountAddressProvider>{children}</AccountAddressProvider>
+		</AccountContext.Provider>
 	);
 };
 

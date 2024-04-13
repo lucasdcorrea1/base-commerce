@@ -3,9 +3,8 @@
 import React from 'react';
 import { StoreThemeProvider } from './ThemeProvider';
 import AccountIndex from '../Account/AccountIndex';
-import { AccountAddressProvider } from '@/contexts/AccountAddressContext';
 
-// import { AccountProvider as ContextAccountProvider } from '@/contexts/AccountContext';
+import { AccountProvider as ContextAccountProvider } from '@/contexts/AccountContext';
 
 interface AccountProviderProps {
 	// children?: ReactNode; // Aqui você define que pode receber children...
@@ -14,9 +13,9 @@ interface AccountProviderProps {
 const AccountProvider: React.FC<AccountProviderProps> = () => {
 	return (
 		<StoreThemeProvider>
-			<AccountAddressProvider>
+			<ContextAccountProvider>
 				<AccountIndex />
-			</AccountAddressProvider>
+			</ContextAccountProvider>
 		</StoreThemeProvider>
 	);
 };

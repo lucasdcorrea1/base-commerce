@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, TextField, Typography } from '@mui/material';
 import { AddressInterface, initialStateAddressInterface } from '../..';
-import { useAccountAddressContext } from '@/contexts/AccountAddressContext';
+import { useAccountAddressContext } from '@/contexts/AddressContext';
 import { stringToNumber } from '@/utils/typeof';
 
 interface AddressModalProps {
