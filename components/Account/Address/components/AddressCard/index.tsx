@@ -7,9 +7,16 @@ import { Close, Create } from '@mui/icons-material';
 interface AddressCardProps {
 	address: AddressInterface;
 	onEditModal: (id: number) => void;
+	onDelete: (id: number) => void;
 }
-const AddressCard: React.FC<AddressCardProps> = ({ address, onEditModal }) => {
-	const handleEditModal = () => onEditModal(address.id);
+const AddressCard: React.FC<AddressCardProps> = ({ address, onEditModal, onDelete }) => {
+	const handleEditModal = () => {
+		if (address.id) onEditModal(address.id);
+	};
+
+	const handleDelete = () => {
+		if (address.id) onDelete(address.id);
+	};
 
 	return (
 		<Card>
@@ -26,7 +33,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onEditModal }) => {
 					<Create fontSize="small" />
 					Alterar
 				</Button>
-				<Button size="small" variant="outlined" color="error">
+				<Button onClick={handleDelete} size="small" variant="outlined" color="error">
 					<Close fontSize="small" />
 					Excluir
 				</Button>

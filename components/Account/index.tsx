@@ -113,10 +113,7 @@ const Account = () => {
 							{sections[state] || menu}
 						</>
 					) : (
-						<>
-							<SectionHeader title={state.charAt(0).toUpperCase() + state.slice(1)} onBack={() => setState('')} />
-							{sections[state]}
-						</>
+						<>{sections[state]}</>
 					)}
 				</Paper>
 			</Grid>

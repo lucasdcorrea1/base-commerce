@@ -4,10 +4,11 @@ import AddressCard from './components/AddressCard';
 import MuiContainer from '@/components/shared/MuiContainer';
 import { Add } from '@mui/icons-material';
 import AddressModal from './components/AddressModal';
+import { useAccountAddressContext } from '@/contexts/AccountAddress';
 
 export interface AddressInterface {
-	id: number;
-	responsabily: string;
+	id?: number;
+	responsabily?: string;
 	cep: string;
 	address: string;
 	number: string;
@@ -17,54 +18,25 @@ export interface AddressInterface {
 	state: string;
 }
 
-interface AddressProps {
-	address: AddressInterface;
-	open: boolean;
-	onClose: () => void;
-	onEditModal: (id: string) => number;
-}
+export const initialStateAddressInterface = {
+	id: 0,
+	responsabily: '',
+	cep: '',
+	address: '',
+	number: '',
+	district: '',
+	complement: '',
+	city: '',
+	state: '',
+};
+interface AddressProps {}
 
 const Address: React.FC<AddressProps> = () => {
-	const initialStateAddressInterface = {
-		id: 0,
-		responsabily: '',
-		cep: '',
-		address: '',
-		number: '',
-		district: '',
-		complement: '',
-		city: '',
-		state: '',
-	};
+	const { addressess, removeAddress } = useAccountAddressContext();
 
 	const [addressModalData, setAddressModalData] = useState<AddressInterface>(initialStateAddressInterface);
 
-	const listAddresses: AddressInterface[] = [
-		{
-			id: 1,
-			responsabily: 'Kaio Felipe G Lazaro',
-			cep: '12345-678',
-			address: 'Rua do Endereço',
-			number: '123',
-			district: 'Bairro',
-			complement: 'Complemento',
-			city: 'Cidade',
-			state: 'Estado',
-		},
-		{
-			id: 2,
-			responsabily: 'Kaio Felipe G Lazaro',
-			cep: '12345-678',
-			address: 'Rua do Endereço',
-			number: '123',
-			district: 'Bairro',
-			complement: 'Complemento',
-			city: 'Cidade',
-			state: 'Estado',
-		},
-	];
-
-	const [addressModal, setAddressModal] = useState<boolean>(true);
+	const [addressModal, setAddressModal] = useState<boolean>(false);
 	const openAddressModal = () => setAddressModal(true);
 	const handleCloseAddressModal = () => {
 		setAddressModal(false);
@@ -72,8 +44,13 @@ const Address: React.FC<AddressProps> = () => {
 	};
 
 	const handleEditModal = (id: number) => {
-		setAddressModalData(listAddresses.find(address => address.id === id) || initialStateAddressInterface);
+		setAddressModalData(addressess.find(address => address.id === id) || initialStateAddressInterface);
 		setAddressModal(true);
+	};
+
+	const handleDelete = (id: number) => {
+		removeAddress(id);
+		handleCloseAddressModal();
 	};
 	return (
 		<MuiContainer>
@@ -85,9 +62,9 @@ const Address: React.FC<AddressProps> = () => {
 				</Button>
 			</Box>
 			<Grid container spacing={2}>
-				{listAddresses.map(address => (
+				{addressess.map(address => (
 					<Grid item xs={12} md={6} lg={6} key={address.id}>
-						<AddressCard address={address} onEditModal={handleEditModal} />
+						<AddressCard address={address} onEditModal={handleEditModal} onDelete={handleDelete} />
 					</Grid>
 				))}
 			</Grid>
