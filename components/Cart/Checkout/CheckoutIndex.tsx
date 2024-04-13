@@ -11,10 +11,12 @@ import { useRouter } from 'next/router';
 import AddressCard from '@/components/Account/Address/components/AddressCard';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
 import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 const CheckoutIndexPage = () => {
 	const { data } = useSession();
-	const { cartItems, getTotalPrice, createCheckout } = useCartContext();
+	const { createCheckout } = useCartContext();
+	const { getTotalPrice } = useCheckoutContext();
 	const { addressess, removeAddress } = useAccountAddressContext();
 	const router = useRouter();
 	const [state, setState] = useState('');
@@ -92,7 +94,7 @@ const CheckoutIndexPage = () => {
 					<Box display="flex" alignItems="center" gap={2}>
 						<Typography variant="subtitle2">Frete</Typography>
 						<Typography variant="subtitle1" fontWeight={700}>
-							-
+							{toMoney(29.9)}
 						</Typography>
 					</Box>
 					<Box display="flex" alignItems="center" gap={2}>
@@ -111,11 +113,6 @@ const CheckoutIndexPage = () => {
 						<TextField fullWidth label="Cupom" />
 						<Button fullWidth>Aplicar Cupom</Button>
 					</Box>
-					<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
-						<Button fullWidth variant="contained" onClick={handleCheckout}>
-							Finalizar compra
-						</Button>
-					</Box>
 				</Paper>
 			</MuiContainer>
 
@@ -130,6 +127,11 @@ const CheckoutIndexPage = () => {
 						</Grid>
 					))}
 				</Paper>
+				<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
+					<Button fullWidth variant="contained" onClick={handleCheckout}>
+						Finalizar compra
+					</Button>
+				</Box>
 			</MuiContainer>
 		</>
 	);
