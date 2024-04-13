@@ -16,11 +16,13 @@ import { useCartContext } from '@/contexts/CartContext';
 
 import { MuiBadge, NextImage, MuiAvatar, MuiMenuItem, MuiMenu, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
 import { useHeaderContext } from '@/contexts/HeaderContext';
+import { useRouter } from 'next/router';
 
 const Header = () => {
 	const { cartItems } = useCartContext();
 	const { headers } = useHeaderContext();
 	const { data: session, status } = useSession();
+	const router = useRouter();
 
 	const { menu } = headers;
 
@@ -60,6 +62,10 @@ const Header = () => {
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);
 
+	const handleAccount = () => {
+		router.push('/account');
+	};
+
 	const handleSignOut = () => {
 		signOut();
 	};
@@ -80,7 +86,7 @@ const Header = () => {
 				}}
 			>
 				<MuiMenuItem>Olá, {session?.user?.name}</MuiMenuItem>
-				<MuiMenuItem onClick={() => console.log('click')}>Minha Conta</MuiMenuItem>
+				<MuiMenuItem onClick={handleAccount}>Minha Conta</MuiMenuItem>
 				<MuiMenuItem onClick={handleSignOut}>Sair</MuiMenuItem>
 			</MuiMenu>
 			<MuiContainer fixed>

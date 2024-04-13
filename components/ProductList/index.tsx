@@ -59,7 +59,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs }: Produ
 						<Grid item xs={xs ?? 12} md={4} lg={2}>
 							<ProductCard
 								key={product.id}
-								buttonText="Ver"
+								buttonText="Adicionar Carrinho"
 								id={product.id}
 								src={product.src}
 								title={product.title}

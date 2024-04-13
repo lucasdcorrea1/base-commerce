@@ -1,0 +1,80 @@
+// contexts/AccountContext.tsx
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import AccountApi from '@/service/api/AccountApi'; // Ajuste conforme o caminho correto do seu API service
+// Ajuste conforme o caminho correto da sua interface
+import { useNotification } from './NotificationContext';
+export interface AccountInterface {
+	id?: number;
+	name: string;
+	cpf: string;
+	rg: string;
+	sexo: string;
+	dataNascimento: string;
+	email: string;
+	telefone: string;
+	telefoneAdicional: string;
+}
+export interface AccountContextType {
+	account: AccountInterface | null;
+	loading: boolean;
+	fetchAccountData: () => Promise<void>;
+	updateAccountData: (account: AccountInterface) => Promise<void>;
+}
+
+const AccountContext = createContext<AccountContextType | undefined>(undefined);
+
+export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+	const [account, setAccount] = useState<AccountInterface>({
+		name: '',
+		cpf: '',
+		rg: '',
+		sexo: '',
+		dataNascimento: '',
+		email: '',
+		telefone: '',
+		telefoneAdicional: '',
+	});
+	const [loading, setLoading] = useState<boolean>(true);
+	const { showAlert } = useNotification();
+
+	const fetchAccountData = async () => {
+		setLoading(true);
+		try {
+			const accountData = await AccountApi.fetchAccount();
+			setAccount(accountData);
+			setLoading(false);
+		} catch (error) {
+			setLoading(false);
+			showAlert('Erro ao buscar dados da conta.', 'error');
+			console.error('Failed to fetch account data:', error);
+		}
+	};
+
+	const updateAccountData = async (updatedAccount: AccountInterface) => {
+		setLoading(true);
+		try {
+			await AccountApi.updateAccount(updatedAccount);
+			setAccount(updatedAccount);
+			showAlert('Dados da conta atualizados com sucesso!', 'success');
+		} catch (error) {
+			showAlert('Erro ao atualizar dados da conta.', 'error');
+			console.error('Failed to update account data:', error);
+		} finally {
+			setLoading(false);
+		}
+	};
+
+	useEffect(() => {
+		fetchAccountData();
+	}, []);
+
+	return <AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData }}>{children}</AccountContext.Provider>;
+};
+
+export const useAccountContext = () => {
+	const context = useContext(AccountContext);
+	if (!context) {
+		throw new Error('useAccountContext must be used within a AccountProvider');
+	}
+	return context;
+};
