@@ -12,9 +12,10 @@ import {
 	CartEmpty,
 	MuiBoxCartEmpty,
 } from './style';
-import ProductCard from './components/ProductCard';
+
 import { toMoney } from '@/utils/mask';
 import { useCartContext } from '@/contexts/CartContext';
+import ProductCardCart from '@/components/ProductCardCart';
 type DrawerCartProps = {
 	open: boolean;
 	onClose: () => void;
@@ -38,7 +39,7 @@ const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 				<>
 					<MuiContainer>
 						{cartItems.map(product => (
-							<ProductCard id={product.id} src={product.src} title={product.title} price={product.price} />
+							<ProductCardCart id={product.id} src={product.src} title={product.title} price={product.price} />
 						))}
 					</MuiContainer>
 					<MuiBoxActions>

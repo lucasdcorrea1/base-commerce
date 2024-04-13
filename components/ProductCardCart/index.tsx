@@ -17,14 +17,14 @@ import { Add, Close, Remove } from '@mui/icons-material';
 import { toMoney } from '@/utils/mask';
 import { useCartContext } from '@/contexts/CartContext';
 
-type ProductCardProps = {
+type ProductCardCartProps = {
 	id: number;
 	title: string;
 	price: number;
 	src: string;
 };
 
-const ProductCard = ({ id, title, price, src }: ProductCardProps) => {
+const ProductCardCart = ({ id, title, price, src }: ProductCardCartProps) => {
 	const { removeFromCart, updateItemCart, getItemQuantity } = useCartContext();
 
 	const handleAddItem = () => {
@@ -82,4 +82,4 @@ const ProductCard = ({ id, title, price, src }: ProductCardProps) => {
 	);
 };
 
-export default ProductCard;
+export default ProductCardCart;
