@@ -14,13 +14,13 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 
-type Orders = {};
+type OrdersProps = {};
 
 function createData(orderId: string, status: string, date: string, total: number, actions: string) {
 	return { orderId, status, date, total, actions };
 }
 
-const Orders = ({}: Orders) => {
+const Orders = ({}: OrdersProps) => {
 	const rows = [
 		createData('1080', 'Entregue', '10/10/2021', 100, 'Detalhes'),
 		createData('1083', 'Enviado', '10/10/2021', 100, 'Detalhes'),
