@@ -3,6 +3,7 @@
 import React, { ReactNode, createContext, useContext, useEffect, useState } from 'react';
 import { useNotification } from './NotificationContext';
 import { CartItem } from '@/models/CartInterface';
+import { useRouter } from 'next/router';
 
 // Definindo a interface dos itens do carrinho para TypeScript, se necessário
 
@@ -13,6 +14,7 @@ interface CartContextType {
 	updateItemCart: (itemId: number, quantity: number) => void;
 	getItemQuantity: (itemId: number) => number;
 	getTotalPrice: () => number;
+	createCheckout: () => void;
 	clearCart: () => void;
 }
 
@@ -27,6 +29,7 @@ const getStoredCart = (): CartItem[] => {
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [cartItems, setCartItems] = useState<CartItem[]>(getStoredCart);
 	const { showAlert } = useNotification();
+	const router = useRouter();
 
 	// Salva o carrinho atualizado no localStorage sempre que cartItems mudar
 	useEffect(() => {
@@ -78,8 +81,18 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 		setCartItems([]);
 	};
 
+	const createCheckout = () => {
+		// Supondo que você queira transferir os itens para o localStorage de checkout
+		localStorage.setItem('checkout', JSON.stringify(cartItems));
+		clearCart(); // Limpa o carrinho após iniciar o checkout
+		showAlert('Checkout iniciado!', 'success');
+		router.push('/checkout'); // Redireciona para a página de checkout
+	};
+
 	return (
-		<CartContext.Provider value={{ cartItems, addToCart, getItemQuantity, getTotalPrice, updateItemCart, removeFromCart, clearCart }}>
+		<CartContext.Provider
+			value={{ createCheckout, cartItems, addToCart, getItemQuantity, getTotalPrice, updateItemCart, removeFromCart, clearCart }}
+		>
 			{children}
 		</CartContext.Provider>
 	);
