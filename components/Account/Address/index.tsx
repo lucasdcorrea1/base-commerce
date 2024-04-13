@@ -6,30 +6,8 @@ import { Add } from '@mui/icons-material';
 import AddressModal from './components/AddressModal';
 import ConfirmModal from '@/components/ConfirmModal';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
+import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 
-export interface AddressInterface {
-	id?: number;
-	responsabily?: string;
-	cep: string;
-	address: string;
-	number: string;
-	district: string;
-	complement: string;
-	city: string;
-	state: string;
-}
-
-export const initialStateAddressInterface = {
-	id: 0,
-	responsabily: '',
-	cep: '',
-	address: '',
-	number: '',
-	district: '',
-	complement: '',
-	city: '',
-	state: '',
-};
 interface AddressProps {}
 
 const Address: React.FC<AddressProps> = () => {

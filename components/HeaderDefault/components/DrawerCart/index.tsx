@@ -16,6 +16,7 @@ import {
 import { toMoney } from '@/utils/mask';
 import { useCartContext } from '@/contexts/CartContext';
 import ProductCardCart from '@/components/ProductCardCart';
+import { useRouter } from 'next/router';
 type DrawerCartProps = {
 	open: boolean;
 	onClose: () => void;
@@ -23,7 +24,10 @@ type DrawerCartProps = {
 
 const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 	const { cartItems, getTotalPrice } = useCartContext();
-
+	const router = useRouter();
+	const handleCartPage = () => {
+		router.push('/cart');
+	};
 	return (
 		<MuiDrawer anchor="right" open={open} title="Cart" onClose={onClose}>
 			<MuiBoxtitle>
@@ -49,7 +53,7 @@ const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 						<MuiButton fullWidth variant="contained" disableElevation>
 							Comprar Agora
 						</MuiButton>
-						<MuiButton fullWidth variant="outlined" disableElevation>
+						<MuiButton onClick={handleCartPage} fullWidth variant="outlined" disableElevation>
 							Ver carrinho
 						</MuiButton>
 					</MuiBoxActions>

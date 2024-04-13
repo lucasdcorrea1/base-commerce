@@ -1,6 +1,6 @@
 // HeaderApi.ts
 
-import { Header } from '@/contexts/HeaderContext';
+import { Header } from '@/models/HeaderInterface';
 
 class HeaderApi {
 	static async fetchMenu(): Promise<Header> {

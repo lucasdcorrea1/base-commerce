@@ -1,7 +1,7 @@
 // service/api/AccountApi.ts
 // import { AccountInterface } from '@/interfaces/AccountInterface';
 
-import { AccountInterface } from '@/contexts/AccountContext';
+import { AccountInterface } from '@/models/AddressInterface';
 
 const AccountApi = {
 	fetchAccount: async (): Promise<AccountInterface> => {

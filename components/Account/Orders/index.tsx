@@ -1,5 +1,4 @@
 import { Chip } from '@mui/material';
-import { useSession } from 'next-auth/react';
 import React from 'react';
 
 import 'react-multi-carousel/lib/styles.css';

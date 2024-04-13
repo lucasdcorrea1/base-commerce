@@ -4,18 +4,9 @@ import AccountApi from '@/service/api/AccountApi'; // Ajuste conforme o caminho 
 // Ajuste conforme o caminho correto da sua interface
 import { useNotification } from './NotificationContext';
 import { AccountAddressProvider } from './AddressContext';
-export interface AccountInterface {
-	id?: number;
-	name: string;
-	cpf: string;
-	rg: string;
-	sexo: string;
-	dataNascimento: string;
-	email: string;
-	telefone: string;
-	telefoneAdicional: string;
-}
-export interface AccountContextType {
+import { AccountInterface } from '@/models/AddressInterface';
+
+interface AccountContextType {
 	account: AccountInterface | null;
 	loading: boolean;
 	fetchAccountData: () => Promise<void>;

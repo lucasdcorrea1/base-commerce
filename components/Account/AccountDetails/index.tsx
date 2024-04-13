@@ -3,7 +3,8 @@ import { Button, Dialog, DialogContent, DialogTitle, TextField, Grid } from '@mu
 import { useSession } from 'next-auth/react';
 import { Done } from '@mui/icons-material';
 import MuiContainer from '@/components/shared/MuiContainer';
-import { AccountInterface, useAccountContext } from '@/contexts/AccountContext';
+import { useAccountContext } from '@/contexts/AccountContext';
+import { AccountInterface } from '@/models/AddressInterface';
 
 type AccountDetailsProps = {};
 

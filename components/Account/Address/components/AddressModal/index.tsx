@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, TextField, Typography } from '@mui/material';
-import { AddressInterface, initialStateAddressInterface } from '../..';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
 import { stringToNumber } from '@/utils/typeof';
+import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 
 interface AddressModalProps {
 	address: AddressInterface;

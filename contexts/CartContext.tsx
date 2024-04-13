@@ -2,15 +2,9 @@
 
 import React, { ReactNode, createContext, useContext, useEffect, useState } from 'react';
 import { useNotification } from './NotificationContext';
+import { CartItem } from '@/models/CartInterface';
 
 // Definindo a interface dos itens do carrinho para TypeScript, se necessário
-export interface CartItem {
-	id: number;
-	title: string;
-	src: string;
-	price: number;
-	quantity: number;
-}
 
 interface CartContextType {
 	cartItems: CartItem[];
