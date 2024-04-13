@@ -1,34 +1,9 @@
+import { Header } from '@/models/HeaderInterface';
 import HeaderApi from '@/service/api/HeaderApi';
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 
-// Interface para definir a estrutura dos dados do produto
-
-export interface Menu {
-	id: number;
-	item: Item[];
-}
-
-export interface Item {
-	id: number;
-	itemName: string;
-	route: string;
-	subitem: SubItem[] | null;
-}
-
-export interface SubItem {
-	id: number;
-	itemName: string;
-	route: string;
-	subitem: SubItem[] | null;
-}
-
-export type Header = {
-	shopName: string;
-	menu: Menu;
-};
-
 // Interface para definir o formato do contexto
-export interface HeaderContextType {
+interface HeaderContextType {
 	headers: Header;
 	loading: boolean;
 	fetchHeaders: () => void;

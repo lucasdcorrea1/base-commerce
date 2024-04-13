@@ -1,19 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import HomeApi, { HomePage } from '@/service/api/HomeApi';
+import HomeApi from '@/service/api/HomeApi';
+import { HomePage } from '@/models/HomeInterface';
+import { Banner } from '@/models/BannerInterface';
 
-export interface SeoData {
-	title: string;
-	description: string;
-	keywords: string[];
-}
-
-export interface Banner {
-	id: number;
-	imageUrl: string;
-	link: string;
-}
-
-export interface HomeContextType {
+interface HomeContextType {
 	home: HomePage;
 	banners: Banner[];
 	loadingProducts: boolean;

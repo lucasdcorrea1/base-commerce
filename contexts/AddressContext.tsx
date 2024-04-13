@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 import AccountAddressApi from '@/service/api/AccountAddressApi';
-import { AddressInterface } from '@/components/Account/Address';
+
 import { stringToNumber } from '@/utils/typeof';
 import { useNotification } from './NotificationContext';
+import { AddressInterface } from '@/models/AddressInterface';
 
-export interface AccountAddressContextType {
+interface AccountAddressContextType {
 	addressess: AddressInterface[];
 	loading: boolean;
 	fetchZipcode: (zipcode: string) => Promise<AddressInterface>;

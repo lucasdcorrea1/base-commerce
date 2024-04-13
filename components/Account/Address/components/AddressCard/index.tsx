@@ -1,8 +1,8 @@
 import React from 'react';
 import { Button, Card, CardActions, CardContent, Typography } from '@mui/material';
 
-import { AddressInterface } from '../..';
 import { Close, Create } from '@mui/icons-material';
+import { AddressInterface } from '@/models/AddressInterface';
 
 interface AddressCardProps {
 	address: AddressInterface;

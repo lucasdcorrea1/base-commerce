@@ -7,9 +7,10 @@ import MuiContainer from '../shared/MuiContainer';
 
 import { KeyboardArrowRight } from '@mui/icons-material';
 import ProductCard from '../ProductCard';
-import { Product } from '@/service/api/HomeApi';
+
 import { Grid, Skeleton, useMediaQuery, useTheme } from '@mui/material';
 import ProductCardSkeleton from '../ProductCard/Skeleton';
+import { Product } from '@/models/ProductInterface';
 
 type ProductSliderProps = {
 	title?: string;

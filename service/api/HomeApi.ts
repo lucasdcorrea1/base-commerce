@@ -1,33 +1,8 @@
 // HomeApi.ts
 
-// import { Menu} from '@/contexts/HeaderContext';
-
-export type HomePage = {
-	seo: SeoData;
-	shopName: string;
-	products: Product[];
-	banners: Banner[];
-};
-
-export type SeoData = {
-	title: string;
-	description: string;
-	keywords: string[];
-};
-
-export type Product = {
-	id: number;
-	title: string;
-	src: string;
-	rating: number;
-	price: number;
-};
-
-type Banner = {
-	id: number;
-	imageUrl: string;
-	link: string;
-};
+import { Banner } from '@/models/BannerInterface';
+import { HomePage } from '@/models/HomeInterface';
+import { Product } from '@/models/ProductInterface';
 
 class HomeApi {
 	static async fetchHomePage(): Promise<HomePage> {

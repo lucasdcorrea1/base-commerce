@@ -13,11 +13,10 @@ import {
 	MuiTypographyFooter,
 } from './style';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
-import * as MenuContext from '@/contexts/HeaderContext';
 
 import Link from 'next/link';
 import List from '@mui/material/List';
-import Menu from '@mui/material/Menu';
+import MuiMenu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 
@@ -25,10 +24,11 @@ import { Typography, useTheme } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Close } from '@mui/icons-material';
 import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
+import { Item, Menu, SubItem } from '@/models/HeaderInterface';
 
 type DrawerDefaultProps = {
 	open: boolean;
-	menu: MenuContext.Menu;
+	menu: Menu;
 	onClose: () => void;
 };
 const DrawerMenuItem = ({ item, level = 0 }: any) => {
@@ -36,7 +36,7 @@ const DrawerMenuItem = ({ item, level = 0 }: any) => {
 
 	const [expanded, setExpanded] = useState<string | false>(false);
 
-	const handleChange = (item: MenuContext.Item) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+	const handleChange = (item: Item) => (event: React.SyntheticEvent, isExpanded: boolean) => {
 		if (item.subitem?.length) setExpanded(isExpanded ? item.itemName : false);
 	};
 
@@ -75,7 +75,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 	const router = useRouter();
 
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [currentSubmenu, setCurrentSubmenu] = useState<MenuContext.SubItem[]>([
+	const [currentSubmenu, setCurrentSubmenu] = useState<SubItem[]>([
 		{
 			id: 1,
 			itemName: 'Categorias',
@@ -109,7 +109,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 					<DrawerMenuItem item={menuItem} key={menuItem.id} />
 				))}
 			</List>
-			<Menu
+			<MuiMenu
 				id="simple-menu"
 				anchorEl={anchorEl}
 				keepMounted
@@ -123,14 +123,14 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 				}}
 			>
 				{currentSubmenu &&
-					currentSubmenu.map((subItem: MenuContext.SubItem) => (
+					currentSubmenu.map((subItem: SubItem) => (
 						<MenuItem key={subItem.id} onClick={handleClose}>
 							<Link href={subItem.route} passHref>
 								<p>{subItem.itemName}</p>
 							</Link>
 						</MenuItem>
 					))}
-			</Menu>
+			</MuiMenu>
 			<MuiContainerFooter fixed>
 				<MuiContainerDarkMode fixed>
 					<MuiPaper variant="outlined">
