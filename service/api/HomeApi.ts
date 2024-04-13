@@ -110,7 +110,7 @@ class HomeApi {
 						rating: 4.5,
 					},
 				]);
-			}, 8900); // Simula uma chamada de API assíncrona
+			}, 100); // Simula uma chamada de API assíncrona
 		});
 	}
 
