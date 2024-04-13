@@ -4,8 +4,8 @@ import AddressCard from './components/AddressCard';
 import MuiContainer from '@/components/shared/MuiContainer';
 import { Add } from '@mui/icons-material';
 import AddressModal from './components/AddressModal';
-import { useAccountAddressContext } from '@/contexts/AccountAddress';
 import ConfirmModal from '@/components/ConfirmModal';
+import { useAccountAddressContext } from '@/contexts/AccountAddressContext';
 
 export interface AddressInterface {
 	id?: number;

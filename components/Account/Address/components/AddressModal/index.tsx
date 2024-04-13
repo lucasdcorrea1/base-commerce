@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, TextField, Typography } from '@mui/material';
 import { AddressInterface, initialStateAddressInterface } from '../..';
-import { useAccountAddressContext } from '@/contexts/AccountAddress';
+import { useAccountAddressContext } from '@/contexts/AccountAddressContext';
 import { stringToNumber } from '@/utils/typeof';
 
 interface AddressModalProps {
@@ -37,7 +37,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 		} else {
 			addAddress(localAddress);
 		}
-		onClose();
+		handleClose();
 	};
 
 	const handleFetchAddress = () => {
@@ -56,6 +56,9 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 		});
 	};
 
+	const handleClose = () => {
+		onClose();
+	};
 	useEffect(() => {
 		setLocalAddress(address);
 	}, [address]);
@@ -98,7 +101,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 					</Grid>
 					{localAddress.cep.length >= 8 && (
 						<>
-							<Grid item xs={8}>
+							<Grid item xs={8} md={8}>
 								<TextField
 									fullWidth
 									label="Endereço"
@@ -107,7 +110,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 									onChange={e => handleFieldChange('address', e.target.value)}
 								/>
 							</Grid>
-							<Grid item xs={4}>
+							<Grid item xs={4} md={4}>
 								<TextField
 									fullWidth
 									label="Número"
@@ -116,7 +119,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 									onChange={e => handleFieldChange('number', e.target.value)}
 								/>
 							</Grid>
-							<Grid item xs={6}>
+							<Grid item xs={12} md={6}>
 								<TextField
 									fullWidth
 									label="Bairro"
@@ -125,7 +128,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 									onChange={e => handleFieldChange('district', e.target.value)}
 								/>
 							</Grid>
-							<Grid item xs={6}>
+							<Grid item xs={12} md={6}>
 								<TextField
 									fullWidth
 									label="Complemento"
@@ -145,6 +148,9 @@ const AddressModal: React.FC<AddressModalProps> = ({ address, open, onClose }) =
 				</Grid>
 			</DialogContent>
 			<DialogActions>
+				<Button onClick={handleClose} variant="outlined" color="error">
+					Cancelar
+				</Button>
 				<Button disabled={!isSaveEnabled} onClick={handleSaveAddress} variant="contained" color="success">
 					Salvar
 				</Button>

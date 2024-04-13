@@ -2,9 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 
 import AccountAddressApi from '@/service/api/AccountAddressApi';
 import { AddressInterface } from '@/components/Account/Address';
-
 import { stringToNumber } from '@/utils/typeof';
-
 import { useNotification } from './NotificationContext';
 
 export interface SeoData {
