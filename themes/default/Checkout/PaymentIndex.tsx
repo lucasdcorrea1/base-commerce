@@ -2,13 +2,13 @@ import React from 'react';
 
 import { PaymentProvider } from '@/contexts/PaymentContext';
 import { AccountAddressProvider } from '@/contexts/AddressContext';
-import PaymentIndexPage from '@/components/Cart/Payment/PaymentIndex';
+import PaymentPage from '@/components/Checkout/Payment/PaymentPage';
 
 const PaymentIndex = () => {
 	return (
 		<PaymentProvider>
 			<AccountAddressProvider>
-				<PaymentIndexPage />
+				<PaymentPage />
 			</AccountAddressProvider>
 		</PaymentProvider>
 	);

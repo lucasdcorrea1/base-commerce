@@ -12,7 +12,7 @@ import { AccountInterface, AddressInterface, initialStateAddressInterface } from
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { Done } from '@mui/icons-material';
 
-const CheckoutIndexPage = () => {
+const AccountPage = () => {
 	const { data } = useSession();
 
 	const { checkoutItems, checkoutShipping, getVoucher, getTotalPrice, getSubTotalPrice, createPayment } = useCheckoutContext();
@@ -104,7 +104,7 @@ const CheckoutIndexPage = () => {
 		<>
 			<MuiContainer>
 				<Typography variant="h2" fontWeight={800}>
-					Checkout
+					Conta
 				</Typography>
 			</MuiContainer>
 
@@ -195,4 +195,4 @@ const CheckoutIndexPage = () => {
 	);
 };
 
-export default CheckoutIndexPage;
+export default AccountPage;

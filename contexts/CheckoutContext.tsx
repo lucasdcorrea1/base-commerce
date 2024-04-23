@@ -163,12 +163,12 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 
 	const createPayment = () => {
 		setCheckoutStage(CheckoutStage.Payment);
-		router.push('/payment');
+		router.push('/checkout/payment');
 	};
 
 	const createOrder = () => {
 		setCheckoutState(initialStateCartCheckout);
-		router.push('/orderCreated');
+		router.push('/checkout/order');
 		showAlert('Pedido criado com sucesso!', 'success');
 	};
 

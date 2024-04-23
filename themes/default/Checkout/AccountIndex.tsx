@@ -1,17 +1,17 @@
 import React from 'react';
 
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
-import CheckoutPage from '@/components/Cart/Checkout/CheckoutIndex';
+import AccountPage from '@/components/Checkout/Account/AccountPage';
 import { AccountAddressProvider } from '@/contexts/AddressContext';
 
-const CheckoutIndex = () => {
+const AccountIndex = () => {
 	return (
 		<CheckoutProvider>
 			<AccountAddressProvider>
-				<CheckoutPage />
+				<AccountPage />
 			</AccountAddressProvider>
 		</CheckoutProvider>
 	);
 };
 
-export default CheckoutIndex;
+export default AccountIndex;

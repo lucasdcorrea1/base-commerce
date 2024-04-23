@@ -1,8 +1,8 @@
 // themes/newage/PaymentProvider.tsx
 
 import React from 'react';
-import { StoreThemeProvider } from './ThemeProvider';
-import PaymentIndex from '../Payment/PaymentIndex';
+import { StoreThemeProvider } from '../ThemeProvider';
+import PaymentIndex from '../../Checkout/PaymentIndex';
 
 interface PaymentProviderProps {
 	// children?: ReactNode; // Aqui você define que pode receber children...

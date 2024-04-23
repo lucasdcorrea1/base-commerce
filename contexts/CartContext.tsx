@@ -1,7 +1,6 @@
 // CartContext.js
 
 import React, { ReactNode, createContext, useContext, useState } from 'react';
-import { useNotification } from './NotificationContext';
 import { CartCheckout, CheckoutStage } from '@/models/CartInterface';
 import { useRouter } from 'next/router';
 import { useCheckoutContext } from './CheckoutContext';
@@ -17,7 +16,6 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	const router = useRouter();
 
 	const { checkoutItems, getTotalPrice, updateCheckout, updateCheckoutVoucher } = useCheckoutContext();
-	const { showAlert } = useNotification();
 
 	const [loading, setLoading] = useState<boolean>(true);
 
@@ -35,8 +33,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 		if (checkoutCopy.checkout.voucher.name !== '') updateCheckoutVoucher(checkoutCopy.checkout.voucher);
 
 		updateCheckout(checkoutCopy);
-		showAlert('Checkout iniciado!', 'success');
-		router.push('/checkout');
+		router.push('/checkout/account');
 		setLoading(false);
 	};
 

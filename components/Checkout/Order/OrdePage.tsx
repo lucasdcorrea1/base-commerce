@@ -5,7 +5,7 @@ import { Box, Button, Typography } from '@mui/material';
 import MuiContainer from '@/components/shared/MuiContainer';
 import { useRouter } from 'next/router';
 
-const OrderCreatedPage = () => {
+const OrdePage = () => {
 	const router = useRouter();
 
 	const handleProductPage = () => {
@@ -30,4 +30,4 @@ const OrderCreatedPage = () => {
 	);
 };
 
-export default OrderCreatedPage;
+export default OrdePage;

@@ -25,10 +25,10 @@ type DrawerCartProps = {
 };
 
 const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
-	const { checkoutItems, checkoutState, getTotalPrice } = useCheckoutContext();
+	const { checkoutItems, getTotalPrice } = useCheckoutContext();
 	const router = useRouter();
 	const handleCartPage = () => {
-		router.push('/cart');
+		router.push('/checkout/cart');
 	};
 
 	return (
@@ -53,11 +53,8 @@ const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 						<MuiTypograpyhy variant="subtitle1" fontWeight={600}>
 							Total: {toMoney(getTotalPrice())}
 						</MuiTypograpyhy>
-						<MuiButton fullWidth variant="contained" disableElevation>
+						<MuiButton onClick={handleCartPage} fullWidth variant="contained" disableElevation>
 							Comprar Agora
-						</MuiButton>
-						<MuiButton onClick={handleCartPage} fullWidth variant="outlined" disableElevation>
-							Ver carrinho
 						</MuiButton>
 					</MuiBoxActions>
 				</>

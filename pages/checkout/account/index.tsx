@@ -22,31 +22,31 @@ import { CheckoutProvider } from '@/contexts/CheckoutContext';
 // 	};
 // };
 
-const PaymentPage: React.FC = () => {
+const AccountPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);
 	const theme = context?.theme;
 
-	const [PaymentProviderComponent, setPaymentProviderComponent] = useState<React.ComponentType<any> | null>(null);
+	const [CheckoutProviderComponent, setCheckoutProviderComponent] = useState<React.ComponentType<any> | null>(null);
 
 	useEffect(() => {
 		const getAccountProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/PaymentProvider.tsx`);
-				setPaymentProviderComponent(() => module.default);
+				const module = await import(`@/themes/${theme}/Provider/Checkout/AccountProvider.tsx`);
+				setCheckoutProviderComponent(() => module.default);
 			} catch (error) {
 				console.error(`Failed to load AccountProvider for theme "${theme}"`, error);
-				setPaymentProviderComponent(null); // Considerar definir um fallback aqui
+				setCheckoutProviderComponent(null); // Considerar definir um fallback aqui
 			}
 		};
 
 		getAccountProvider();
 	}, [theme]);
 
-	// if (!PaymentProviderComponent) {
+	// if (!CheckoutProviderComponent) {
 	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
 	// }
 	// Renderiza o componente dinâmico com suporte para children
-	return <>{PaymentProviderComponent && <PaymentProviderComponent />}</>;
+	return <>{CheckoutProviderComponent && <CheckoutProviderComponent />}</>;
 };
 
-export default PaymentPage;
+export default AccountPage;

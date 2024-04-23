@@ -23,7 +23,7 @@ import { useTheme } from '@mui/material/styles';
 import { CartCheckout, Shipping, initialStateCartCheckout } from '@/models/CartInterface';
 import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
-import AddressCard from '../Account/Address/components/AddressCard';
+import AddressCard from '../../Account/Address/components/AddressCard';
 
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { CreditCard, Delete, Edit } from '@mui/icons-material';

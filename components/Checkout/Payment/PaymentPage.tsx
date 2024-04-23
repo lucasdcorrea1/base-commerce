@@ -36,7 +36,7 @@ import { usePaymentContext } from '@/contexts/PaymentContext';
 import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
-const PaymentIndexPage = () => {
+const PaymentPage = () => {
 	// const { data } = useSession();
 	// const { createCheckout } = useCartContext();
 	const { checkoutShipping, getTotalPrice, getSubTotalPrice, getVoucher, createOrder } = useCheckoutContext();
@@ -289,4 +289,4 @@ const PaymentIndexPage = () => {
 	);
 };
 
-export default PaymentIndexPage;
+export default PaymentPage;
