@@ -39,7 +39,7 @@ import { useCheckoutContext } from '@/contexts/CheckoutContext';
 const PaymentIndexPage = () => {
 	// const { data } = useSession();
 	// const { createCheckout } = useCartContext();
-	const { checkoutShipping, getTotalPrice, getSubTotalPrice, getVoucher } = useCheckoutContext();
+	const { checkoutShipping, getTotalPrice, getSubTotalPrice, getVoucher, createOrder } = useCheckoutContext();
 	const { addressess, removeAddress } = useAccountAddressContext();
 	const router = useRouter();
 	const [state, setState] = useState('');
@@ -60,9 +60,8 @@ const PaymentIndexPage = () => {
 		router.push('/product');
 	};
 
-	const handleCheckout = () => {
-		// createCheckout();
-		console.log('handleCheckout');
+	const handleOrder = () => {
+		createOrder();
 	};
 
 	const [addressModalData, setAddressModalData] = useState<AddressInterface>(initialStateAddressInterface);
@@ -280,7 +279,7 @@ const PaymentIndexPage = () => {
 						</Box>
 					</Paper>
 					<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
-						<Button fullWidth variant="contained" onClick={handleCheckout}>
+						<Button fullWidth variant="contained" onClick={handleOrder}>
 							Finalizar compra
 						</Button>
 					</Box>{' '}

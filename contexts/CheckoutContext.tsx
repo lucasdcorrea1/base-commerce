@@ -17,6 +17,8 @@ interface CheckoutContextType {
 	checkoutCheckout: Checkout;
 	checkoutAddress: AddressInterface;
 	createCheckout: (checkout: CartCheckout) => void;
+	createPayment: () => void;
+	createOrder: () => void;
 	addCheckoutItem: (item: CartItem) => void;
 	addCheckoutVoucher: (voucher: Voucher) => void;
 	removeCheckoutVoucher: () => void;
@@ -32,7 +34,6 @@ interface CheckoutContextType {
 	getTotalPrice: () => number;
 	getSubTotalPrice: () => number;
 	clearCheckout: () => void;
-	createPayment: () => void;
 	setCheckoutStage: (stage: CheckoutStage) => void;
 }
 
@@ -129,9 +130,7 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 
 	const createCheckout = (checkout: CartCheckout) => {
 		setLoading(true);
-
 		showAlert('Checkout iniciado!', 'success');
-
 		setLoading(false);
 	};
 
@@ -161,10 +160,16 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 	const updateCheckoutVoucher = (voucher: Voucher) => {
 		setCheckoutState({ ...checkoutState, checkout: { ...checkoutState.checkout, voucher } });
 	};
+
 	const createPayment = () => {
 		setCheckoutStage(CheckoutStage.Payment);
 		router.push('/payment');
-		showAlert('Pagamento criado!', 'success');
+	};
+
+	const createOrder = () => {
+		setCheckoutState(initialStateCartCheckout);
+		router.push('/orderCreated');
+		showAlert('Pedido criado com sucesso!', 'success');
 	};
 
 	return (
@@ -172,6 +177,8 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 			value={{
 				loading,
 				createCheckout,
+				createPayment,
+				createOrder,
 				checkoutState,
 				checkoutShipping: checkoutState.shipping,
 				checkoutItems: checkoutState.items,
@@ -204,7 +211,6 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 				getVoucher: () => checkoutState.checkout.voucher,
 				clearCheckout,
 				setCheckoutStage,
-				createPayment,
 			}}
 		>
 			{children}
