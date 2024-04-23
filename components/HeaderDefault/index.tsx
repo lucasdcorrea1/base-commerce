@@ -12,14 +12,14 @@ import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
 import DrawerSearch from './components/DrawerSearch';
 
-import { useCartContext } from '@/contexts/CartContext';
-
 import { MuiBadge, NextImage, MuiAvatar, MuiMenuItem, MuiMenu, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
 import { useHeaderContext } from '@/contexts/HeaderContext';
 import { useRouter } from 'next/router';
 
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
+
 const Header = () => {
-	const { cartItems } = useCartContext();
+	const { checkoutItems } = useCheckoutContext();
 	const { headers } = useHeaderContext();
 	const { data: session, status } = useSession();
 	const router = useRouter();
@@ -103,7 +103,7 @@ const Header = () => {
 								{status === 'authenticated' ? <MuiAvatar src={session?.user?.image ?? ''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
-								<MuiBadge badgeContent={cartItems.length} color="primary">
+								<MuiBadge badgeContent={checkoutItems.length} color="primary">
 									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>
@@ -128,7 +128,7 @@ const Header = () => {
 								{status === 'authenticated' ? <MuiAvatar src={session?.user?.image ?? ''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
-								<MuiBadge badgeContent={cartItems.length} color="primary">
+								<MuiBadge badgeContent={checkoutItems.length} color="primary">
 									<ShoppingBagOutlined fontSize="medium" />
 								</MuiBadge>
 							</MuiButton>

@@ -15,43 +15,45 @@ import 'react-multi-carousel/lib/styles.css';
 
 import { Add, Close, Remove } from '@mui/icons-material';
 import { toMoney } from '@/utils/mask';
-import { useCartContext } from '@/contexts/CartContext';
+
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 type ProductCardCartProps = {
 	id: number;
 	title: string;
+	maxHeight?: number;
 	price: number;
 	src: string;
 };
 
-const ProductCardCart = ({ id, title, price, src }: ProductCardCartProps) => {
-	const { removeFromCart, updateItemCart, getItemQuantity } = useCartContext();
+const ProductCardCart = ({ id, title, maxHeight, price, src }: ProductCardCartProps) => {
+	const { removeCheckoutItem, updateCheckoutItem, getCheckoutItemQuantity } = useCheckoutContext();
 
 	const handleAddItem = () => {
-		const quantityFinal = getItemQuantity(id) + 1;
-		updateItemCart(id, quantityFinal);
+		const quantityFinal = getCheckoutItemQuantity(id) + 1;
+		updateCheckoutItem(id, quantityFinal);
 	};
 
 	const handleRemoveItem = () => {
-		const quantityFinal = getItemQuantity(id) - 1;
-		updateItemCart(id, quantityFinal);
+		const quantityFinal = getCheckoutItemQuantity(id) - 1;
+		updateCheckoutItem(id, quantityFinal);
 	};
 
 	const removeCart = () => {
-		removeFromCart(id);
+		removeCheckoutItem(id);
 	};
 	return (
 		<>
-			<MuiPaper elevation={0}>
+			<MuiPaper elevation={0} sx={{ maxHeight: maxHeight ?? 'auto' }}>
 				<MuiGrid container>
 					<MuiGrid item xs={1} display="flex" flexDirection="column" alignItems="center" alignContent="center" justifyContent="center">
 						<MuiIconButtonQuantity variant="outlined" onClick={handleAddItem}>
 							<Add fontSize="small" />
 						</MuiIconButtonQuantity>
 						<MuiTypography variant="subtitle2" textAlign="center" fontWeight={600}>
-							{getItemQuantity(id)}
+							{getCheckoutItemQuantity(id)}
 						</MuiTypography>
-						<MuiIconButtonQuantity variant="outlined" onClick={handleRemoveItem} disabled={getItemQuantity(id) <= 1}>
+						<MuiIconButtonQuantity variant="outlined" onClick={handleRemoveItem} disabled={getCheckoutItemQuantity(id) <= 1}>
 							<Remove fontSize="small" />
 						</MuiIconButtonQuantity>
 					</MuiGrid>
@@ -65,10 +67,10 @@ const ProductCardCart = ({ id, title, price, src }: ProductCardCartProps) => {
 							{title}
 						</TitleProduct>
 						<PriceCounter variant="subtitle2" gutterBottom fontWeight={200}>
-							{toMoney(price)} x {getItemQuantity(id)}
+							{toMoney(price)} x {getCheckoutItemQuantity(id)}
 						</PriceCounter>
 						<PriceProduct variant="subtitle2" gutterBottom fontWeight={700} color="primary">
-							{toMoney(price * getItemQuantity(id))}
+							{toMoney(price * getCheckoutItemQuantity(id))}
 						</PriceProduct>
 					</MuiGrid>
 					<MuiGrid item xs={1} display="flex" alignItems="center">

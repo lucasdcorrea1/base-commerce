@@ -1,28 +1,52 @@
 import React, { useEffect, useState } from 'react';
 
-import { Box, Button, Divider, Grid, Paper, TextField, Typography } from '@mui/material';
-
+import { Box, Button, Grid, Paper, TextField, Typography, useMediaQuery } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 import MuiContainer from '@/components/shared/MuiContainer';
 import { signOut, useSession } from 'next-auth/react';
-import { useCartContext } from '@/contexts/CartContext';
-
 import { toMoney } from '@/utils/mask';
 import { useRouter } from 'next/router';
 import AddressCard from '@/components/Account/Address/components/AddressCard';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
-import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
+import { AccountInterface, AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
+import { Done } from '@mui/icons-material';
 
 const CheckoutIndexPage = () => {
 	const { data } = useSession();
-	const { createCheckout } = useCartContext();
-	const { getTotalPrice } = useCheckoutContext();
+
+	const { checkoutItems, checkoutShipping, getVoucher, getTotalPrice, getSubTotalPrice, createPayment } = useCheckoutContext();
 	const { addressess, removeAddress } = useAccountAddressContext();
 	const router = useRouter();
 	const [state, setState] = useState('');
-	const { name } = data?.user || {};
+	const { name, email } = data?.user || {};
+	const theme = useTheme();
 
-	console.log(addressess);
+	const [details, setDetails] = useState<AccountInterface>({
+		name: name || '',
+		email: email || '',
+		cpf: '',
+		rg: '',
+		sexo: '',
+		dataNascimento: '',
+		telefone: '',
+		telefoneAdicional: '',
+	});
+
+	useEffect(() => {
+		setDetails(prev => ({
+			...prev,
+			name: name || prev.name,
+			email: email || prev.email,
+		}));
+	}, [name, email]);
+
+	const handleInputChange = (field: string, value: string) => {
+		setDetails(prev => ({ ...prev, [field]: value }));
+	};
+
+	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
+
 	const handleState = (state: string) => {
 		setState(state);
 
@@ -34,7 +58,7 @@ const CheckoutIndexPage = () => {
 	};
 
 	const handleCheckout = () => {
-		createCheckout();
+		createPayment();
 	};
 
 	const [addressModalData, setAddressModalData] = useState<AddressInterface>(initialStateAddressInterface);
@@ -75,63 +99,97 @@ const CheckoutIndexPage = () => {
 		removeAddress(id);
 		handleCloseAddressModal();
 	};
+
 	return (
 		<>
-			<Box padding={2}>
+			<MuiContainer>
 				<Typography variant="h2" fontWeight={800}>
 					Checkout
 				</Typography>
-			</Box>
-			<Paper elevation={0}></Paper>
-			<MuiContainer>
-				<Paper sx={{ padding: 2 }}>
-					<Box display="flex" alignItems="center" gap={2}>
-						<Typography variant="subtitle2">Total</Typography>
-						<Typography variant="subtitle1" fontWeight={700}>
-							{toMoney(getTotalPrice())}
-						</Typography>
-					</Box>
-					<Box display="flex" alignItems="center" gap={2}>
-						<Typography variant="subtitle2">Frete</Typography>
-						<Typography variant="subtitle1" fontWeight={700}>
-							{toMoney(29.9)}
-						</Typography>
-					</Box>
-					<Box display="flex" alignItems="center" gap={2}>
-						<Typography variant="subtitle2">Desconto</Typography>
-						<Typography variant="subtitle1" fontWeight={700}>
-							-
-						</Typography>
-					</Box>
-					<Divider />
-					<Box display="flex" alignItems="center" gap={2}>
-						<Typography variant="h6" fontWeight={800}>
-							{toMoney(getTotalPrice() + 29.9)}
-						</Typography>
-					</Box>
-					<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
-						<TextField fullWidth label="Cupom" />
-						<Button fullWidth>Aplicar Cupom</Button>
-					</Box>
-				</Paper>
 			</MuiContainer>
 
 			<MuiContainer>
-				<Paper sx={{ padding: 2 }}>
-					<Typography variant="subtitle2" fontWeight={700}>
-						Endereço de entrega
-					</Typography>
-					{addressess.map(address => (
-						<Grid item xs={12} md={6} lg={6} key={address.id}>
-							<AddressCard address={address} onEditModal={handleEditModal} onDelete={handleDeleteConfirmModal} />
-						</Grid>
-					))}
-				</Paper>
-				<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
-					<Button fullWidth variant="contained" onClick={handleCheckout}>
-						Finalizar compra
-					</Button>
-				</Box>
+				<Grid spacing={2} container xs={12} display="flex" flexDirection="row-reverse">
+					<Grid item xs={12} lg={4}>
+						<Paper sx={{ padding: 2 }}>
+							<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+								<Typography variant="subtitle2">Sub total</Typography>
+								<Typography variant="subtitle1" fontWeight={700}>
+									{toMoney(getSubTotalPrice())}
+								</Typography>
+							</Box>
+							{getVoucher().name != '' && (
+								<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+									<Typography variant="subtitle2" display="flex" alignItems="center" gap={1}>
+										Desconto
+										<Typography color="primary" variant="subtitle2" fontWeight={700} fontSize={10}>
+											({getVoucher().name} - {getVoucher().quantity}%)
+										</Typography>
+									</Typography>
+									<Typography color="error" variant="subtitle1" fontWeight={700}>
+										- {toMoney((getSubTotalPrice() * getVoucher().quantity) / 100)}
+									</Typography>
+								</Box>
+							)}
+							<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+								<Typography variant="subtitle2">Frete {checkoutShipping.type}</Typography>
+								<Typography variant="subtitle1" fontWeight={700}>
+									{toMoney(checkoutShipping.price)}
+								</Typography>
+							</Box>
+
+							<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+								<Typography variant="subtitle2">Total</Typography>
+								<Typography variant="subtitle1" fontWeight={700} fontSize={18}>
+									{toMoney(getTotalPrice())}
+								</Typography>
+							</Box>
+						</Paper>
+					</Grid>
+					{/* {!isLargeScreen && <Box padding={2}>a</Box>} */}
+					<Grid item xs={12} lg={8}>
+						<Paper sx={{ padding: 2, marginTop: isLargeScreen ? 0 : 2 }}>
+							<Typography variant="subtitle2" fontWeight={700}>
+								Dados para faturamento
+							</Typography>
+
+							<Grid container spacing={2} marginTop={2}>
+								<Grid item xs={12}>
+									<TextField fullWidth required value={details.name} label="Nome Completo" />
+								</Grid>
+								<Grid item xs={12}>
+									<TextField fullWidth disabled value={details.email} label="E-mail" />
+								</Grid>
+								<Grid item xs={12}>
+									<TextField fullWidth required value={details.cpf} onChange={e => handleInputChange('cpf', e.target.value)} label="CPF" />
+								</Grid>
+								<Grid item xs={12}>
+									<TextField
+										fullWidth
+										required
+										value={details.dataNascimento}
+										onChange={e => handleInputChange('dataNascimento', e.target.value)}
+										label="Data de Nascimento"
+									/>
+								</Grid>
+								<Grid item xs={12}>
+									<TextField
+										fullWidth
+										required
+										value={details.telefone}
+										onChange={e => handleInputChange('telefone', e.target.value)}
+										label="Telefone"
+									/>
+								</Grid>
+							</Grid>
+						</Paper>
+						<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
+							<Button fullWidth variant="contained" onClick={handleCheckout}>
+								Finalizar compra
+							</Button>
+						</Box>
+					</Grid>
+				</Grid>
 			</MuiContainer>
 		</>
 	);

@@ -13,36 +13,39 @@ import {
 	MuiBoxCartEmpty,
 } from './style';
 
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
+
 import { toMoney } from '@/utils/mask';
-import { useCartContext } from '@/contexts/CartContext';
 import ProductCardCart from '@/components/ProductCardCart';
 import { useRouter } from 'next/router';
+import { useEffect } from 'react';
 type DrawerCartProps = {
 	open: boolean;
 	onClose: () => void;
 };
 
 const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
-	const { cartItems, getTotalPrice } = useCartContext();
+	const { checkoutItems, checkoutState, getTotalPrice } = useCheckoutContext();
 	const router = useRouter();
 	const handleCartPage = () => {
 		router.push('/cart');
 	};
+
 	return (
 		<MuiDrawer anchor="right" open={open} title="Cart" onClose={onClose}>
 			<MuiBoxtitle>
 				<MuiBox>
 					<ShoppingBagOutlined />
-					<MuiTypograpyhy variant="subtitle2">{cartItems.length} items</MuiTypograpyhy>
+					<MuiTypograpyhy variant="subtitle2">{checkoutItems.length} items</MuiTypograpyhy>
 				</MuiBox>
 				<MuiIconButton onClick={onClose}>
 					<Close />
 				</MuiIconButton>
 			</MuiBoxtitle>
-			{cartItems.length > 0 ? (
+			{checkoutItems.length > 0 ? (
 				<>
 					<MuiContainer>
-						{cartItems.map(product => (
+						{checkoutItems.map(product => (
 							<ProductCardCart id={product.id} src={product.src} title={product.title} price={product.price} />
 						))}
 					</MuiContainer>

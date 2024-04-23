@@ -3,7 +3,7 @@ import React from 'react';
 import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
-import { useCartContext } from '@/contexts/CartContext';
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 type ProductCardProps = {
 	id: number;
@@ -15,10 +15,10 @@ type ProductCardProps = {
 };
 
 const ProductCard = ({ id, title, price, src, rating, buttonText }: ProductCardProps) => {
-	const { addToCart } = useCartContext();
+	const { addCheckoutItem } = useCheckoutContext();
 
 	const handleAddToCart = () => {
-		addToCart({ id: id, title: title, src: src, price, quantity: 1 });
+		addCheckoutItem({ id: id, title: title, src: src, price, quantity: 1 });
 	};
 	return (
 		<>
