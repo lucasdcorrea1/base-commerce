@@ -100,7 +100,7 @@ class HomeApi {
 						link: 'https://example.com',
 					},
 				]);
-			}, 8000); // Simula uma chamada de API assíncrona
+			}, 1000); // Simula uma chamada de API assíncrona
 		});
 	}
 

@@ -12,17 +12,21 @@ type ProductCardProps = {
 	src: string;
 	rating?: number;
 	buttonText?: string;
+	onClick: (id: number) => void;
 };
 
-const ProductCard = ({ id, title, price, src, rating, buttonText }: ProductCardProps) => {
+const ProductCard = ({ id, title, price, src, rating, buttonText, onClick }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
 
 	const handleAddToCart = () => {
 		addCheckoutItem({ id: id, title: title, src: src, price, quantity: 1 });
 	};
+
+	const handleOnClick = () => onClick(id);
+
 	return (
 		<>
-			<MuiPaper elevation={0}>
+			<MuiPaper onClick={handleOnClick} elevation={0}>
 				<MuiContainer>
 					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>

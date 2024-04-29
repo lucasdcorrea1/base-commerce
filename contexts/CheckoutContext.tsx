@@ -1,10 +1,12 @@
 // CheckoutContext.js
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+
 import { useNotification } from './NotificationContext';
 import { CartCheckout, CartItem, Checkout, CheckoutStage, Shipping, Voucher, initialStateCartCheckout } from '@/models/CartInterface';
-import { useRouter } from 'next/router';
 import { AddressInterface } from '@/models/AddressInterface';
+
+import { useRouter } from 'next/router';
 import { stringToNumber } from '@/utils/typeof';
 import AccountAddressApi from '@/service/api/AccountAddressApi';
 

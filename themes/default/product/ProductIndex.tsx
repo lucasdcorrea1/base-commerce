@@ -43,7 +43,7 @@ const ProductIndex = () => {
 					</Grid>
 				)}
 				<Grid item xs={isLargeScreen ? 9 : 12}>
-					<ProductList priority="h2" title="Nossos Produtos" loading={false} products={products} xs={12} />
+					<ProductList priority="h2" title="Nossos Produtos" loading={false} products={products} xs={6} lg={4} />
 				</Grid>
 			</Grid>
 

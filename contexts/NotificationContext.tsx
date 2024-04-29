@@ -32,7 +32,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
 	return (
 		<NotificationContext.Provider value={contextValue}>
 			{children}
-			<Snackbar open={open} autoHideDuration={6000} onClose={handleClose}>
+			<Snackbar open={open} autoHideDuration={4000} onClose={handleClose}>
 				<MuiAlert elevation={6} variant="filled" onClose={handleClose} severity={severity}>
 					{message}
 				</MuiAlert>
