@@ -31,7 +31,7 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 				<MuiBox>
 					<TextField size="small" fullWidth label="Email" placeholder="Digite o seu e-mail" variant="outlined" />
 					<TextField size="small" fullWidth label="Senha" placeholder="Digite o sua senha" variant="outlined" />
-					<ButtonLogin disableElevation variant="contained">
+					<ButtonLogin disabled disableElevation variant="contained">
 						Entrar
 					</ButtonLogin>
 				</MuiBox>
@@ -41,26 +41,26 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 					</Typography>
 				</Divider>
 				<MuiBox>
-					<ButtonFacebook onClick={handleFacebookLogin} disableElevation variant="contained">
-						<FacebookRounded fontSize="small" />
-						Entrar com Facebook
-					</ButtonFacebook>
 					<ButtonGoogle onClick={handleGoogleLogin} disableElevation variant="contained">
 						<Google fontSize="small" />
 						Entrar com Google
 					</ButtonGoogle>
+					<ButtonFacebook disabled onClick={handleFacebookLogin} disableElevation variant="contained">
+						<FacebookRounded fontSize="small" />
+						Entrar com Facebook
+					</ButtonFacebook>
 				</MuiBox>
 				<Divider />
 				<MuiBox>
 					<Typography variant="subtitle2" fontWeight={400}>
 						Não tem uma conta?
-						<Button onClick={() => router.push('/cadastro')} color="primary">
+						<Button disabled onClick={() => router.push('/cadastro')} color="primary">
 							Cadastre-se
 						</Button>
 					</Typography>
 					<Typography variant="subtitle2" fontWeight={400}>
 						Esqueceu sua senha?
-						<Button onClick={() => router.push('/cadastro')} color="primary">
+						<Button disabled onClick={() => router.push('/cadastro')} color="primary">
 							Recuperar
 						</Button>
 					</Typography>
