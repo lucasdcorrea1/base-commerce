@@ -25,39 +25,6 @@ type ProductListProps = {
 };
 
 const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg }: ProductListProps) => {
-	const { addCheckoutItem } = useCheckoutContext();
-
-	const [modal, setModal] = useState<boolean>(false);
-	const openModal = () => setModal(true);
-	const handleCloseModal = () => {
-		setModal(false);
-		setProductModal({} as Product);
-	};
-
-	const findProduct = (id: number) => {
-		return products.find(product => product.id === id);
-	};
-
-	const [productModal, setProductModal] = useState({} as Product);
-
-	const handleOpenModalProduct = (id: number) => {
-		const product = findProduct(id);
-		if (product) {
-			setProductModal(product);
-			openModal();
-		}
-	};
-
-	const handleAddToCart = () => {
-		addCheckoutItem({
-			id: productModal.id,
-			title: productModal.title,
-			price: productModal.price,
-			src: productModal.src,
-			quantity: 1,
-		});
-		handleCloseModal();
-	};
 	if (loading) {
 		return (
 			<MuiContainerBody>
@@ -81,45 +48,6 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 
 	return (
 		<MuiContainerBody>
-			<Dialog fullWidth open={modal} onClose={handleCloseModal}>
-				<DialogTitle display="flex" justifyContent="end">
-					<IconButton onClick={handleCloseModal}>
-						<Close />
-					</IconButton>
-				</DialogTitle>
-				<DialogContent>
-					<Grid container spacing={1}>
-						<Grid item xs={12}>
-							<Box minHeight={150}>
-								<MuiContainer>
-									<Box height={300} position="relative">
-										<MuiImage src={productModal.src} alt="Imagem banner" layout="fill" objectFit="contain" />
-									</Box>
-								</MuiContainer>
-							</Box>
-						</Grid>
-						<Grid item xs={12}>
-							<Box>
-								<MuiContainer>
-									<Typography variant="h6" fontWeight={700}>
-										{productModal.title}
-									</Typography>
-									<Typography color="primary" variant="subtitle2" fontWeight={700}>
-										{toMoney(productModal.price)}
-									</Typography>
-									<Rating value={productModal.rating} readOnly />
-									<Typography variant="subtitle1">{productModal.description}</Typography>
-								</MuiContainer>
-							</Box>
-						</Grid>
-					</Grid>
-					<Box>
-						<Button onClick={handleAddToCart} variant="contained" fullWidth>
-							Adicionar ao carrinho
-						</Button>
-					</Box>
-				</DialogContent>
-			</Dialog>
 			<MuiContainerPadding>
 				<MuiTypography variant={priority === 'h2' ? 'h2' : 'h6'} fontWeight={900}>
 					{title}
@@ -135,16 +63,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 				<Grid container spacing={1} xs={12} md={12} lg={12}>
 					{products.slice(0, maxItems ? maxItems : products.length).map(product => (
 						<Grid item xs={xs ?? 12} md={md ?? 4} lg={lg ?? 2}>
-							<ProductCard
-								onClick={handleOpenModalProduct}
-								key={product.id}
-								buttonText="Adicionar Carrinho"
-								id={product.id}
-								src={product.src}
-								title={product.title}
-								price={product.price}
-								rating={product.rating}
-							/>
+							<ProductCard key={product.id} buttonText="Adicionar Carrinho" product={product} />
 						</Grid>
 					))}
 				</Grid>

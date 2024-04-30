@@ -34,6 +34,8 @@ class HomeApi {
 						title: 'Camiseta preta e branca',
 						price: 89.9,
 						rating: 3.5,
+						description:
+							'Camiseta preta e branca com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 2,
@@ -41,6 +43,8 @@ class HomeApi {
 						title: 'Camiseta aconchegante verde',
 						price: 299.9,
 						rating: 4.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 3,
@@ -48,6 +52,8 @@ class HomeApi {
 						title: 'Roupa Amarela Casual',
 						price: 59.9,
 						rating: 4.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 4,
@@ -55,6 +61,8 @@ class HomeApi {
 						title: 'Calça Jeans',
 						price: 119.9,
 						rating: 4.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 5,
@@ -62,6 +70,8 @@ class HomeApi {
 						title: 'Camiseta preta e branca',
 						price: 99.9,
 						rating: 3.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 6,
@@ -69,6 +79,8 @@ class HomeApi {
 						title: 'Camiseta aconchegante verde',
 						price: 299.9,
 						rating: 4.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 7,
@@ -76,6 +88,8 @@ class HomeApi {
 						title: 'Roupa Amarela Casual',
 						price: 59.9,
 						rating: 4.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 					{
 						id: 8,
@@ -83,6 +97,8 @@ class HomeApi {
 						title: 'Calça Jeans',
 						price: 119.9,
 						rating: 4.5,
+						description:
+							'Camiseta aconchegante verde com detalhes em cinza, feita de algodão e poliéster. Disponível nos tamanhos P, M, G e GG.',
 					},
 				]);
 			}, 100); // Simula uma chamada de API assíncrona

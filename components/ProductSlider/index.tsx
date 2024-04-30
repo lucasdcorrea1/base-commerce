@@ -89,7 +89,7 @@ const ProductSlider = ({ title, products, loading }: ProductSliderProps) => {
 			>
 				{products.map(product => (
 					<MuiContainer>
-						<ProductCard id={product.id} src={product.src} title={product.title} price={product.price} rating={product.rating} />
+						<ProductCard product={product} />
 					</MuiContainer>
 				))}
 			</MultiCarousel>
