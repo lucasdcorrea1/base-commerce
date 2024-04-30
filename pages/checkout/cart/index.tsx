@@ -4,23 +4,6 @@ import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { getSession } from 'next-auth/react';
 
-export const getServerSideProps = async (context: any) => {
-	const session = await getSession(context);
-
-	if (!session) {
-		return {
-			redirect: {
-				destination: '/',
-				permanent: false,
-			},
-		};
-	}
-
-	return {
-		props: { session }, // Envie a sessão para a página, se necessário
-	};
-};
-
 const CartPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);
 	const theme = context?.theme;

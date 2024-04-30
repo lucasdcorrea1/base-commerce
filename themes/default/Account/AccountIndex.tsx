@@ -9,22 +9,7 @@ import Account from '@/components/Account';
 
 const AccountIndex = () => {
 	const { data } = useSession();
-
 	const { name } = data?.user || {};
-
-	const [state, setState] = useState('');
-
-	const handleState = (state: string) => {
-		setState(state);
-
-		if (state === 'logout') signOut();
-	};
-
-	const handleBack = () => setState('');
-
-	useEffect(() => {
-		console.log(state);
-	}, [state]);
 
 	return (
 		<MuiContainer>

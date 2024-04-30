@@ -130,7 +130,7 @@ const PaymentPage = () => {
 				Pagamento
 			</Typography>
 
-			<Grid marginTop={2} container gap={2} xs={12} display="flex" flexDirection="row-reverse">
+			<Grid marginTop={2} container columnSpacing={2} xs={12} display="flex" flexDirection="row-reverse">
 				<Grid item xs={12} lg={4}>
 					<Paper elevation={0} sx={{ padding: 2 }}>
 						<Box display="flex" flexDirection="column">
