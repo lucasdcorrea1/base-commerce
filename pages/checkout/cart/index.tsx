@@ -30,7 +30,7 @@ const CartPage: React.FC = () => {
 	useEffect(() => {
 		const getAccountProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/CartProvider.tsx`);
+				const module = await import(`@/themes/${theme}/Provider/Checkout/CartProvider.tsx`);
 				setCartProviderComponent(() => module.default);
 			} catch (error) {
 				console.error(`Failed to load AccountProvider for theme "${theme}"`, error);

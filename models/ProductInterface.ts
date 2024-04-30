@@ -4,4 +4,5 @@ export interface Product {
 	src: string;
 	rating: number;
 	price: number;
+	description: string;
 }

@@ -23,6 +23,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 			src: '',
 			rating: 0,
 			price: 0,
+			description: '',
 		},
 	]);
 

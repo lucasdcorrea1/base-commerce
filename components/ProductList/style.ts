@@ -1,6 +1,7 @@
-import { Button, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import MuiContainer from '../shared/MuiContainer';
 import { styled } from '@mui/material/styles';
+import Image from 'next/image';
 
 export const MuiTypography = styled(Typography)`
 	padding: 12px 0;
@@ -28,3 +29,5 @@ export const MuiContainerPadding = styled(MuiContainer)`
 		padding: 18px 16px 0 16px;
 	}
 `;
+
+export const MuiImage = styled(Image)``;

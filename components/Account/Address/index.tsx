@@ -64,7 +64,6 @@ const Address: React.FC<AddressProps> = () => {
 			</Box>
 			{addressess.length === 0 ? (
 				<Typography variant="subtitle2" fontWeight={700}>
-					{' '}
 					Nenhum endereço foi encontrado.
 				</Typography>
 			) : (

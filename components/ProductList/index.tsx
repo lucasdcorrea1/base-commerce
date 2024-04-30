@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import 'react-multi-carousel/lib/styles.css';
-import { MuiButton, MuiContainerBody, MuiContainerPadding, MuiTypography } from './style';
+import { MuiButton, MuiContainerBody, MuiContainerPadding, MuiImage, MuiTypography } from './style';
 import MuiContainer from '../shared/MuiContainer';
 
-import { KeyboardArrowRight } from '@mui/icons-material';
+import { Close, KeyboardArrowRight } from '@mui/icons-material';
 import ProductCard from '../ProductCard';
-import { Grid, Skeleton } from '@mui/material';
+import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Paper, Rating, Skeleton, Typography } from '@mui/material';
 
 import ProductListSkeleton from './Skeleton';
 import { Product } from '@/models/ProductInterface';
+import { toMoney } from '@/utils/mask';
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 type ProductListProps = {
 	title?: string;
@@ -17,10 +19,12 @@ type ProductListProps = {
 	loading: boolean;
 	products: Product[];
 	xs?: number;
+	md?: number;
+	lg?: number;
 	priority: 'h2' | 'component';
 };
 
-const ProductList = ({ title, maxItems, loading, products, priority, xs }: ProductListProps) => {
+const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg }: ProductListProps) => {
 	if (loading) {
 		return (
 			<MuiContainerBody>
@@ -41,6 +45,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs }: Produ
 			</MuiContainerBody>
 		);
 	}
+
 	return (
 		<MuiContainerBody>
 			<MuiContainerPadding>
@@ -55,18 +60,10 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs }: Produ
 				</MuiTypography>
 			</MuiContainerPadding>
 			<MuiContainer>
-				<Grid container spacing={1}>
+				<Grid container spacing={1} xs={12} md={12} lg={12}>
 					{products.slice(0, maxItems ? maxItems : products.length).map(product => (
-						<Grid item xs={xs ?? 12} md={4} lg={2}>
-							<ProductCard
-								key={product.id}
-								buttonText="Adicionar Carrinho"
-								id={product.id}
-								src={product.src}
-								title={product.title}
-								price={product.price}
-								rating={product.rating}
-							/>
+						<Grid item xs={xs ?? 12} md={md ?? 4} lg={lg ?? 2}>
+							<ProductCard key={product.id} buttonText="Adicionar Carrinho" product={product} />
 						</Grid>
 					))}
 				</Grid>

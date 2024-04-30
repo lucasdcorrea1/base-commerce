@@ -6,7 +6,7 @@ import Header from '../Header';
 import { Public_Sans } from 'next/font/google';
 import MarqueeText from '@/components/ScrollingBanner';
 import Footer from '@/components/Footer';
-import { CartProvider } from '@/contexts/CartContext';
+import { CheckoutProvider } from '@/contexts/CheckoutContext';
 import { SessionProvider } from 'next-auth/react';
 
 const publicaSans = Public_Sans({
@@ -114,12 +114,12 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 			<SessionProvider>
 				<ThemeProvider theme={theme}>
 					<CssBaseline enableColorScheme={true} />
-					<CartProvider>
+					<CheckoutProvider>
 						<MarqueeText />
 						<Header />
 						{children}
 						<Footer />
-					</CartProvider>
+					</CheckoutProvider>
 				</ThemeProvider>
 			</SessionProvider>
 		</StoreThemeContext.Provider>

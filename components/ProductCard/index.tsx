@@ -1,28 +1,71 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
-import { useCartContext } from '@/contexts/CartContext';
+import { useCheckoutContext } from '@/contexts/CheckoutContext';
+import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Rating, Typography } from '@mui/material';
+import { Close } from '@mui/icons-material';
+import { Product } from '@/models/ProductInterface';
 
 type ProductCardProps = {
-	id: number;
-	title: string;
-	price: number;
-	src: string;
-	rating?: number;
+	product: Product;
 	buttonText?: string;
 };
 
-const ProductCard = ({ id, title, price, src, rating, buttonText }: ProductCardProps) => {
-	const { addToCart } = useCartContext();
-
+const ProductCard = ({ buttonText, product }: ProductCardProps) => {
+	const { addCheckoutItem } = useCheckoutContext();
+	const { id, title, src, price, rating, description } = product;
 	const handleAddToCart = () => {
-		addToCart({ id: id, title: title, src: src, price, quantity: 1 });
+		addCheckoutItem({ id, title, src, price, quantity: 1 });
+		handleCloseModal();
 	};
+
+	const handleOnClick = () => setModal(true);
+
+	const [modal, setModal] = useState<boolean>(false);
+	const handleCloseModal = () => setModal(false);
+
 	return (
 		<>
-			<MuiPaper elevation={0}>
+			<Dialog fullWidth open={modal} onClose={handleCloseModal}>
+				<DialogTitle display="flex" justifyContent="end">
+					<IconButton onClick={handleCloseModal}>
+						<Close />
+					</IconButton>
+				</DialogTitle>
+				<DialogContent>
+					<Grid container spacing={1}>
+						<Grid item xs={12}>
+							<Box minHeight={150}>
+								<MuiContainer>
+									<Box height={300} position="relative">
+										<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
+									</Box>
+								</MuiContainer>
+							</Box>
+						</Grid>
+						<Grid item xs={12}>
+							<Box>
+								<Typography variant="h6" fontWeight={700}>
+									{title}
+								</Typography>
+								<Typography color="primary" variant="subtitle2" fontWeight={700}>
+									{toMoney(price)}
+								</Typography>
+								<Rating value={rating} readOnly />
+								<Typography variant="subtitle1">{description}</Typography>
+							</Box>
+						</Grid>
+						<Grid item xs={12}>
+							<Button onClick={handleAddToCart} variant="contained" fullWidth disableElevation>
+								Adicionar ao carrinho
+							</Button>
+						</Grid>
+					</Grid>
+				</DialogContent>
+			</Dialog>
+			<MuiPaper elevation={0} onClick={handleOnClick}>
 				<MuiContainer>
 					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
