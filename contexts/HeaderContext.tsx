@@ -50,8 +50,6 @@ export const HeaderProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 		setLoading(true);
 		setLoginModal(open);
 		setLoginModalCallbackUrl(redirect);
-		// console.log(redirect);
-
 		setLoading(false);
 	};
 
