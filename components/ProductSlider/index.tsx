@@ -88,7 +88,7 @@ const ProductSlider = ({ title, products, loading }: ProductSliderProps) => {
 				transitionDuration={1500}
 			>
 				{products.map(product => (
-					<MuiContainer>
+					<MuiContainer key={product.id}>
 						<ProductCard product={product} />
 					</MuiContainer>
 				))}

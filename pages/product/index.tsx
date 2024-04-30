@@ -16,8 +16,8 @@ const ProductPage: React.FC = () => {
 	useEffect(() => {
 		const getProductProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/ProductProvider.tsx`);
-				setProductProviderComponent(() => module.default);
+				const moduleProvider = await import(`@/themes/${theme}/Provider/ProductProvider.tsx`);
+				setProductProviderComponent(() => moduleProvider.default);
 				// setProductProviderComponent(() => ProductProvider);
 			} catch (error) {
 				console.error(`Failed to load ProductProvider for theme "${theme}"`, error);

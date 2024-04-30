@@ -30,7 +30,6 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 		setLoading(true);
 		const homePage = await HomeApi.fetchHomePage();
 		setHome(homePage);
-		console.log('mandatory ok');
 		setLoading(false);
 	};
 	const fetchProducts = async () => {
@@ -47,8 +46,7 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	const fetchBanners = async () => {
 		setLoadingBanners(true);
 		const banners = await HomeApi.fetchBanners();
-		console.log('banners ok');
-		//setBanners(banners);
+
 		setLoadingBanners(false);
 	};
 

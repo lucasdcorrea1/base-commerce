@@ -123,7 +123,8 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 					>
 						{item.name}
 					</MuiAccordionSummary>
-					{item.subitems.length > 0 && item.subitems.map(subitem => <MuiAccordionDetails>{subitem.name}</MuiAccordionDetails>)}
+					{item.subitems.length > 0 &&
+						item.subitems.map(subitem => <MuiAccordionDetails key={subitem.id}>{subitem.name}</MuiAccordionDetails>)}
 				</MuiAccordion>
 			))}
 

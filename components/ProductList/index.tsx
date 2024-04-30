@@ -36,7 +36,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 				<MuiContainer>
 					<Grid container spacing={1}>
 						{Array.from({ length: 6 }, (_, index) => (
-							<Grid item xs={xs ?? 6} md={4} lg={2}>
+							<Grid key={index} item xs={xs ?? 6} md={4} lg={2}>
 								<ProductListSkeleton />
 							</Grid>
 						))}
@@ -62,8 +62,8 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 			<MuiContainer>
 				<Grid container spacing={1} xs={12} md={12} lg={12}>
 					{products.slice(0, maxItems ? maxItems : products.length).map(product => (
-						<Grid item xs={xs ?? 12} md={md ?? 4} lg={lg ?? 2}>
-							<ProductCard key={product.id} buttonText="Adicionar Carrinho" product={product} />
+						<Grid key={product.id} item xs={xs ?? 12} md={md ?? 4} lg={lg ?? 2}>
+							<ProductCard buttonText="Adicionar Carrinho" product={product} />
 						</Grid>
 					))}
 				</Grid>

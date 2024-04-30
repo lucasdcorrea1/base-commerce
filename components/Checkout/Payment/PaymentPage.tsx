@@ -126,13 +126,13 @@ const PaymentPage = () => {
 
 	return (
 		<MuiContainer>
-			<Typography variant="h2" fontWeight={800}>
+			<Typography variant="h5" fontWeight={800}>
 				Pagamento
 			</Typography>
 
-			<Grid spacing={2} container xs={12} display="flex" flexDirection="row-reverse">
+			<Grid marginTop={2} container gap={2} xs={12} display="flex" flexDirection="row-reverse">
 				<Grid item xs={12} lg={4}>
-					<Paper sx={{ padding: 2 }}>
+					<Paper elevation={0} sx={{ padding: 2 }}>
 						<Box display="flex" flexDirection="column">
 							<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
 								<Typography variant="subtitle2">Sub total</Typography>
@@ -170,9 +170,9 @@ const PaymentPage = () => {
 					</Paper>
 				</Grid>
 				<Grid item xs={12} lg={8}>
-					<Paper sx={{ padding: 2 }}>
+					<Paper elevation={0} sx={{ padding: 2 }}>
 						<Typography variant="subtitle2" fontWeight={700}>
-							Endereço de entrega
+							Forma de Pagamento
 						</Typography>
 						<Box sx={{ width: '100%', bgcolor: 'background.paper' }}>
 							<List component="nav" aria-label="main mailbox folders">
@@ -279,7 +279,7 @@ const PaymentPage = () => {
 						</Box>
 					</Paper>
 					<Box display="flex" flexDirection="column" gap={2} paddingTop={2}>
-						<Button fullWidth variant="contained" onClick={handleOrder}>
+						<Button disableElevation fullWidth variant="contained" onClick={handleOrder}>
 							Finalizar compra
 						</Button>
 					</Box>{' '}

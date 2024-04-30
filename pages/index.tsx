@@ -14,8 +14,8 @@ const HomePage: React.FC = () => {
 	useEffect(() => {
 		const getHomeProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/HomeProvider.tsx`);
-				setHomeProviderComponent(() => module.default);
+				const moduleProvider = await import(`@/themes/${theme}/Provider/HomeProvider.tsx`);
+				setHomeProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load HomeProvider for theme "${theme}"`, error);
 				setHomeProviderComponent(null); // Considerar definir um fallback aqui

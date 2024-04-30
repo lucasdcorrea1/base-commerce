@@ -70,7 +70,7 @@ const MenuDefault = ({ menu }: MenuDefaultProps) => {
 					style={{ zIndex: 5000, position: 'absolute', left: `${submenuItemPosition.left}px`, top: `${submenuItemPosition.top}px` }}
 				>
 					{currentSubmenuSubItem.subitem?.map((subItem: SubItem) => (
-						<NextLink href={subItem.route} passHref>
+						<NextLink key={subItem.id} href={subItem.route} passHref>
 							{subItem.itemName}
 						</NextLink>
 					))}

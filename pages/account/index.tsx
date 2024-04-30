@@ -31,8 +31,8 @@ const AccountPage: React.FC = () => {
 	useEffect(() => {
 		const getAccountProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/AccountProvider.tsx`);
-				setAccountProviderComponent(() => module.default);
+				let moduleProvider = await import(`@/themes/${theme}/Provider/AccountProvider.tsx`);
+				setAccountProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load AccountProvider for theme "${theme}"`, error);
 				setAccountProviderComponent(null); // Considerar definir um fallback aqui

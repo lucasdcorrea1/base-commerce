@@ -129,8 +129,6 @@ class HomeApi {
 
 			// After SEO data, load products and banners in parallel since they are less critical
 			const [products, banners] = await Promise.all([this.fetchProducts(), this.fetchBanners()]);
-			// console.log('Products Loaded:', products);
-			// console.log('Banners Loaded:', banners);
 
 			// Return all data together (or handle as needed)
 			return { homePage, products, banners };

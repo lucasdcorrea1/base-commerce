@@ -31,8 +31,8 @@ const CheckoutPage: React.FC = () => {
 	useEffect(() => {
 		const getAccountProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/CheckoutProvider.tsx`);
-				setCheckoutProviderComponent(() => module.default);
+				const moduleProvider = await import(`@/themes/${theme}/Provider/CheckoutProvider.tsx`);
+				setCheckoutProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load AccountProvider for theme "${theme}"`, error);
 				setCheckoutProviderComponent(null); // Considerar definir um fallback aqui

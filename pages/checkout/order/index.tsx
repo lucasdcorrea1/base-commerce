@@ -12,8 +12,8 @@ const OrderPage: React.FC = () => {
 	useEffect(() => {
 		const getAccountProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/Checkout/OrderProvider.tsx`);
-				setOrderProviderComponent(() => module.default);
+				const moduleProvider = await import(`@/themes/${theme}/Provider/Checkout/OrderProvider.tsx`);
+				setOrderProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load OrderCreated for theme "${theme}"`, error);
 				setOrderProviderComponent(null); // Considerar definir um fallback aqui

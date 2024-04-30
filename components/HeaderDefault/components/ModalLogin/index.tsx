@@ -19,7 +19,7 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 		// signIn('facebook', { callbackUrl: 'http://localhost:3000' });
 	};
 	const handleGoogleLogin = () => {
-		signIn('google', { callbackUrl: 'http://localhost:4000' });
+		signIn('google', { callbackUrl: process.env.NEXTAUTH_URL });
 	};
 
 	return (

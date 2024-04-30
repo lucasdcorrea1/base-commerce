@@ -212,18 +212,25 @@ const CartPage = () => {
 
 	return (
 		<MuiContainer>
-			<Typography variant="h2" fontWeight={800}>
+			<Typography variant="h5" fontWeight={800}>
 				Carrinho
 			</Typography>
 
-			<Grid spacing={2} container xs={12} display="flex" flexDirection="row">
-				<Grid item xs={12} lg={8}>
+			<Grid marginTop={2} gap={2} container xs={12} display="flex" flexDirection="row" padding={0}>
+				<Grid item xs={12} lg={8} sx={{ padding: 0 }}>
 					{isLargeScreen ? (
 						<MuiContainer>
 							<Paper elevation={0}>
 								<MuiContainer>
 									{checkoutItems.map(product => (
-										<ProductCardCart maxHeight={150} id={product.id} src={product.src} title={product.title} price={product.price} />
+										<ProductCardCart
+											key={product.id}
+											maxHeight={150}
+											id={product.id}
+											src={product.src}
+											title={product.title}
+											price={product.price}
+										/>
 									))}
 								</MuiContainer>
 							</Paper>
@@ -232,14 +239,14 @@ const CartPage = () => {
 						<Paper elevation={0}>
 							<MuiContainer>
 								{checkoutItems.map(product => (
-									<ProductCardCart id={product.id} src={product.src} title={product.title} price={product.price} />
+									<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.title} price={product.price} />
 								))}
 							</MuiContainer>
 						</Paper>
 					)}
 				</Grid>
-				<Grid item xs={12} lg={4}>
-					<Paper sx={{ padding: 2 }}>
+				<Grid item xs={12} lg={4} padding={0}>
+					<Paper elevation={0} sx={{ padding: 2 }}>
 						<Box display="flex" gap={2} flexDirection="column">
 							<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
 								<Typography variant="subtitle2">Sub total</Typography>
@@ -247,7 +254,7 @@ const CartPage = () => {
 									{toMoney(getSubTotalPrice())}
 								</Typography>
 							</Box>
-							{getVoucher().name != '' && (
+							{getVoucher().name != '' && getVoucher().quantity != 0 && (
 								<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
 									<Typography variant="subtitle2" display="flex" alignItems="center" gap={1}>
 										Desconto
@@ -305,7 +312,7 @@ const CartPage = () => {
 							{addressess.length > 0 && !isEditingAddress ? (
 								<Grid item xs={12} lg={8}>
 									<Typography variant="subtitle2" fontWeight={700}>
-										Endereço de entrega
+										Endereço
 									</Typography>
 									{cartCheckout.address.address && addressess.length > 0 && (
 										<Box paddingTop={1} paddingBottom={1}>
@@ -328,7 +335,11 @@ const CartPage = () => {
 										Entregas Disponíveis
 									</Typography>
 									{shippings.map(shipping => (
-										<ListItemButton selected={selectedIndex === shipping.type} onClick={event => handleListItemClick(event, shipping.type)}>
+										<ListItemButton
+											key={shipping.id}
+											selected={selectedIndex === shipping.type}
+											onClick={event => handleListItemClick(event, shipping.type)}
+										>
 											<ListItemIcon>
 												<CreditCard />
 											</ListItemIcon>
@@ -440,10 +451,11 @@ const CartPage = () => {
 							<Button
 								disabled={(cartCheckout.address.address !== '' && addressess.length === 0) || selectedIndex === '' || loading}
 								fullWidth
+								disableElevation
 								variant="contained"
 								onClick={handleCheckout}
 							>
-								Finalizar compra
+								Continuar
 							</Button>
 						</Box>
 					</Paper>

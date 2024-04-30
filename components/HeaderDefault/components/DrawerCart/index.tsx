@@ -46,7 +46,7 @@ const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 				<>
 					<MuiContainer>
 						{checkoutItems.map(product => (
-							<ProductCardCart id={product.id} src={product.src} title={product.title} price={product.price} />
+							<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.title} price={product.price} />
 						))}
 					</MuiContainer>
 					<MuiBoxActions>

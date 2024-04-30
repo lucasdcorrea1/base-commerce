@@ -12,8 +12,8 @@ const PaymentPage: React.FC = () => {
 	useEffect(() => {
 		const getAccountProvider = async () => {
 			try {
-				const module = await import(`@/themes/${theme}/Provider/Checkout/PaymentProvider.tsx`);
-				setPaymentProviderComponent(() => module.default);
+				const moduleProvider = await import(`@/themes/${theme}/Provider/Checkout/PaymentProvider.tsx`);
+				setPaymentProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load PaymentProvider for theme "${theme}"`, error);
 				setPaymentProviderComponent(null); // Considerar definir um fallback aqui
