@@ -20,7 +20,7 @@ import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 const Header = () => {
 	const { checkoutItems } = useCheckoutContext();
-	const { headers } = useHeaderContext();
+	const { headers, loginModal, handleSetLoginModal } = useHeaderContext();
 	const { data: session, status } = useSession();
 	const router = useRouter();
 
@@ -45,19 +45,19 @@ const Header = () => {
 	const handleCloseDrawerCart = () => setDrawerCart(false);
 
 	// Modal Login
-	const [loginModal, setLoginModal] = useState<boolean>(false);
+	const [callbackUrl, setCallbackUrl] = useState<boolean>(false);
 	const openLoginModal = (event: React.MouseEvent<HTMLButtonElement>) => {
 		if (status === 'authenticated') {
 			setAnchorEl(event.currentTarget);
 		} else {
 			setAnchorEl(null);
-			setLoginModal(true);
+			handleSetLoginModal(null, true);
 		}
 	};
 
 	const handleCloseModalLogin = () => {
 		setAnchorEl(null);
-		setLoginModal(false);
+		handleSetLoginModal(null, false);
 	};
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);

@@ -6,20 +6,24 @@ import { Button, DialogContent, Divider, TextField, Typography, useTheme } from 
 import { useRouter } from 'next/router';
 import { FacebookRounded, Google } from '@mui/icons-material';
 import { signIn } from 'next-auth/react';
+import { useHeaderContext } from '@/contexts/HeaderContext';
 
 type ModalLoginProps = {
 	open: boolean;
+	callbackUrl?: string;
 	onClose: () => void;
 };
 
-const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
+const ModalLogin = ({ open, onClose, callbackUrl }: ModalLoginProps) => {
+	const { loginModalCallbackUrl, handleSetLoginModal } = useHeaderContext();
 	const router = useRouter();
 
 	const handleFacebookLogin = () => {
 		// signIn('facebook', { callbackUrl: 'http://localhost:3000' });
 	};
 	const handleGoogleLogin = () => {
-		signIn('google', { callbackUrl: process.env.NEXTAUTH_URL });
+		signIn('google', { callbackUrl: loginModalCallbackUrl ?? '/' });
+		handleSetLoginModal(null, false);
 	};
 
 	return (

@@ -15,7 +15,7 @@ export default NextAuth({
 			return true;
 		},
 		async redirect({ url, baseUrl }) {
-			return baseUrl;
+			return url;
 		},
 		async session({ session, user, token }) {
 			session.user = { ...session.user, ...token };

@@ -106,7 +106,7 @@ const AccountPage = () => {
 				Conta
 			</Typography>
 
-			<Grid marginTop={2} container xs={12} display="flex" flexDirection="row-reverse">
+			<Grid marginTop={2} container xs={12} columnSpacing={isLargeScreen ? 2 : 0} display="flex" flexDirection="row-reverse">
 				<Grid item xs={12} lg={4}>
 					<Paper elevation={0} sx={{ padding: 2 }}>
 						<Box display="flex" justifyContent="space-between" alignItems="center" gap={2}>
