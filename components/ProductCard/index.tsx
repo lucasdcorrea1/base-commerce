@@ -5,7 +5,7 @@ import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Rating, Typography } from '@mui/material';
-import { Close } from '@mui/icons-material';
+import { Close, FavoriteBorderOutlined, RemoveRedEye } from '@mui/icons-material';
 import { Product } from '@/models/ProductInterface';
 
 type ProductCardProps = {
@@ -21,9 +21,9 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 		handleCloseModal();
 	};
 
-	const handleOnClick = () => setModal(true);
-
+	// Modal Details
 	const [modal, setModal] = useState<boolean>(false);
+	const openModal = () => setModal(true);
 	const handleCloseModal = () => setModal(false);
 
 	return (
@@ -65,7 +65,15 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 					</Grid>
 				</DialogContent>
 			</Dialog>
-			<MuiPaper elevation={0} onClick={handleOnClick}>
+			<MuiPaper elevation={0}>
+				<Box position="absolute" right={2} display="flex" flexDirection="column">
+					<IconButton sx={{ zIndex: 5 }} onClick={openModal}>
+						<RemoveRedEye fontSize="small" />
+					</IconButton>
+					<IconButton disabled sx={{ zIndex: 5 }} onClick={openModal}>
+						<FavoriteBorderOutlined fontSize="small" />
+					</IconButton>
+				</Box>
 				<MuiContainer>
 					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
