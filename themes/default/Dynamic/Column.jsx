@@ -37,6 +37,7 @@ const Column = ({ data, components, handleDrop, path }) => {
 					<React.Fragment key={component.id}>
 						<DropZone
 							data={{
+								items: component,
 								path: currentPath,
 								childrenCount: data.children.length,
 							}}
@@ -48,6 +49,7 @@ const Column = ({ data, components, handleDrop, path }) => {
 			})}
 			<DropZone
 				data={{
+					items: data.children,
 					path: `${path}-${data.children.length}`,
 					childrenCount: data.children.length,
 				}}

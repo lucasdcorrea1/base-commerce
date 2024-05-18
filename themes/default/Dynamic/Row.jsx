@@ -27,9 +27,6 @@ const Row = ({ data, components, handleDrop, path }) => {
 		return <Column key={column.id} data={column} components={components} handleDrop={handleDrop} path={currentPath} />;
 	};
 
-	useEffect(() => {
-		console.log(data);
-	}, [data]);
 	return (
 		<div ref={ref} style={{ ...style, opacity }} className="base draggable row">
 			{data.id}
@@ -41,6 +38,7 @@ const Row = ({ data, components, handleDrop, path }) => {
 						<React.Fragment key={column.id}>
 							<DropZone
 								data={{
+									items: data.children,
 									path: currentPath,
 									childrenCount: data.children.length,
 								}}
@@ -53,6 +51,7 @@ const Row = ({ data, components, handleDrop, path }) => {
 				})}
 				<DropZone
 					data={{
+						items: data.children,
 						path: `${path}-${data.children.length}`,
 						childrenCount: data.children.length,
 					}}

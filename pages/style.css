@@ -14,7 +14,7 @@ body {
   width: 200px;
   padding: 10px;
   border-right: 1px solid #111;
-  height: 100vh;
+  height: 60vh;
   background: #e1e1e1;
 }
 
@@ -110,5 +110,6 @@ body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin-bottom: 100px;
+  height: 10px;
+  /* margin-bottom: 100px; */
 }

@@ -1,3 +1,5 @@
+import { Grid, Typography } from '@mui/material';
+
 export interface DynamicComponent {
 	id: number;
 	type: string;
@@ -23,3 +25,9 @@ export interface DynamicComponentProps {
 	xl?: number;
 	children?: DynamicComponent[] | string;
 }
+
+export const componentMap: { [key: string]: React.ComponentType<any> } = {
+	MuiTypography: Typography,
+	MuiGrid: Grid,
+	// Add other component types here
+};

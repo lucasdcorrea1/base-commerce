@@ -6,7 +6,7 @@ import { COMPONENT, SIDEBAR_ITEM, ROW, COLUMN } from './constants';
 const ACCEPTS = [SIDEBAR_ITEM, COMPONENT, ROW, COLUMN];
 
 const DropZone = ({ data, onDrop, isLast, className }) => {
-	const [{ isOver, canDrop }, drop] = useDrop({
+	const [{ isOver, canDrop, items }, drop] = useDrop({
 		accept: ACCEPTS,
 		drop: (item, monitor) => {
 			onDrop(data, item);
@@ -61,6 +61,7 @@ const DropZone = ({ data, onDrop, isLast, className }) => {
 		collect: monitor => ({
 			isOver: monitor.isOver(),
 			canDrop: monitor.canDrop(),
+			item: monitor.getDropResult(),
 		}),
 	});
 

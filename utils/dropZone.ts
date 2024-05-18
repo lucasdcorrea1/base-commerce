@@ -6,8 +6,8 @@ export const COMPONENT = 'component';
 export const handleAddColumDataToRow = (layout: any) => {
 	const layoutCopy = [...layout];
 	const COLUMN_STRUCTURE = {
-		type: COLUMN,
-		id: Math.random().toString(36).substring(7),
+		type: 'MuiGrid',
+		id: Math.floor(Math.random() * 9000) + 1000,
 		children: [],
 	};
 
@@ -21,15 +21,16 @@ export const handleAddColumDataToRow = (layout: any) => {
 
 export const handleMoveToDifferentParent = (layout: any, splitDropZonePath: any, splitItemPath: any, item: any) => {
 	let newLayoutStructure;
+
 	const COLUMN_STRUCTURE = {
-		type: COLUMN,
-		id: Math.random().toString(36).substring(7),
+		type: 'MuiGrid',
+		id: Math.floor(Math.random() * 9000) + 1000,
 		children: [item],
 	};
 
 	const ROW_STRUCTURE = {
 		type: ROW,
-		id: Math.random().toString(36).substring(7),
+		id: Math.floor(Math.random() * 9000) + 1000,
 	};
 
 	switch (splitDropZonePath.length) {
@@ -86,6 +87,7 @@ const addChildToChildren = (children: any, splitDropZonePath: any, item: any) =>
 	// Update the specific node's children
 	const splitItemChildrenPath = splitDropZonePath.slice(1);
 	const nodeChildren = updatedChildren[curIndex];
+
 	updatedChildren[curIndex] = {
 		...nodeChildren,
 		children: addChildToChildren(nodeChildren.children, splitItemChildrenPath, item),
@@ -132,30 +134,41 @@ const removeChildFromChildren = (children: any, splitItemPath: any) => {
 };
 
 export const handleMoveSidebarComponentIntoParent = (layout: any, splitDropZonePath: any, item: any) => {
-	let newLayoutStructure;
-	switch (splitDropZonePath.length) {
-		case 1: {
-			newLayoutStructure = {
-				type: ROW,
-				id: Math.random().toString(36).substring(7),
-				children: [{ type: COLUMN, id: Math.random().toString(36).substring(7), children: [item] }],
-			};
-			break;
-		}
-		case 2: {
-			newLayoutStructure = {
-				type: COLUMN,
-				id: Math.random().toString(36).substring(7),
-				children: [item],
-			};
-			break;
-		}
-		default: {
-			newLayoutStructure = item;
-		}
+	let newLayoutStructure = item;
+
+	if (item.type !== 'MuiTypography') {
+		newLayoutStructure.children = [];
 	}
 
-	return addChildToChildren(layout, splitDropZonePath, newLayoutStructure);
+	// if (splitDropZonePath.length === 1 && item.type === 'MuiGrid') {
+
+	// }
+
+	// console.log(splitDropZonePath);
+	// switch (splitDropZonePath.length) {
+	// 	case 1: {
+	// 		newLayoutStructure = {
+	// 			type: ROW,
+	// 			id: Math.random().toString(36).substring(7),
+	// 			children: [{ type: COLUMN, id: Math.random().toString(36).substring(7), children: [item] }],
+	// 		};
+	// 		break;
+	// 	}
+	// 	case 2: {
+	// 		newLayoutStructure = {
+	// 			type: COLUMN,
+	// 			id: Math.random().toString(36).substring(7),
+	// 			children: [item],
+	// 		};
+	// 		break;
+	// 	}
+	// 	default: {
+	// 	}
+	// }
+
+	// newLayoutStructure = item;
+
+	return addChildToChildren(layout, splitDropZonePath, item);
 };
 
 export const handleRemoveItemFromLayout = (layout: any, splitItemPath: any) => {

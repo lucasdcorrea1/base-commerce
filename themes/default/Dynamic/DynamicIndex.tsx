@@ -39,112 +39,72 @@ const reorderChildren = (children: any, splitDropZonePath: any, splitItemPath: a
 const handleMoveWithinParent = (layout: any, splitDropZonePath: any, splitItemPath: any) => {
 	return reorderChildren(layout, splitDropZonePath, splitItemPath);
 };
+export const handleUpdateLayout = (layout: any[], items: any[]) => {
+	const updatedLayout = [...layout];
+
+	items.forEach(item => {
+		const { component } = item;
+		if (!component) return; // Adiciona esta linha para evitar o erro se component for undefined
+
+		const updateChildren = (children: any[]): any[] => {
+			return children.map(child => {
+				if (child.id === component.id) {
+					return {
+						...child,
+						...component,
+					};
+				} else if (child.children) {
+					return {
+						...child,
+						children: updateChildren(child.children),
+					};
+				} else {
+					return child;
+				}
+			});
+		};
+
+		// Encontrar o índice do componente correspondente no layout
+		const layoutIndex = updatedLayout.findIndex(
+			l => l.id === component.id || (l.children && l.children.some((c: any) => c.id === component.id))
+		);
+
+		if (layoutIndex !== -1) {
+			updatedLayout[layoutIndex] = {
+				...updatedLayout[layoutIndex],
+				children: updateChildren(updatedLayout[layoutIndex].children),
+			};
+		}
+	});
+
+	return updatedLayout;
+};
 
 const initialData = {
-	layout: [
-		{
-			type: ROW,
-			id: 'row0',
-			children: [
-				{
-					type: COLUMN,
-					id: 'column0',
-					children: [
-						{
-							type: COMPONENT,
-							id: 'component0',
-						},
-						{
-							type: COMPONENT,
-							id: 'component1',
-						},
-					],
-				},
-				{
-					type: COLUMN,
-					id: 'column1',
-					children: [
-						{
-							type: COMPONENT,
-							id: 'component2',
-						},
-					],
-				},
-			],
-		},
-		{
-			type: ROW,
-			id: 'row1',
-			children: [
-				{
-					type: COLUMN,
-					id: 'column2',
-					children: [
-						{
-							type: COMPONENT,
-							id: 'component3',
-						},
-						{
-							type: COMPONENT,
-							id: 'component0',
-						},
-						{
-							type: COMPONENT,
-							id: 'component2',
-						},
-					],
-				},
-			],
-		},
-	],
 	components: {
-		component0: { id: 'component0', type: 'input', content: 'Some input' },
-		component1: { id: 'component1', type: 'image', content: 'Some image' },
-		component2: { id: 'component2', type: 'email', content: 'Some email' },
-		component3: { id: 'component3', type: 'name', content: 'Some name' },
-		component4: { id: 'component4', type: 'phone', content: 'Some phone' },
+		// component0: { id: 50, type: 'MuiTypography', content: 'Novo Texto' },
+		// component1: { id: 'component1', type: 'image', content: 'Some image' },
+		// component2: { id: 'component2', type: 'email', content: 'Some email' },
+		// component3: { id: 'component3', type: 'name', content: 'Some name' },
+		// component4: { id: 'component4', type: 'phone', content: 'Some phone' },
 	},
 };
 
 const SIDEBAR_ITEMS = [
 	{
-		id: Math.random().toString(36).substring(7),
+		id: Math.floor(Math.random() * 9000) + 1000,
 		type: SIDEBAR_ITEM,
 		component: {
-			type: 'input',
+			type: 'MuiTypography',
 			content: 'Some input',
 		},
 	},
 	{
-		id: Math.random().toString(36).substring(7),
+		id: Math.floor(Math.random() * 9000) + 1000,
 		type: SIDEBAR_ITEM,
 		component: {
-			type: 'name',
+			type: 'MuiGrid',
 			content: 'Some name',
-		},
-	},
-	{
-		id: Math.random().toString(36).substring(7),
-		type: SIDEBAR_ITEM,
-		component: {
-			type: 'email',
-			content: 'Some email',
-		},
-	},
-	{
-		id: Math.random().toString(36).substring(7),
-		type: SIDEBAR_ITEM,
-		component: {
-			type: 'phone',
-			content: 'Some phone',
-		},
-	},
-	{
-		id: Math.random().toString(36).substring(7),
-		type: SIDEBAR_ITEM,
-		component: {
-			type: 'image',
-			content: 'Some image',
 		},
 	},
 ];
@@ -162,93 +122,164 @@ import {
 	handleMoveToDifferentParent,
 	handleRemoveItemFromLayout,
 } from '@/utils/dropZone';
+import { Component, componentMap } from '@/models/DynamicInterface';
 
 const DynamicIndex = () => {
-	const initialLayout = initialData.layout;
 	const initialComponents = initialData.components;
-	const [layout, setLayout] = useState(initialLayout);
 	const [components, setComponents] = useState(initialComponents);
 	const { component, setComponent } = useDynamicContext();
+	// const [layout, setComponent] = useState(component);
 
 	const handleDropToTrashBin = useCallback(
 		(_dropZone: any, item: { path: string }) => {
 			const splitItemPath = item.path.split('-');
-			setLayout(handleRemoveItemFromLayout(layout, splitItemPath));
+			setComponent(handleRemoveItemFromLayout(component, splitItemPath));
 		},
-		[layout]
+		[component]
 	);
 
-	const handleDrop = useCallback(
-		(dropZone: { path: string }, item: { id: any; type: any; children: null; component: any; path: string }) => {
-			console.log('dropZone', dropZone);
-			console.log('item', item);
+	// useEffect(() => {
+	// 	console.log({ component });
+	// }, [component]);
 
+	const handleDrop = useCallback(
+		(dropZone: { path: string; childrenCount: number; items: any }, item: any) => {
+			// console.log('dropZone', dropZone);
+			// console.log(item.type);
+			if (!item.type) {
+				const findComponent = (components: Component[], id: any): Component | null => {
+					for (const comp of components) {
+						if (comp.id === id) {
+							return comp;
+						}
+						if (Array.isArray(comp.children)) {
+							const result = findComponent(comp.children, id);
+							if (result) {
+								return result;
+							}
+						}
+					}
+					return null;
+				};
+
+				const foundComponent = findComponent(component, item.id);
+				if (foundComponent) {
+					item.type = item.type === SIDEBAR_ITEM ? SIDEBAR_ITEM : foundComponent.type;
+					item.component = foundComponent;
+				}
+			}
+
+			// console.log('components', component);
+			// if (item.type) {
+			// 	item = components.
+			// }
 			const splitDropZonePath = dropZone.path.split('-');
 			const pathToDropZone = splitDropZonePath.slice(0, -1).join('-');
 
-			const newItem = { id: item.id, type: item.type, children: null };
+			const newItem: any = {
+				...item.component,
+			};
+
+			if (item.component.children) {
+				newItem.children = item.component.children;
+			}
+
 			if (item.type === COLUMN) {
 				newItem.children = item.children;
 			}
 
 			// sidebar into
+
 			if (item.type === SIDEBAR_ITEM) {
 				// 1. Move sidebar item into page
 				const newComponent = {
-					id: Math.random().toString(36).substring(7),
+					id: Math.floor(Math.random() * 9000) + 1000,
 					...item.component,
 				};
-				const newItem = {
+
+				const newItem: any = {
 					id: newComponent.id,
-					type: COMPONENT,
+					type: newComponent.type,
 				};
+
+				if (newComponent.type === 'MuiTypography') {
+					const variants = ['h1', 'h2', 'h3', 'h4', 'h5', 'subtitle1', 'subtitle2'];
+					const randomVariant = variants[Math.floor(Math.random() * variants.length)];
+
+					newItem.props = {
+						children: `Novo Texto ${Math.floor(Math.random() * 100)}`,
+						variant: randomVariant,
+						fontWeight: Math.floor(Math.random() * 1000).toString(),
+					};
+				}
+
+				if (newComponent.type === 'MuiGrid') {
+					if (splitDropZonePath.length === 1) {
+						newItem.props = {
+							container: 'True',
+							gap: '2',
+						};
+					} else {
+						const items = dropZone.items;
+						const xs = Math.floor(12 / (dropZone.childrenCount + 1)).toString();
+
+						items.map((item: any) => {
+							item.props.xs = xs;
+						});
+
+						setComponent(handleUpdateLayout(component, items));
+						newItem.props = {
+							item: 'True',
+							xs: xs,
+						};
+					}
+				}
+
+				if (newComponent.children) {
+					newItem.children = newComponent.children;
+				}
+
 				setComponents({
 					...components,
 					[newComponent.id]: newComponent,
 				});
-				setLayout(handleMoveSidebarComponentIntoParent(layout, splitDropZonePath, newItem));
+				setComponent(handleMoveSidebarComponentIntoParent(component, splitDropZonePath, newItem));
 				return;
 			}
 
 			// move down here since sidebar items dont have path
-			const splitItemPath = item.path.split('-');
+			const splitItemPath = item.path?.split('-') ?? dropZone.path.split('-');
 			const pathToItem = splitItemPath.slice(0, -1).join('-');
 
 			// 2. Pure move (no create)
 			if (splitItemPath.length === splitDropZonePath.length) {
 				// 2.a. move within parent
 				if (pathToItem === pathToDropZone) {
-					setLayout(handleMoveWithinParent(layout, splitDropZonePath, splitItemPath));
+					setComponent(handleMoveWithinParent(component, splitDropZonePath, splitItemPath));
 					return;
 				}
 
 				// 2.b. OR move different parent
 				// TODO FIX columns. item includes children
-				setLayout(handleMoveToDifferentParent(layout, splitDropZonePath, splitItemPath, newItem));
+				setComponent(handleMoveToDifferentParent(component, splitDropZonePath, splitItemPath, newItem));
 				return;
 			}
 
 			// 3. Move + Create
-			setLayout(handleMoveToDifferentParent(layout, splitDropZonePath, splitItemPath, newItem));
+			setComponent(handleMoveToDifferentParent(component, splitDropZonePath, splitItemPath, newItem));
 		},
-		[layout, components]
+		[component, components]
 	);
 
 	const renderRow = (row: any, currentPath: any) => {
 		return <Row key={row.id} data={row} handleDrop={handleDrop} components={components} path={currentPath} />;
 	};
 
-	const componentMap: { [key: string]: React.ComponentType<any> } = {
-		MuiTypography: Typography,
-		MuiGrid: Grid,
-		// Add other component types here
-	};
 	const moveItem = (dragIndex: number, hoverIndex: number) => {
 		const dragItem = component[dragIndex];
 		const newComponent = [...component];
 		newComponent.splice(dragIndex, 1);
 		newComponent.splice(hoverIndex, 0, dragItem);
-		// console.log(newComponent);
 		setComponent(newComponent);
 	};
 
@@ -310,6 +341,10 @@ const DynamicIndex = () => {
 		);
 	};
 
+	useEffect(() => {
+		console.log({ component });
+	}, [component]);
+
 	return (
 		<>
 			<div className="body">
@@ -320,16 +355,15 @@ const DynamicIndex = () => {
 				</div>
 				<div className="pageContainer">
 					<div className="page">
-						{layout.map((row, index) => {
+						{component.map((row, index) => {
 							const currentPath = `${index}`;
-
 							return (
 								<React.Fragment key={row.id}>
 									<DropZone
 										className="drop-zone"
 										data={{
 											path: currentPath,
-											childrenCount: layout.length,
+											childrenCount: component.length,
 										}}
 										isLast={false}
 										onDrop={handleDrop}
@@ -338,20 +372,20 @@ const DynamicIndex = () => {
 								</React.Fragment>
 							);
 						})}
-						<DropZone
+						{/* <DropZone
 							className="drop-zone"
 							data={{
-								path: `${layout.length}`,
-								childrenCount: layout.length,
+								path: `${component.length}`,
+								childrenCount: component.length,
 							}}
 							onDrop={handleDrop}
 							isLast
-						/>
+						/> */}
 					</div>
 
 					<TrashDropZone
 						data={{
-							layout,
+							component,
 						}}
 						onDrop={handleDropToTrashBin}
 					/>
