@@ -41,6 +41,12 @@ const nextConfig = {
 				port: '',
 				pathname: '/produtos/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'picsum.photos',
+				port: '',
+				pathname: '/**',
+			},
 		],
 	},
 

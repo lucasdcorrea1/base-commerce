@@ -15,9 +15,9 @@ type ProductCardProps = {
 
 const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
-	const { id, title, src, price, rating, description } = product;
+	const { id, name, images, price, rating, description } = product;
 	const handleAddToCart = () => {
-		addCheckoutItem({ id, title, src, price, quantity: 1 });
+		// addCheckoutItem({ id, title, src, price, quantity: 1 });
 		handleCloseModal();
 	};
 
@@ -40,7 +40,7 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 							<Box minHeight={150}>
 								<MuiContainer>
 									<Box height={300} position="relative">
-										<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
+										<MuiImage src={images.find(image => image.isMain)?.url || ''} alt="Imagem banner" layout="fill" objectFit="contain" />
 									</Box>
 								</MuiContainer>
 							</Box>
@@ -48,7 +48,7 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 						<Grid item xs={12}>
 							<Box>
 								<Typography variant="h6" fontWeight={700}>
-									{title}
+									{name}
 								</Typography>
 								<Typography color="primary" variant="subtitle2" fontWeight={700}>
 									{toMoney(price)}
@@ -75,11 +75,11 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 					</IconButton>
 				</Box>
 				<MuiContainer>
-					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
+					<MuiImage src={images.find(image => image.isMain)?.url || ''} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
 
 				<TitleProduct variant="subtitle2" gutterBottom>
-					{title}
+					{name}
 				</TitleProduct>
 
 				<PriceProduct variant="subtitle1" gutterBottom fontWeight="bold">
