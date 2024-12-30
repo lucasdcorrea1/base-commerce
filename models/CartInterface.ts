@@ -12,7 +12,7 @@ export interface CartCheckout {
 
 export interface CartItem {
 	id: number;
-	title: string;
+	name: string;
 	src: string;
 	price: number;
 	quantity: number;

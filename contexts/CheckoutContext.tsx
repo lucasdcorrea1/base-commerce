@@ -62,13 +62,13 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 			.map((item: CartItem) => (item.id === newItem.id ? { ...item, quantity: item.quantity + newItem.quantity } : item))
 			.concat(checkoutState.items.some((item: CartItem) => item.id === newItem.id) ? [] : [newItem]);
 		setCheckoutState({ ...checkoutState, items: newItems });
-		showAlert(`${newItem.title} adicionado ao checkout!`, 'success');
+		showAlert(`Item adicionado ao carrinho com sucesso.`, 'success');
 	};
 
 	const removeCheckoutItem = (itemId: number) => {
 		const newItems = checkoutState.items.filter((item: CartItem) => item.id !== itemId);
 		setCheckoutState({ ...checkoutState, items: newItems });
-		showAlert('Item removido do checkout!', 'success');
+		showAlert('Item removido do carrinho.', 'success');
 	};
 
 	const updateCheckoutItem = (itemId: number, quantity: number) => {

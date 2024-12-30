@@ -17,7 +17,7 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
 	const { id, name, images, price, rating, description } = product;
 	const handleAddToCart = () => {
-		// addCheckoutItem({ id, title, src, price, quantity: 1 });
+		addCheckoutItem({ id, name, src: images.find(image => image.isMain)?.url || '', price, quantity: 1 });
 		handleCloseModal();
 	};
 
