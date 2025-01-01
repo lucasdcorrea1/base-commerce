@@ -1,62 +1,53 @@
-// /context/ProductContext.tsx
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product } from '@/models/ProductInterface';
 import ProductApi from '@/service/api/ProductApi';
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-// Interface para definir a estrutura dos dados do produto
-
-// Interface para definir o formato do contexto
 interface ProductContextType {
 	products: Product[];
 	loading: boolean;
-	fetchProducts: () => void;
+	fetchProducts: (page?: number) => Promise<void>;
 }
 
-// Criação do contexto de produtos
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
 export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const [products, setProducts] = useState<Product[]>([
-		{
-			id: 0,
-			name: '',
-			images: [{ isMain: false, url: '' }],
-			rating: 0,
-			price: 0,
-			description: '',
-		},
-	]);
-
+	const [products, setProducts] = useState<Product[]>([]);
 	const [loading, setLoading] = useState<boolean>(true);
+	const [page, setPage] = useState<number>(1);
 
-	const fetchHomePage = async () => {
+	const fetchProducts = async (pageToLoad = page): Promise<void> => {
 		setLoading(true);
-		const fetchedProducts = await ProductApi.fetchProducts();
 
-		if (fetchedProducts) {
-			setProducts(fetchedProducts);
+		try {
+			const fetchedProducts = await ProductApi.fetchProducts(pageToLoad);
+
+			if (fetchedProducts) {
+				setProducts(prevProducts => [...prevProducts, ...fetchedProducts]);
+				setPage(pageToLoad + 1); // Incrementa a página para a próxima requisição
+			}
+		} catch (error) {
+			console.error('Erro ao carregar produtos:', error);
+		} finally {
+			setLoading(false);
 		}
-		setLoading(false);
 	};
 
-	const fetchProducts = () => {
-		fetchHomePage().then(() => {});
-	};
+	useEffect(() => {
+		// Carrega a página 1 na inicialização
+		fetchProducts(1);
+	}, []);
 
 	useEffect(() => {
 		fetchProducts();
 	}, []);
 
-	if (loading) {
-		return <div>Carregando...</div>;
-	}
-	return <ProductContext.Provider value={{ loading, products, fetchProducts }}>{children}</ProductContext.Provider>;
+	return <ProductContext.Provider value={{ products, loading, fetchProducts }}>{children}</ProductContext.Provider>;
 };
 
 export const useProductContext = () => {
 	const context = useContext(ProductContext);
 	if (!context) {
-		throw new Error('useHomeContext must be used within a ProductProvider');
+		throw new Error('useProductContext must be used within a ProductProvider');
 	}
 	return context;
 };

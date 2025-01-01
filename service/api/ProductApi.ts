@@ -1,27 +1,26 @@
-// ProductApi.ts
-
 import { Product } from '@/models/ProductInterface';
 import { api } from './Api';
 
 class ProductApi {
-	static async fetchProducts(): Promise<Product[]> {
-		// Simulação de uma chamada de API para buscar dados do SEO
-		const {
-			data: { items },
-		} = await api.get('/product');
+	static async fetchProducts(page = 1, limit = 20): Promise<Product[]> {
+		try {
+			const {
+				data: { items },
+			} = await api.get('/product', {
+				params: { page, limit }, // Envie os parâmetros de paginação
+			});
 
-		return items;
+			return items; // Retorne os itens da página atual
+		} catch (error) {
+			console.error('Erro ao buscar produtos:', error);
+			return []; // Retorne uma lista vazia em caso de erro
+		}
 	}
 
-	// Example function to demonstrate the loading priority
 	static async loadProductPageData() {
 		try {
-			// After SEO data, load products and banners in parallel since they are less critical
 			const [products] = await Promise.all([this.fetchProducts()]);
-
-			// Return all data together (or handle as needed)
 			return { products };
-			//return { seoData };
 		} catch (error) {
 			console.error('Failed to load products data:', error);
 		}
