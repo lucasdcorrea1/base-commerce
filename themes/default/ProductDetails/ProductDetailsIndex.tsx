@@ -43,12 +43,12 @@ const ProductDetailsIndex = () => {
 			<Grid container spacing={2} xs={12} md={12} lg={12}>
 				<Grid item xs={12} md={6} lg={6}>
 					<Box position="relative" width="100%" height={500}>
-						<MuiImage src={product.src} alt="Imagem banner" layout="fill" objectFit="contain" />
+						<MuiImage src={product.images[0].url} alt="Imagem banner" layout="fill" objectFit="contain" />
 					</Box>
 				</Grid>
 				<Grid item xs={12} md={6} lg={6}>
 					<Typography variant="h5" fontWeight={700}>
-						{product.title}
+						{product.name}
 					</Typography>
 					<Typography display="flex" alignItems="center" gap={1} variant="subtitle2" fontWeight={500}>
 						Marca: <Typography fontWeight={800}>Nayke</Typography>

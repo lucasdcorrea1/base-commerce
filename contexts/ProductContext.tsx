@@ -19,8 +19,8 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 	const [products, setProducts] = useState<Product[]>([
 		{
 			id: 0,
-			title: '',
-			src: '',
+			name: '',
+			images: [{ isMain: false, url: '' }],
 			rating: 0,
 			price: 0,
 			description: '',
