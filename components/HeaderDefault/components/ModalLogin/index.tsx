@@ -1,75 +1,178 @@
-import React from 'react';
-
-import { ButtonFacebook, ButtonGoogle, ButtonLogin, MuiBox, MuiDialog } from './style';
-
-import { Button, DialogContent, Divider, TextField, Typography, useTheme } from '@mui/material';
-import { useRouter } from 'next/router';
-import { FacebookRounded, Google } from '@mui/icons-material';
+import React, { useState } from 'react';
+import { Button, DialogContent, Divider, TextField, Typography, Box } from '@mui/material';
+import { MuiDialog } from './style';
 import { signIn } from 'next-auth/react';
-import { useHeaderContext } from '@/contexts/HeaderContext';
+import { api } from '@/service/api/Api';
 
 type ModalLoginProps = {
 	open: boolean;
-	callbackUrl?: string;
 	onClose: () => void;
 };
 
-const ModalLogin = ({ open, onClose, callbackUrl }: ModalLoginProps) => {
-	const { loginModalCallbackUrl, handleSetLoginModal } = useHeaderContext();
-	const router = useRouter();
+const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
+	const [currentPage, setCurrentPage] = useState<'login' | 'register'>('login');
 
-	const handleFacebookLogin = () => {
-		// signIn('facebook', { callbackUrl: 'http://localhost:3000' });
+	// States para armazenar os dados dos formulários
+	const [loginForm, setLoginForm] = useState({ email: '', password: '' });
+	const [registerForm, setRegisterForm] = useState({
+		name: '',
+		telefone: '',
+		email: '',
+		cpfCnpj: '',
+		password: '',
+	});
+
+	// Handlers para input
+	const handleInputChange = (form: 'login' | 'register', field: string, value: string) => {
+		if (form === 'login') {
+			setLoginForm(prev => ({ ...prev, [field]: value }));
+		} else {
+			setRegisterForm(prev => ({ ...prev, [field]: value }));
+		}
 	};
-	const handleGoogleLogin = () => {
-		signIn('google', { callbackUrl: loginModalCallbackUrl ?? '/' });
-		handleSetLoginModal(null, false);
+
+	// Função de login
+	const handleLogin = async () => {
+		try {
+			const loginResult = await signIn('credentials', {
+				email: loginForm.email,
+				password: loginForm.password,
+				redirect: false, // Evita redirecionamento automático
+			});
+
+			// if (!response || response.error) {
+			// 	throw new Error('Erro ao efetuar login');
+			// }
+
+			console.log('Usuário autenticado com sucesso!');
+			onClose(); // Fecha a modal após login bem-sucedido
+		} catch (error) {
+			console.error('Erro ao efetuar login:', error);
+		}
+	};
+
+	// Função de registro e login automático após registro
+	const handleRegister = async () => {
+		try {
+			const response = await api.post('/user', {
+				...registerForm,
+			});
+
+			if (!response) {
+				throw new Error('Erro ao registrar usuário');
+			}
+
+			// Após registro, realiza login automático
+			const loginResult = await signIn('credentials', {
+				email: registerForm.email,
+				password: registerForm.password,
+				redirect: false, // Evita redirecionamento automático
+			});
+
+			if (!loginResult || loginResult.error) {
+				throw new Error('Erro ao efetuar login após registro');
+			}
+
+			console.log('Usuário registrado e autenticado com sucesso!');
+			onClose(); // Fecha a modal após registro e login bem-sucedidos
+		} catch (error) {
+			console.error('Erro ao registrar e autenticar usuário:', error);
+		}
 	};
 
 	return (
 		<MuiDialog open={open} onClose={onClose} fullWidth maxWidth="xs">
-			<DialogContent>
-				<Typography variant="h5" textAlign="center" fontWeight={700}>
-					Faça login e aproveite as ofertas
-				</Typography>
-				<MuiBox>
-					<TextField size="small" fullWidth label="Email" placeholder="Digite o seu e-mail" variant="outlined" />
-					<TextField size="small" fullWidth label="Senha" placeholder="Digite o sua senha" variant="outlined" />
-					<ButtonLogin disabled disableElevation variant="contained">
-						Entrar
-					</ButtonLogin>
-				</MuiBox>
-				<Divider>
-					<Typography variant="subtitle2" fontWeight={200}>
-						ou
+			{currentPage === 'login' && (
+				<DialogContent>
+					<Typography variant="h5" textAlign="center" fontWeight={700}>
+						Faça login e aproveite as ofertas
 					</Typography>
-				</Divider>
-				<MuiBox>
-					<ButtonGoogle onClick={handleGoogleLogin} disableElevation variant="contained">
-						<Google fontSize="small" />
-						Entrar com Google
-					</ButtonGoogle>
-					<ButtonFacebook disabled onClick={handleFacebookLogin} disableElevation variant="contained">
-						<FacebookRounded fontSize="small" />
-						Entrar com Facebook
-					</ButtonFacebook>
-				</MuiBox>
-				<Divider />
-				<MuiBox>
-					<Typography variant="subtitle2" fontWeight={400}>
-						Não tem uma conta?
-						<Button disabled onClick={() => router.push('/cadastro')} color="primary">
+					<Box mt={2}>
+						<TextField
+							size="small"
+							fullWidth
+							label="Email"
+							variant="outlined"
+							value={loginForm.email}
+							onChange={e => handleInputChange('login', 'email', e.target.value)}
+						/>
+						<TextField
+							size="small"
+							fullWidth
+							label="Senha"
+							type="password"
+							variant="outlined"
+							value={loginForm.password}
+							onChange={e => handleInputChange('login', 'password', e.target.value)}
+						/>
+						<Button fullWidth variant="contained" color="primary" sx={{ mt: 2 }} onClick={handleLogin}>
+							Entrar
+						</Button>
+					</Box>
+					<Divider sx={{ my: 2 }} />
+					<Typography variant="subtitle2" textAlign="center">
+						Não tem uma conta?{' '}
+						<Button onClick={() => setCurrentPage('register')} color="primary">
 							Cadastre-se
 						</Button>
 					</Typography>
-					<Typography variant="subtitle2" fontWeight={400}>
-						Esqueceu sua senha?
-						<Button disabled onClick={() => router.push('/cadastro')} color="primary">
-							Recuperar
+				</DialogContent>
+			)}
+			{currentPage === 'register' && (
+				<DialogContent>
+					<Typography variant="h5" textAlign="center" fontWeight={700}>
+						Cadastre-se e aproveite as ofertas
+					</Typography>
+					<Box mt={2}>
+						<TextField
+							size="small"
+							fullWidth
+							label="Nome"
+							value={registerForm.name}
+							onChange={e => handleInputChange('register', 'name', e.target.value)}
+						/>
+						<TextField
+							size="small"
+							fullWidth
+							label="Telefone"
+							value={registerForm.telefone}
+							onChange={e => handleInputChange('register', 'telefone', e.target.value)}
+						/>
+						<TextField
+							size="small"
+							fullWidth
+							label="Email"
+							value={registerForm.email}
+							onChange={e => handleInputChange('register', 'email', e.target.value)}
+						/>
+						<TextField
+							size="small"
+							fullWidth
+							label="CPF"
+							value={registerForm.cpfCnpj}
+							onChange={e => handleInputChange('register', 'cpfCnpj', e.target.value)}
+						/>
+						<TextField
+							size="small"
+							fullWidth
+							label="Senha"
+							type="password"
+							value={registerForm.password}
+							onChange={e => handleInputChange('register', 'password', e.target.value)}
+						/>
+						<Button fullWidth variant="contained" color="primary" sx={{ mt: 2 }} onClick={handleRegister}>
+							Registrar
+						</Button>
+					</Box>
+					<Divider sx={{ my: 2 }} />
+					<Typography variant="subtitle2" textAlign="center">
+						Já tem uma conta?{' '}
+						<Button onClick={() => setCurrentPage('login')} color="primary">
+							Faça login
 						</Button>
 					</Typography>
-				</MuiBox>
-			</DialogContent>
+				</DialogContent>
+			)}
 		</MuiDialog>
 	);
 };

@@ -1,9 +1,39 @@
 import NextAuth from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
+import CredentialsProvider from 'next-auth/providers/credentials';
+import { api } from '@/service/api/Api';
+import axios from 'axios';
 
 export default NextAuth({
 	// Configure um ou mais provedores de autenticação
 	providers: [
+		CredentialsProvider({
+			name: 'Credentials',
+			credentials: {
+				email: { label: 'Email', type: 'email', placeholder: 'Digite seu email' },
+				password: { label: 'Senha', type: 'password' },
+			},
+			async authorize(credentials) {
+				console.log({ credentials });
+
+				const response = await axios.post('https://apihml.codecrafterrs.com.br/api/v1/auth/login', {
+					email: credentials?.email,
+					password: credentials?.password,
+				});
+
+				const { data } = response.data;
+				if (data) {
+					return {
+						id: data.user.id,
+						name: data.user.name,
+						email: data.user.email,
+						token: data.token,
+					};
+				} else {
+					return null;
+				}
+			},
+		}),
 		GoogleProvider({
 			clientId: process.env.GOOGLE_CLIENT_ID ?? '',
 			clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '',

@@ -5,11 +5,13 @@ import AccountApi from '@/service/api/AccountApi'; // Ajuste conforme o caminho 
 import { useNotification } from './NotificationContext';
 import { AccountAddressProvider } from './AddressContext';
 import { AccountInterface } from '@/models/AddressInterface';
+import { RegisterAccountInterface } from '@/models/AccountInterface';
 
 interface AccountContextType {
 	account: AccountInterface | null;
 	loading: boolean;
 	fetchAccountData: () => Promise<void>;
+	registerAccount: (newAccount: RegisterAccountInterface, setAuth: (token: string, user: any) => void) => Promise<void>;
 	updateAccountData: (account: AccountInterface) => Promise<void>;
 }
 
@@ -56,12 +58,34 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
 		}
 	};
 
+	const registerAccount = async (newAccount: RegisterAccountInterface, setAuth: (token: string, user: any) => void) => {
+		setLoading(true);
+
+		try {
+			await AccountApi.registerAccount(
+				{
+					name: newAccount.name,
+					cpfCnpj: newAccount.cpfCnpj, // Mapeando o campo `cpf` para `cpfCnpj`
+					email: newAccount.email,
+					password: newAccount.password,
+				},
+				setAuth
+			);
+			showAlert('Conta registrada com sucesso! Faça login para continuar.', 'success');
+		} catch (error) {
+			showAlert('Erro ao registrar conta.', 'error');
+			console.error('Failed to register account:', error);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	useEffect(() => {
 		fetchAccountData();
 	}, []);
 
 	return (
-		<AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData }}>
+		<AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData, registerAccount }}>
 			<AccountAddressProvider>{children}</AccountAddressProvider>
 		</AccountContext.Provider>
 	);
