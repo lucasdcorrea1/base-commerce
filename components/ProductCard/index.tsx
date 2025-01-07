@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
+import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceDiscountProduct, PriceProduct, TitleProduct } from './style';
 import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
@@ -15,9 +15,10 @@ type ProductCardProps = {
 
 const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
-	const { id, name, images, price, rating, description } = product;
+
+	const { id, name, images, price, priceDiscount, rating, description } = product;
 	const handleAddToCart = () => {
-		addCheckoutItem({ id, name, src: images.find(image => image.isMain)?.url || '', price, quantity: 1 });
+		addCheckoutItem({ id, name, src: images.find(image => image.isMain)?.url || '', price: priceDiscount || price, quantity: 1 });
 		handleCloseModal();
 	};
 
@@ -51,7 +52,7 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 									{name}
 								</Typography>
 								<Typography color="primary" variant="subtitle2" fontWeight={700}>
-									{toMoney(price)}
+									{toMoney(priceDiscount || price)}
 								</Typography>
 								<Rating value={rating} readOnly />
 								<Typography variant="subtitle1">{description}</Typography>
@@ -82,8 +83,13 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 					{name}
 				</TitleProduct>
 
+				{priceDiscount && (
+					<PriceDiscountProduct variant="subtitle2" gutterBottom fontWeight="bold" color="error">
+						{toMoney(price)}
+					</PriceDiscountProduct>
+				)}
 				<PriceProduct variant="subtitle1" gutterBottom fontWeight="bold">
-					{toMoney(price)}
+					{toMoney(priceDiscount || price)}
 				</PriceProduct>
 				<MuiRatting value={rating} precision={0.5} />
 				<MuiButton variant="outlined" disableElevation onClick={handleAddToCart}>

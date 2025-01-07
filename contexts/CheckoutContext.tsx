@@ -9,6 +9,9 @@ import { AddressInterface } from '@/models/AddressInterface';
 import { useRouter } from 'next/router';
 import { stringToNumber } from '@/utils/typeof';
 import AccountAddressApi from '@/service/api/AccountAddressApi';
+import CheckoutApi from '@/service/api/CheckoutApi';
+import { CheckoutRequest } from '@/models/CheckoutInterface';
+import { getSession } from 'next-auth/react';
 
 interface CheckoutContextType {
 	loading: boolean;
@@ -18,7 +21,7 @@ interface CheckoutContextType {
 	checkoutStage: CheckoutStage;
 	checkoutCheckout: Checkout;
 	checkoutAddress: AddressInterface;
-	createCheckout: (checkout: CartCheckout) => void;
+	createCheckout: (checkout: CartItem[]) => void;
 	createPayment: () => void;
 	createOrder: () => void;
 	addCheckoutItem: (item: CartItem) => void;
@@ -130,8 +133,24 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 		return checkoutStored.items;
 	};
 
-	const createCheckout = (checkout: CartCheckout) => {
+	const createCheckout = async (checkout: CartItem[]) => {
 		setLoading(true);
+		let userId = null;
+		if (typeof window !== 'undefined') {
+			const session = await getSession();
+
+			userId = session?.user?.user?.id;
+		}
+
+		const checkouRequest: CheckoutRequest = {
+			installmentCount: 0,
+			userId,
+			items: checkout.map(item => ({ productId: item.id.toString(), quantity: item.quantity, price: item.price })),
+			totalPrice: checkout.reduce((total, item) => total + item.price * item.quantity, 0),
+		};
+		CheckoutApi.createCheckout(checkouRequest);
+		// console.log({ checkout });
+		// await CheckoutApi.createCheckout(checkout);
 		showAlert('Checkout iniciado!', 'success');
 		setLoading(false);
 	};

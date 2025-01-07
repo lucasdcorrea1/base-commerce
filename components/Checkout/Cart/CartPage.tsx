@@ -157,7 +157,7 @@ const CartPage = () => {
 	};
 
 	const handleCheckout = () => {
-		createCheckout(cartCheckout);
+		// createCheckout(cartCheckout);
 		setCartCheckout(initialStateCartCheckout);
 	};
 

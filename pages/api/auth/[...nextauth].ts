@@ -1,11 +1,12 @@
-import NextAuth from 'next-auth';
+import NextAuth, { NextAuthOptions } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { api } from '@/service/api/Api';
 import axios from 'axios';
 
-export default NextAuth({
+export const authOptions: NextAuthOptions = {
 	// Configure um ou mais provedores de autenticação
+
 	providers: [
 		CredentialsProvider({
 			name: 'Credentials',
@@ -63,4 +64,6 @@ export default NextAuth({
 		},
 	},
 	// Configure opções adicionais aqui
-});
+};
+
+export default NextAuth(authOptions);

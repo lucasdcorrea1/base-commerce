@@ -26,7 +26,7 @@ type DrawerCartProps = {
 };
 
 const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
-	const { checkoutItems, getTotalPrice } = useCheckoutContext();
+	const { checkoutItems, getTotalPrice, createCheckout } = useCheckoutContext();
 	const { handleSetLoginModal } = useHeaderContext();
 
 	const { data } = useSession();
@@ -36,8 +36,8 @@ const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 			handleSetLoginModal('/checkout/cart', true);
 			return;
 		}
-
-		router.push('/checkout/cart');
+		createCheckout(checkoutItems);
+		// router.push('/checkout/cart');
 	};
 
 	return (

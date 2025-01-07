@@ -4,6 +4,7 @@ export interface Product {
 	images: Array<ProductImages>;
 	rating: number;
 	price: number;
+	priceDiscount: number;
 	description: string;
 }
 

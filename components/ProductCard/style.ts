@@ -20,6 +20,15 @@ export const PriceProduct = styled(Typography)`
 	text-align: center;
 `;
 
+export const PriceDiscountProduct = styled(Typography)`
+	text-align: center;
+	margin: 0;
+	text-decoration: line-through;
+	&& {
+		font-size: 12px;
+	}
+`;
+
 export const MuiRatting = styled(Rating)``;
 
 export const MuiButton = styled(Button)`
