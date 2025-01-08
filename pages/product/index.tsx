@@ -5,6 +5,7 @@ import { ThemeContext } from '@/contexts/ThemeContexts';
 import { ProductProvider } from '@/contexts/ProductContext';
 import { useThemeContext } from '@/contexts/ThemeContexts';
 import { Button } from '@mui/material';
+import Loading from '../components/Loading/Loading';
 
 const ProductPage: React.FC = () => {
 	const { toggleTheme } = useThemeContext();
@@ -28,9 +29,9 @@ const ProductPage: React.FC = () => {
 		getProductProvider();
 	}, [theme]);
 
-	// if (!ProductProviderComponent) {
-	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	// }
+	if (!ProductProviderComponent) {
+		return <Loading />;
+	}
 	// Renderiza o componente dinâmico com suporte para children
 	return <ProductProvider>{ProductProviderComponent && <ProductProviderComponent />}</ProductProvider>;
 };

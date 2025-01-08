@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
+import Loading from '../components/Loading/Loading';
 
 // export const getServerSideProps = async (context: any) => {
 // 	const session = await getSession(context);
@@ -42,9 +43,9 @@ const CheckoutPage: React.FC = () => {
 		getAccountProvider();
 	}, [theme]);
 
-	// if (!CheckoutProviderComponent) {
-	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	// }
+	if (!CheckoutProviderComponent) {
+		return <Loading />;
+	}
 	// Renderiza o componente dinâmico com suporte para children
 	return <>{CheckoutProviderComponent && <CheckoutProviderComponent />}</>;
 };

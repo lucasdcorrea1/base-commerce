@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { AccountProvider } from '@/contexts/AccountContext';
 import { getSession } from 'next-auth/react';
+import Loading from '../components/Loading/Loading';
 
 export const getServerSideProps = async (context: any) => {
 	const session = await getSession(context);
@@ -42,10 +43,9 @@ const AccountPage: React.FC = () => {
 		getAccountProvider();
 	}, [theme]);
 
-	// if (!AccountProviderComponent) {
-	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	// }
-	// Renderiza o componente dinâmico com suporte para children
+	if (!AccountProviderComponent) {
+		return <Loading />;
+	}
 	return <AccountProvider>{AccountProviderComponent && <AccountProviderComponent />}</AccountProvider>;
 };
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { getSession } from 'next-auth/react';
+import Loading from '@/pages/components/Loading/Loading';
 
 const CartPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);
@@ -24,9 +25,9 @@ const CartPage: React.FC = () => {
 		getAccountProvider();
 	}, [theme]);
 
-	// if (!CartProviderComponent) {
-	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	// }
+	if (!CartProviderComponent) {
+		return <Loading />;
+	}
 	// Renderiza o componente dinâmico com suporte para children
 	return <>{CartProviderComponent && <CartProviderComponent />}</>;
 };

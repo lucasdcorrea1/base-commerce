@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
+import Loading from '@/pages/components/Loading/Loading';
 
 const PaymentPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);
@@ -23,9 +24,9 @@ const PaymentPage: React.FC = () => {
 		getAccountProvider();
 	}, [theme]);
 
-	// if (!PaymentProviderComponent) {
-	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	// }
+	if (!PaymentProviderComponent) {
+		return <Loading />;
+	}
 	// Renderiza o componente dinâmico com suporte para children
 	return <>{PaymentProviderComponent && <PaymentProviderComponent />}</>;
 };

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import HomeApi from '@/service/api/HomeApi';
 import { HomePage } from '@/models/HomeInterface';
 import { Banner } from '@/models/BannerInterface';
+import Loading from '@/pages/components/Loading/Loading';
 
 interface HomeContextType {
 	home: HomePage;
@@ -62,7 +63,7 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	}, []);
 
 	if (loading) {
-		return <div>Carregando...</div>;
+		return <Loading />;
 	}
 	return <HomeContext.Provider value={{ home, banners, loadingProducts, loadingBanners, fetchHomeData }}>{children}</HomeContext.Provider>;
 };

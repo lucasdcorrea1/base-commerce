@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
+import Loading from '@/pages/components/Loading/Loading';
 
 const OrderPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);
@@ -22,6 +23,10 @@ const OrderPage: React.FC = () => {
 
 		getAccountProvider();
 	}, [theme]);
+
+	if (!OrderProviderComponent) {
+		return <Loading />;
+	}
 
 	return <>{OrderProviderComponent && <OrderProviderComponent />}</>;
 };
