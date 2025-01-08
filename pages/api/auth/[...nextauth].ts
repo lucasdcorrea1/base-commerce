@@ -1,12 +1,9 @@
 import NextAuth, { NextAuthOptions } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import { api } from '@/service/api/Api';
 import axios from 'axios';
 
 export const authOptions: NextAuthOptions = {
-	// Configure um ou mais provedores de autenticação
-
 	providers: [
 		CredentialsProvider({
 			name: 'Credentials',
@@ -15,8 +12,6 @@ export const authOptions: NextAuthOptions = {
 				password: { label: 'Senha', type: 'password' },
 			},
 			async authorize(credentials) {
-				console.log({ credentials });
-
 				const response = await axios.post('https://apihml.codecrafterrs.com.br/api/v1/auth/login', {
 					email: credentials?.email,
 					password: credentials?.password,
@@ -39,7 +34,6 @@ export const authOptions: NextAuthOptions = {
 			clientId: process.env.GOOGLE_CLIENT_ID ?? '',
 			clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '',
 		}),
-		// Adicione mais provedores aqui conforme necessário
 	],
 	callbacks: {
 		async signIn({ user, account, profile, email, credentials }) {
@@ -55,9 +49,6 @@ export const authOptions: NextAuthOptions = {
 			return session;
 		},
 		async jwt({ token, user, account }) {
-			console.log('usuario: ', user);
-			console.log('conta: ', account);
-
 			if (user) {
 				token.id = Number(user.id);
 				token.name = user.name;
@@ -70,7 +61,6 @@ export const authOptions: NextAuthOptions = {
 			return token;
 		},
 	},
-	// Configure opções adicionais aqui
 };
 
 export default NextAuth(authOptions);
