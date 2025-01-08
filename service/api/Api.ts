@@ -11,10 +11,10 @@ api.interceptors.request.use(
 	async config => {
 		if (typeof window !== 'undefined') {
 			const session = await getSession();
-			const user = session?.user?.user;
+			const bearer = session?.user?.token;
 
-			if (user) {
-				config.headers.Authorization = `Bearer ${user.token}`;
+			if (bearer) {
+				config.headers.Authorization = `Bearer ${bearer}`;
 			}
 		}
 		return config;

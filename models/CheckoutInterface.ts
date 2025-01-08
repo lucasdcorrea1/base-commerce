@@ -1,6 +1,6 @@
 export interface CheckoutRequest {
 	installmentCount: Number;
-	userId: Number;
+	userId: Number | null;
 	totalPrice: Number;
 	items: CheckoutItems[];
 }

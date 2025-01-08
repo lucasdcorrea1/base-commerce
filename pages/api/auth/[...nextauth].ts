@@ -48,14 +48,21 @@ export const authOptions: NextAuthOptions = {
 		async redirect({ url, baseUrl }) {
 			return url;
 		},
-		async session({ session, user, token }) {
-			session.user = { ...session.user, ...token };
+		async session({ session, token, user }) {
+			session.user.token = token.token;
+			session.user.id = token.id;
 
 			return session;
 		},
-		async jwt({ token, user, account, profile, isNewUser }) {
+		async jwt({ token, user, account }) {
+			console.log('usuario: ', user);
+			console.log('conta: ', account);
+
 			if (user) {
-				token.user = user;
+				token.id = Number(user.id);
+				token.name = user.name;
+				token.email = user.email;
+				token.token = user.token;
 			}
 			if (account) {
 				token.account = account;

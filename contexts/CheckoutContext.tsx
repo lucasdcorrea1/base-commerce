@@ -9,9 +9,9 @@ import { AddressInterface } from '@/models/AddressInterface';
 import { useRouter } from 'next/router';
 import { stringToNumber } from '@/utils/typeof';
 import AccountAddressApi from '@/service/api/AccountAddressApi';
-import CheckoutApi from '@/service/api/CheckoutApi';
-import { CheckoutRequest } from '@/models/CheckoutInterface';
 import { getSession } from 'next-auth/react';
+import { CheckoutRequest } from '@/models/CheckoutInterface';
+import CheckoutApi from '@/service/api/CheckoutApi';
 
 interface CheckoutContextType {
 	loading: boolean;
@@ -139,7 +139,7 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 		if (typeof window !== 'undefined') {
 			const session = await getSession();
 
-			userId = session?.user?.user?.id;
+			userId = session?.user?.id ?? 0;
 		}
 
 		const checkouRequest: CheckoutRequest = {

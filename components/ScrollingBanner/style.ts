@@ -6,7 +6,7 @@ import { Chip } from '@mui/material';
 // Definindo a animação com @emotion/react
 const scrollAnimation = keyframes`
   0% {
-    transform: translateX(100%);
+    transform: translateX(500%);
   }
   100% {
     transform: translateX(-100%);
@@ -25,7 +25,7 @@ const blinkAnimation = keyframes`
 // Componente estilizado que aplicará a animação
 export const ScrollingText = styled('div')`
 	display: inline-block;
-	animation: ${scrollAnimation} 15s linear infinite;
+	animation: ${scrollAnimation} 30s linear infinite;
 	font-size: 14px;
 
 	/* left: 0; */

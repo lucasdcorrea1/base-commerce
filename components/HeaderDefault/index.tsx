@@ -100,7 +100,7 @@ const Header = () => {
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={openLoginModal}>
-								{status === 'authenticated' ? <MuiAvatar src={session?.user?.image ?? ''} /> : <PersonOutline fontSize="medium" />}
+								{status === 'authenticated' ? <MuiAvatar src={''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={checkoutItems.length} color="primary">
@@ -125,7 +125,7 @@ const Header = () => {
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openLoginModal}>
-								{status === 'authenticated' ? <MuiAvatar src={session?.user?.image ?? ''} /> : <PersonOutline fontSize="medium" />}
+								{status === 'authenticated' ? <MuiAvatar src={''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
 							<MuiButton onClick={openDrawerCart}>
 								<MuiBadge badgeContent={checkoutItems.length} color="primary">
