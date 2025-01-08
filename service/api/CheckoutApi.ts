@@ -15,18 +15,12 @@ const CheckoutApi = {
 				...checkout,
 			});
 
-			console.log(response.data.data);
 			const { invoiceUrl } = response.data.data.payment;
 			if (invoiceUrl) {
 				window.open(invoiceUrl, '_blank');
 			}
-			// if (!response) {
-			// 	throw new Error('Erro ao registrar conta');
-			// }
 		} catch (error) {
 			console.error('Failed to register account:', error);
-			// showAlert('Ocorreu um problema!', 'error');
-			// throw error;
 		}
 	},
 };

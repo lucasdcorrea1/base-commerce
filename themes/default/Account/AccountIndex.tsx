@@ -6,28 +6,31 @@ import MuiContainer from '@/components/shared/MuiContainer';
 import { signOut, useSession } from 'next-auth/react';
 
 import Account from '@/components/Account';
+import { OrderProvider } from '@/contexts/OrderContext';
 
 const AccountIndex = () => {
 	const { data } = useSession();
 	const { name } = data?.user || {};
 
 	return (
-		<MuiContainer>
-			<Box paddingBottom={2}>
-				<Typography variant="subtitle2">Bem-vindo(a),</Typography>
-				<Typography variant="h6" fontWeight={800}>
-					{name}
-				</Typography>
-			</Box>
-			<Account />
+		<OrderProvider>
+			<MuiContainer>
+				<Box paddingBottom={2}>
+					<Typography variant="subtitle2">Bem-vindo(a),</Typography>
+					<Typography variant="h6" fontWeight={800}>
+						{name}
+					</Typography>
+				</Box>
+				<Account />
 
-			{/* <AnimatedImage
+				{/* <AnimatedImage
 				alt="banana"
 				width={200}
 				height={200}
 				src="https://www.imagensempng.com.br/wp-content/uploads/2022/03/9721-1.png"
-			></AnimatedImage> */}
-		</MuiContainer>
+				></AnimatedImage> */}
+			</MuiContainer>
+		</OrderProvider>
 	);
 };
 
