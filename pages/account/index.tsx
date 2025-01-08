@@ -8,7 +8,6 @@ import { getSession } from 'next-auth/react';
 export const getServerSideProps = async (context: any) => {
 	const session = await getSession(context);
 
-	console.log({ session });
 	if (!session) {
 		return {
 			redirect: {
