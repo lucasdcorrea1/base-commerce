@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { getSession } from 'next-auth/react';
-import Loading from '@/pages/components/Loading';
+import Loading from '@/components/Loading';
 
 const CartPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);

@@ -3,7 +3,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { HomeProvider } from '@/contexts/HomeContext';
-import Loading from './components/Loading';
+import Loading from '../components/Loading';
 
 const HomePage: React.FC = () => {
 	const context = useContext(ThemeContext);

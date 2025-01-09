@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import HomeApi from '@/service/api/HomeApi';
 import { HomePage } from '@/models/HomeInterface';
 import { Banner } from '@/models/BannerInterface';
-import Loading from '@/pages/components/Loading';
+import Loading from '@/components/Loading';
 
 interface HomeContextType {
 	home: HomePage;
