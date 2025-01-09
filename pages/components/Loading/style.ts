@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
 import { styled, keyframes } from '@mui/material/styles';
 
-export const loadingDotsA = keyframes`
+const loadingDotsA = keyframes`
   0% {
     transform: none;
   }
@@ -19,7 +19,7 @@ export const loadingDotsA = keyframes`
   }
 `;
 
-export const loadingDotsB = keyframes`
+const loadingDotsB = keyframes`
   0% {
     transform: none;
   }

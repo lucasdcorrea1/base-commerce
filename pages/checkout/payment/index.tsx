@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
-import Loading from '@/pages/components/Loading/Loading';
+import Loading from '@/pages/components/Loading';
 
 const PaymentPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);

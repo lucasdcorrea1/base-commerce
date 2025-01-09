@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { AccountProvider } from '@/contexts/AccountContext';
 import { getSession } from 'next-auth/react';
-import Loading from '../components/Loading/Loading';
+import Loading from '../components/Loading';
 
 export const getServerSideProps = async (context: any) => {
 	const session = await getSession(context);
