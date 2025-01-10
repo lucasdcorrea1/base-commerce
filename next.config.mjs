@@ -42,6 +42,12 @@ const nextConfig = {
 				port: '',
 				pathname: '/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'cf.shopee.com.br',
+				port: '',
+				pathname: '/file/**',
+			},
 		],
 	},
 

@@ -15,8 +15,8 @@ export const MuiButton = styled(Button)`
 		color: ${({ theme }) => (theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.dark)};
 		text-transform: none;
 		font-weight: 300;
+		padding: 12px;
 	}
-	padding: 12px 0;
 `;
 export const MuiContainerBody = styled(MuiContainer)`
 	&& {

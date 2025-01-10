@@ -15,7 +15,6 @@ export const MuiButton = styled(Button)`
 		text-transform: none;
 		font-weight: 300;
 	}
-	padding: 12px 0;
 `;
 export const MuiContainerBody = styled(MuiContainer)`
 	&& {

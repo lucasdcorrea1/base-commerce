@@ -1,17 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import 'react-multi-carousel/lib/styles.css';
-import { MuiButton, MuiContainerBody, MuiContainerPadding, MuiImage, MuiTypography } from './style';
+import { MuiButton, MuiContainerBody, MuiContainerPadding, MuiTypography } from './style';
 import MuiContainer from '../shared/MuiContainer';
 
-import { Close, KeyboardArrowRight } from '@mui/icons-material';
+import { KeyboardArrowRight } from '@mui/icons-material';
 import ProductCard from '../ProductCard';
-import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Paper, Rating, Skeleton, Typography } from '@mui/material';
+import { Grid, Skeleton } from '@mui/material';
 
 import ProductListSkeleton from './Skeleton';
 import { Product } from '@/models/ProductInterface';
-import { toMoney } from '@/utils/mask';
-import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { useRouter } from 'next/router';
 
 type ProductListProps = {

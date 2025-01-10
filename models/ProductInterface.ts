@@ -2,7 +2,7 @@ export interface Product {
 	id: number;
 	name: string;
 	images: Array<ProductImages>;
-	rating: number;
+	// rating: number;
 	price: number;
 	priceDiscount: number;
 	description: string;

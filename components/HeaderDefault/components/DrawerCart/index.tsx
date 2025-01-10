@@ -17,9 +17,9 @@ import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 import { toMoney } from '@/utils/mask';
 import ProductCardCart from '@/components/ProductCardCart';
-import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { useHeaderContext } from '@/contexts/HeaderContext';
+
 type DrawerCartProps = {
 	open: boolean;
 	onClose: () => void;
@@ -30,14 +30,14 @@ const DrawerCart = ({ open, onClose }: DrawerCartProps) => {
 	const { handleSetLoginModal } = useHeaderContext();
 
 	const { data } = useSession();
-	const router = useRouter();
+
 	const handleCartPage = () => {
 		if (!data) {
-			handleSetLoginModal('/checkout/cart', true);
+			handleSetLoginModal(() => createCheckout(checkoutItems), true);
 			return;
+		} else {
+			createCheckout(checkoutItems);
 		}
-		createCheckout(checkoutItems);
-		// router.push('/checkout/cart');
 	};
 
 	return (

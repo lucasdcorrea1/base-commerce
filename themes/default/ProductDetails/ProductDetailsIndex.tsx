@@ -53,9 +53,9 @@ const ProductDetailsIndex = () => {
 					<Typography display="flex" alignItems="center" gap={1} variant="subtitle2" fontWeight={500}>
 						Marca: <Typography fontWeight={800}>Nayke</Typography>
 					</Typography>
-					<Typography display="flex" alignItems="center" gap={1} variant="subtitle2" fontWeight={500}>
+					{/* <Typography display="flex" alignItems="center" gap={1} variant="subtitle2" fontWeight={500}>
 						Avaliações: <Rating value={product.rating} readOnly /> (48)
-					</Typography>
+					</Typography> */}
 
 					<Box marginTop={2}>
 						<Typography variant="subtitle2" fontWeight={700}>

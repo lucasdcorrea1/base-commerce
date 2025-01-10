@@ -52,8 +52,8 @@ const getStoredCheckout = (): CartCheckout => {
 
 export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [checkoutState, setCheckoutState] = useState<CartCheckout>(() => getStoredCheckout());
-	const [loading, setLoading] = useState<boolean>(false);
-	const { showAlert } = useGlobalContext();
+	const { loading, setLoading, showAlert } = useGlobalContext();
+
 	const router = useRouter();
 
 	useEffect(() => {
@@ -68,6 +68,9 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 		showAlert(`Item adicionado ao carrinho com sucesso.`, 'success');
 	};
 
+	useEffect(() => {
+		console.log({ loading });
+	}, [loading]);
 	const removeCheckoutItem = (itemId: number) => {
 		const newItems = checkoutState.items.filter((item: CartItem) => item.id !== itemId);
 		setCheckoutState({ ...checkoutState, items: newItems });
@@ -128,11 +131,6 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 		setCheckoutState({ ...checkoutState, stage });
 	};
 
-	const getCheckoutItems = () => {
-		const checkoutStored = getStoredCheckout();
-		return checkoutStored.items;
-	};
-
 	const createCheckout = async (checkout: CartItem[]) => {
 		setLoading(true);
 		let userId = null;
@@ -148,11 +146,10 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 			items: checkout.map(item => ({ productId: item.id.toString(), quantity: item.quantity, price: item.price })),
 			totalPrice: checkout.reduce((total, item) => total + item.price * item.quantity, 0),
 		};
-		CheckoutApi.createCheckout(checkouRequest);
-		// console.log({ checkout });
-		// await CheckoutApi.createCheckout(checkout);
+		CheckoutApi.createCheckout(checkouRequest).finally(() => {
+			setLoading(false);
+		});
 		showAlert('Checkout iniciado!', 'success');
-		setLoading(false);
 	};
 
 	const getTotalPrice = () => {
