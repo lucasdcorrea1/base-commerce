@@ -6,13 +6,13 @@ const loadingDotsA = keyframes`
     transform: none;
   }
   25% {
-    transform: translateX(2vw);
+    transform: translateX(300%);
   }
   50% {
     transform: none;
   }
   75% {
-    transform: translateY(2vw);
+    transform: translateY(300%);
   }
   100% {
     transform: none;
@@ -24,13 +24,13 @@ const loadingDotsB = keyframes`
     transform: none;
   }
   25% {
-    transform: translateX(-2vw);
+    transform: translateX(-300%);
   }
   50% {
     transform: none;
   }
   75% {
-    transform: translateY(-2vw);
+    transform: translateY(-300%);
   }
   100% {
     transform: none;
@@ -53,28 +53,27 @@ export const LoaderScreenDiv = styled(`div`)`
 
 export const LoaderScreen = styled(`span`)`
 	position: relative;
-	width: 10vw;
-	height: 5vw;
+	width: 50%;
+	height: 20%;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	& span {
 		position: absolute;
-		height: 0.6vw;
-		width: 0.6vw;
+		height: 8px;
+		width: 8px;
 		border-radius: 50%;
 		background-color: rgb(255, 255, 255);
 		&:nth-child(1) {
-			animation: ${loadingDotsA} 0.5s infinite linear;
+			animation: ${loadingDotsA} 0.6s infinite linear;
 		}
 		&:nth-child(2) {
-			animation: ${loadingDotsB} 0.5s infinite linear;
+			animation: ${loadingDotsB} 0.6s infinite linear;
 		}
 	}
 `;
 
 export const MuiTypography = styled(Typography)`
 	color: rgb(255, 255, 255);
-	font-size: 1vw;
 	font-weight: thin;
 `;
