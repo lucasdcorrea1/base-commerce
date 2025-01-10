@@ -51,13 +51,13 @@ const Header = () => {
 			setAnchorEl(event.currentTarget);
 		} else {
 			setAnchorEl(null);
-			handleSetLoginModal(null, true);
+			handleSetLoginModal(() => {}, true);
 		}
 	};
 
 	const handleCloseModalLogin = () => {
 		setAnchorEl(null);
-		handleSetLoginModal(null, false);
+		handleSetLoginModal(() => {}, false);
 	};
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);
