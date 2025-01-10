@@ -27,7 +27,7 @@ import AddressCard from '../../Account/Address/components/AddressCard';
 
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { CreditCard, Delete, Edit } from '@mui/icons-material';
-import { useNotification } from '@/contexts/NotificationContext';
+import { useGlobalContext } from '@/contexts/GlobalContext';
 
 const CartPage = () => {
 	const { createCheckout } = useCartContext();
@@ -48,7 +48,7 @@ const CartPage = () => {
 	} = useCheckoutContext();
 
 	const { addressess, addAddress } = useAccountAddressContext();
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 	const theme = useTheme();
 
 	const [cartCheckout, setCartCheckout] = useState<CartCheckout>(initialStateCartCheckout);

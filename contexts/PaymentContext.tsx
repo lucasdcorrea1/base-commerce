@@ -1,7 +1,7 @@
 // PaymentContext.js
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useNotification } from './NotificationContext';
+import { useGlobalContext } from './GlobalContext';
 import { CartItem } from '@/models/CartInterface';
 import { useRouter } from 'next/router';
 
@@ -32,7 +32,7 @@ const getStoredCheckout = () => {
 
 export const PaymentProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [checkoutState, setCheckoutState] = useState(() => getStoredCheckout());
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 	const router = useRouter();
 
 	useEffect(() => {

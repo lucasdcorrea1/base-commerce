@@ -3,6 +3,7 @@ import { Button, DialogContent, Divider, TextField, Typography, Box } from '@mui
 import { MuiDialog } from './style';
 import { signIn } from 'next-auth/react';
 import { api } from '@/service/api/Api';
+import { useGlobalContext } from '@/contexts/GlobalContext';
 
 type ModalLoginProps = {
 	open: boolean;
@@ -11,7 +12,7 @@ type ModalLoginProps = {
 
 const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 	const [currentPage, setCurrentPage] = useState<'login' | 'register'>('login');
-
+	const { setLoading, showAlert } = useGlobalContext();
 	// States para armazenar os dados dos formulários
 	const [loginForm, setLoginForm] = useState({ email: '', password: '' });
 	const [registerForm, setRegisterForm] = useState({
@@ -34,17 +35,21 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 	// Função de login
 	const handleLogin = async () => {
 		try {
+			setLoading(true);
 			const loginResult = await signIn('credentials', {
 				email: loginForm.email,
 				password: loginForm.password,
 				redirect: false, // Evita redirecionamento automático
 			});
 
-			// if (!response || response.error) {
-			// 	throw new Error('Erro ao efetuar login');
-			// }
+			setLoading(false);
 
-			console.log('Usuário autenticado com sucesso!');
+			if (loginResult?.status !== 200) {
+				showAlert('Erro ao efetuar login', 'error');
+				return;
+			}
+
+			showAlert('Seja bem vindo(a)', 'success');
 			onClose(); // Fecha a modal após login bem-sucedido
 		} catch (error) {
 			console.error('Erro ao efetuar login:', error);
@@ -63,6 +68,7 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 			}
 
 			// Após registro, realiza login automático
+			setLoading(true);
 			const loginResult = await signIn('credentials', {
 				email: registerForm.email,
 				password: registerForm.password,
@@ -73,6 +79,7 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 				throw new Error('Erro ao efetuar login após registro');
 			}
 
+			setLoading(false);
 			console.log('Usuário registrado e autenticado com sucesso!');
 			onClose(); // Fecha a modal após registro e login bem-sucedidos
 		} catch (error) {
@@ -87,7 +94,7 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 					<Typography variant="h5" textAlign="center" fontWeight={700}>
 						Faça login e aproveite as ofertas
 					</Typography>
-					<Box mt={2}>
+					<Box display="flex" flexDirection="column" mt={2} gap={2}>
 						<TextField
 							size="small"
 							fullWidth
@@ -123,7 +130,7 @@ const ModalLogin = ({ open, onClose }: ModalLoginProps) => {
 					<Typography variant="h5" textAlign="center" fontWeight={700}>
 						Cadastre-se e aproveite as ofertas
 					</Typography>
-					<Box mt={2}>
+					<Box display="flex" flexDirection="column" mt={2} gap={2}>
 						<TextField
 							size="small"
 							fullWidth

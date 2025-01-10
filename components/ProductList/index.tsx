@@ -12,6 +12,7 @@ import ProductListSkeleton from './Skeleton';
 import { Product } from '@/models/ProductInterface';
 import { toMoney } from '@/utils/mask';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
+import { useRouter } from 'next/router';
 
 type ProductListProps = {
 	title?: string;
@@ -25,6 +26,8 @@ type ProductListProps = {
 };
 
 const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg }: ProductListProps) => {
+	const router = useRouter();
+
 	if (loading) {
 		return (
 			<MuiContainerBody>
@@ -52,7 +55,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 				<MuiTypography variant={priority === 'h2' ? 'h2' : 'h6'} fontWeight={900}>
 					{title}
 					{priority === 'component' && (
-						<MuiButton variant="text">
+						<MuiButton variant="text" onClick={() => router.push('/produto')}>
 							Ver tudo
 							<KeyboardArrowRight fontSize="small" />
 						</MuiButton>

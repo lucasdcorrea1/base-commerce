@@ -73,6 +73,21 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 				xl: 1920,
 			},
 		},
+		shape: {
+			borderRadius: 18, // Define o border-radius padrão global
+		},
+		components: {
+			MuiButton: {
+				styleOverrides: {
+					root: {
+						boxShadow: 'none', // Remove a elevação (shadow)
+						'&:hover': {
+							boxShadow: 'none', // Remove a elevação ao passar o mouse
+						},
+					},
+				},
+			},
+		},
 	});
 
 	const darkTheme = createTheme({
@@ -105,6 +120,21 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 				color: '#fff', // Mantém o texto visível e legível
 			},
 			// Ajuste adicional de estilos para garantir legibilidade e contraste
+		},
+		shape: {
+			borderRadius: 18, // Define o border-radius padrão global
+		},
+		components: {
+			MuiButton: {
+				styleOverrides: {
+					root: {
+						boxShadow: 'none', // Remove a elevação (shadow)
+						'&:hover': {
+							boxShadow: 'none', // Remove a elevação ao passar o mouse
+						},
+					},
+				},
+			},
 		},
 	});
 	const theme = themeName === 'light' ? lightTheme : darkTheme;

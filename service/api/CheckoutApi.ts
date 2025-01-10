@@ -1,16 +1,9 @@
-import { Payment } from './../../models/CartInterface';
-import { useNotification } from '@/contexts/NotificationContext';
 import { api } from './Api';
 import { CheckoutRequest } from '@/models/CheckoutInterface';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/pages/api/auth/[...nextauth]';
 
 const CheckoutApi = {
 	createCheckout: async (checkout: CheckoutRequest): Promise<void> => {
 		try {
-			// const session = await getServerSession(authOptions);
-
-			// console.log('session', session);
 			const response = await api.post('/order', {
 				...checkout,
 			});

@@ -3,7 +3,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AccountAddressApi from '@/service/api/AccountAddressApi';
 
 import { stringToNumber } from '@/utils/typeof';
-import { useNotification } from './NotificationContext';
+import { useGlobalContext } from './GlobalContext';
 import { AddressInterface } from '@/models/AddressInterface';
 
 interface AccountAddressContextType {
@@ -20,7 +20,7 @@ const AccountAddressContext = createContext<AccountAddressContextType | undefine
 export const AccountAddressProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [addressess, setAddressess] = useState<AddressInterface[]>([]);
 	const [loading, setLoading] = useState<boolean>(true);
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 
 	const fetchAccountAddressesData = async () => {
 		setLoading(true);

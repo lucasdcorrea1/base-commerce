@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-import { useNotification } from './NotificationContext';
+import { useGlobalContext } from './GlobalContext';
 import { CartCheckout, CartItem, Checkout, CheckoutStage, Shipping, Voucher, initialStateCartCheckout } from '@/models/CartInterface';
 import { AddressInterface } from '@/models/AddressInterface';
 
@@ -53,7 +53,7 @@ const getStoredCheckout = (): CartCheckout => {
 export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [checkoutState, setCheckoutState] = useState<CartCheckout>(() => getStoredCheckout());
 	const [loading, setLoading] = useState<boolean>(false);
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 	const router = useRouter();
 
 	useEffect(() => {

@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import AccountApi from '@/service/api/AccountApi'; // Ajuste conforme o caminho correto do seu API service
 // Ajuste conforme o caminho correto da sua interface
-import { useNotification } from './NotificationContext';
+import { useGlobalContext } from './GlobalContext';
 import { AccountAddressProvider } from './AddressContext';
 import { AccountInterface } from '@/models/AddressInterface';
 import { RegisterAccountInterface } from '@/models/AccountInterface';
@@ -29,7 +29,7 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
 		telefoneAdicional: '',
 	});
 	const [loading, setLoading] = useState<boolean>(true);
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 
 	const fetchAccountData = async () => {
 		setLoading(true);

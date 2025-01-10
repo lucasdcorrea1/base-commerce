@@ -1,15 +1,42 @@
-import { NotificationProvider } from '@/contexts/NotificationContext';
+import { GlobalProvider, useGlobalContext } from '@/contexts/GlobalContext';
 import { ThemeProvider } from '@/contexts/ThemeContexts';
 import type { AppProps } from 'next/app';
 import './style.css';
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
+import LoadingScreen from '@/components/LoadingScreen';
+
 function MyApp({ Component, pageProps }: AppProps) {
+	const router = useRouter();
+	const { loading, setLoading } = useGlobalContext();
+
+	useEffect(() => {
+		const handleStart = () => setLoading(true);
+		const handleComplete = () => setLoading(false);
+
+		router.events.on('routeChangeStart', handleStart);
+		router.events.on('routeChangeComplete', handleComplete);
+		router.events.on('routeChangeError', handleComplete);
+
+		return () => {
+			router.events.off('routeChangeStart', handleStart);
+			router.events.off('routeChangeComplete', handleComplete);
+			router.events.off('routeChangeError', handleComplete);
+		};
+	}, [router, setLoading]);
+
 	return (
 		<ThemeProvider>
-			<NotificationProvider>
-				<Component {...pageProps} />
-			</NotificationProvider>
+			{loading && <LoadingScreen />}
+			<Component {...pageProps} />
 		</ThemeProvider>
 	);
 }
 
-export default MyApp;
+export default function AppWrapper(props: AppProps) {
+	return (
+		<GlobalProvider>
+			<MyApp {...props} />
+		</GlobalProvider>
+	);
+}

@@ -1,17 +1,20 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import Snackbar from '@mui/material/Snackbar';
-import MuiAlert, { AlertProps } from '@mui/material/Alert';
+import MuiAlert from '@mui/material/Alert';
 
-interface NotificationContextType {
+interface GlobalContextType {
 	showAlert: (message: string, severity?: 'error' | 'warning' | 'info' | 'success') => void;
+	setLoading: (value: boolean) => void;
+	loading: boolean;
 }
 
-const NotificationContext = createContext<NotificationContextType | null>(null);
+const GlobalContext = createContext<GlobalContextType | null>(null);
 
-export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const GlobalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [message, setMessage] = useState<string>('');
 	const [severity, setSeverity] = useState<'error' | 'warning' | 'info' | 'success'>('info');
+	const [loading, setLoading] = useState(false);
 
 	const showAlert = useCallback((message: string, severity: 'error' | 'warning' | 'info' | 'success' = 'info') => {
 		setMessage(message);
@@ -27,24 +30,22 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
 		setOpen(false);
 	};
 
-	const contextValue = { showAlert };
-
 	return (
-		<NotificationContext.Provider value={contextValue}>
+		<GlobalContext.Provider value={{ loading, setLoading, showAlert }}>
 			{children}
 			<Snackbar open={open} autoHideDuration={4000} onClose={handleClose}>
 				<MuiAlert elevation={6} variant="filled" onClose={handleClose} severity={severity}>
 					{message}
 				</MuiAlert>
 			</Snackbar>
-		</NotificationContext.Provider>
+		</GlobalContext.Provider>
 	);
 };
 
-export const useNotification = (): NotificationContextType => {
-	const context = useContext(NotificationContext);
+export const useGlobalContext = (): GlobalContextType => {
+	const context = useContext(GlobalContext);
 	if (!context) {
-		throw new Error('useNotification must be used within a NotificationProvider');
+		throw new Error('useGlobal must be used within a GlobalProvider');
 	}
 	return context;
 };

@@ -12,17 +12,22 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { useOrderContext } from '@/contexts/OrderContext';
 import { Order } from '@/models/OrderInterface';
+import { useGlobalContext } from '@/contexts/GlobalContext';
 
 const Orders = () => {
 	const { getOrders } = useOrderContext();
+	const { setLoading } = useGlobalContext();
 	const [orders, setOrders] = useState<Order[]>([]);
 
 	useEffect(() => {
-		getOrders().then((res: Order[]) => {
-			if (res.length) {
-				setOrders(res);
-			}
-		});
+		setLoading(true);
+		getOrders()
+			.then((res: Order[]) => {
+				if (res.length) {
+					setOrders(res);
+				}
+			})
+			.finally(() => setLoading(false));
 	}, []);
 
 	return (
