@@ -33,13 +33,11 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 			// Exemplo: se não passar page, default = 1
 			const page = filters?.page || 1;
 
-			// Chamando API com { ...filters, page }
 			const fetched = await ProductApi.fetchProducts({
 				...filters,
 				page,
 			});
-			// Se quiser paginar incrementalmente, faça merges.
-			// Se quiser sobrescrever, basta setar diretamente:
+
 			setProducts(fetched || []);
 		} catch (error) {
 			console.error('Erro ao carregar produtos:', error);
@@ -48,7 +46,6 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 		}
 	};
 
-	// Buscando categorias
 	const fetchCategories = async () => {
 		setLoading(true);
 		try {
@@ -60,13 +57,6 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 			setLoading(false);
 		}
 	};
-
-	// Carrega produtos e categorias na primeira montagem
-	useEffect(() => {
-		// Exemplo: buscar produtos sem filtro e depois buscar categorias
-		// fetchProducts();
-		// fetchCategories();
-	}, []);
 
 	return (
 		<ProductContext.Provider

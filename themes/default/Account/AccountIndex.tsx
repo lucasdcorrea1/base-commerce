@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Box, Typography } from '@mui/material';
 
-import MuiContainer from '@/components/shared/MuiContainer';
-import { signOut, useSession } from 'next-auth/react';
-
-import Account from '@/components/Account';
 import { OrderProvider } from '@/contexts/OrderContext';
+import MuiContainer from '@/components/shared/MuiContainer';
+import Account from '@/components/Account';
+
+import { useSession } from 'next-auth/react';
 
 const AccountIndex = () => {
 	const { data } = useSession();
@@ -22,13 +22,6 @@ const AccountIndex = () => {
 					</Typography>
 				</Box>
 				<Account />
-
-				{/* <AnimatedImage
-				alt="banana"
-				width={200}
-				height={200}
-				src="https://www.imagensempng.com.br/wp-content/uploads/2022/03/9721-1.png"
-				></AnimatedImage> */}
 			</MuiContainer>
 		</OrderProvider>
 	);

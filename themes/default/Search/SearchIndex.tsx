@@ -38,7 +38,7 @@ const ProductSearch = () => {
 
 				{products.length > 0 ? (
 					<Grid item xs={12}>
-						<ProductList priority="h2" title="Resultados" loading={loading} products={products} xs={3} lg={2} />
+						<ProductList priority="h2" title="Resultados" loading={loading} products={products} xs={6} lg={2} />
 					</Grid>
 				) : !searchTerm ? (
 					<MuiGridEmptySpace />

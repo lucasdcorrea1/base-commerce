@@ -19,7 +19,7 @@ export const getServerSideProps = async (context: any) => {
 	}
 
 	return {
-		props: { session }, // Envie a sessão para a página, se necessário
+		props: { session },
 	};
 };
 
@@ -36,7 +36,7 @@ const AccountPage: React.FC = () => {
 				setAccountProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load AccountProvider for theme "${theme}"`, error);
-				setAccountProviderComponent(null); // Considerar definir um fallback aqui
+				setAccountProviderComponent(null);
 			}
 		};
 

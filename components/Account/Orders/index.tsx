@@ -18,7 +18,7 @@ const Orders = () => {
 	const [orders, setOrders] = useState<Order[]>([]);
 
 	useEffect(() => {
-		if (orders.length) return;
+		if (orders.length > 0) return;
 
 		setLoading(true);
 		getOrders()
@@ -26,9 +26,9 @@ const Orders = () => {
 				setOrders(res || []);
 			})
 			.finally(() => setLoading(false));
-	}, [getOrders, setLoading]);
+	}, []);
 
-	if (!orders.length) {
+	if (orders.length === 0) {
 		return (
 			<MuiGridContainer container direction="column" alignItems="center" justifyContent="center" sx={{ minHeight: '50vh', padding: 4 }}>
 				<Typography variant="h6" gutterBottom>
