@@ -1,20 +1,25 @@
-import { Product } from '@/models/ProductInterface';
+import { Product, ProductsParams } from '@/models/ProductInterface';
 import { api } from './Api';
 
 class ProductApi {
-	static async fetchProducts(page = 1, limit = 20): Promise<Product[]> {
+	static async fetchProducts(params?: ProductsParams): Promise<Product[]> {
 		try {
 			const {
 				data: { items },
 			} = await api.get('/product', {
-				params: { page, limit }, // Envie os parâmetros de paginação
+				params,
 			});
 
-			return items; // Retorne os itens da página atual
+			return items;
 		} catch (error) {
 			console.error('Erro ao buscar produtos:', error);
-			return []; // Retorne uma lista vazia em caso de erro
+			return [];
 		}
+	}
+
+	static async fetchCategories() {
+		const response = await api.get('/product/categories');
+		return response.data;
 	}
 
 	static async loadProductPageData() {

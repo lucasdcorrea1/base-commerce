@@ -21,3 +21,7 @@ export interface Header {
 	shopName: string;
 	menu: Menu;
 }
+
+export interface MenuType {
+	item: Item[];
+}

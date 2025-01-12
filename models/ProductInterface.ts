@@ -12,3 +12,16 @@ export interface ProductImages {
 	isMain: boolean;
 	url: string;
 }
+
+export interface Category {
+	name: string;
+	productCount?: number;
+}
+
+export interface ProductsParams {
+	categoryName?: string;
+	minPrice?: number;
+	maxPrice?: number;
+	search?: string;
+	page?: number;
+}

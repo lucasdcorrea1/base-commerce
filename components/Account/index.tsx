@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { IconButton, Box, Typography, Paper, MenuItem, Grid, useMediaQuery } from '@mui/material';
 import { ArrowBack, HomeOutlined, LogoutOutlined, PersonOutlineOutlined, ShoppingBagOutlined } from '@mui/icons-material';
-import { useSession, signOut } from 'next-auth/react';
+import { signOut } from 'next-auth/react';
 import { useTheme } from '@mui/material/styles';
 
 import Address from '@/components/Account/Address';
@@ -22,8 +22,7 @@ const SectionHeader = ({ title, onBack, showButton }: any) => (
 );
 
 const Account = () => {
-	const { data: sessionData } = useSession();
-	const [state, setState] = useState('');
+	const [state, setState] = useState('orders');
 	const theme = useTheme();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 
@@ -56,9 +55,6 @@ const Account = () => {
 		}
 	};
 
-	useEffect(() => {
-		isLargeScreen && setState('account');
-	}, [isLargeScreen]);
 	const menu = (
 		<Box>
 			<MenuItem onClick={() => handleStateChange('account')}>
