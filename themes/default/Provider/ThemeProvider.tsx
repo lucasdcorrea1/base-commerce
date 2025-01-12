@@ -8,6 +8,8 @@ import MarqueeText from '@/components/ScrollingBanner';
 import Footer from '@/components/Footer';
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
 import { SessionProvider } from 'next-auth/react';
+import ThemeApi from '@/service/api/ThemeApi';
+import { Banner } from '@/models/BannerInterface';
 
 const publicaSans = Public_Sans({
 	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -20,6 +22,7 @@ type Theme = 'dark' | 'light';
 type StoreThemeContextType = {
 	theme: Theme;
 	toggleTheme: (theme: Theme) => void;
+	fetchBanners: () => Promise<Banner[]>;
 };
 
 const StoreThemeContext = createContext<StoreThemeContextType | undefined>(undefined);
@@ -139,8 +142,13 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 	});
 	const theme = themeName === 'light' ? lightTheme : darkTheme;
 
+	const fetchBanners = async () => {
+		const banners = await ThemeApi.fetchBanners();
+
+		return banners;
+	};
 	return (
-		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme }}>
+		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme, fetchBanners }}>
 			<SessionProvider>
 				<ThemeProvider theme={theme}>
 					<CssBaseline enableColorScheme={true} />

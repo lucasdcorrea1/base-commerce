@@ -1,7 +1,6 @@
 // @/contexts/ThemeContexts.tsx
 
 import React, { createContext, useContext, useState, ReactNode, FunctionComponent } from 'react';
-// import { createContext, useContext, useState, ReactNode, FunctionComponent } from 'react';
 
 interface ThemeContextType {
 	theme: string;

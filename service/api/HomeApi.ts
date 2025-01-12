@@ -33,18 +33,14 @@ class HomeApi {
 	}
 
 	static async fetchBanners(): Promise<Banner[]> {
-		// Simulação de uma chamada de API para buscar dados do SEO
-		return new Promise(resolve => {
-			setTimeout(() => {
-				resolve([
-					{
-						id: 1,
-						imageUrl: 'https://via.placeholder.com/600x200',
-						link: 'https://example.com',
-					},
-				]);
-			}, 1000); // Simula uma chamada de API assíncrona
-		});
+		try {
+			const response = await api.get('/promotional/banner/active');
+
+			return response.data as Banner[];
+		} catch (error) {
+			console.error('Failed to register account:', error);
+			return [];
+		}
 	}
 
 	// Example function to demonstrate the loading priority

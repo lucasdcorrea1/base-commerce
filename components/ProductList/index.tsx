@@ -15,7 +15,7 @@ import { useRouter } from 'next/router';
 type ProductListProps = {
 	title?: string;
 	maxItems?: number;
-	loading: boolean;
+	loading?: boolean;
 	products: Product[];
 	xs?: number;
 	md?: number;

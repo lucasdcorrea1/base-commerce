@@ -1,14 +1,30 @@
-import React from 'react';
-import { ScrollingBanner, ScrollingText, ScrollingTextSpan, StyledChip } from './style';
+// MarqueeText.tsx
+import React, { useEffect, useState } from 'react';
+import { ScrollingBanner, ScrollingContent, ScrollingItem } from './style';
+import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
+import { Banner } from '@/models/BannerInterface';
 
-type MarqueeTextProps = {};
+const MarqueeText = () => {
+	const [bannerList, setBannerList] = useState<Banner[]>([]);
+	const { fetchBanners } = useStoreTheme();
 
-const MarqueeText = ({}: MarqueeTextProps) => (
-	<ScrollingBanner>
-		<ScrollingText>
-			Ganhe <ScrollingTextSpan>5%</ScrollingTextSpan> de desconto com o cupom<ScrollingTextSpan> primeira5</ScrollingTextSpan>.
-		</ScrollingText>
-	</ScrollingBanner>
-);
+	useEffect(() => {
+		fetchBanners().then((res: Banner[]) => {
+			setBannerList(res);
+		});
+	}, [fetchBanners]);
+
+	if (!bannerList.length) return null;
+
+	return (
+		<ScrollingBanner>
+			<ScrollingContent>
+				{bannerList.map((item, index) => (
+					<ScrollingItem key={index}>{item.description}</ScrollingItem>
+				))}
+			</ScrollingContent>
+		</ScrollingBanner>
+	);
+};
 
 export default MarqueeText;

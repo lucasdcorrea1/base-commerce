@@ -1,13 +1,20 @@
-import React from 'react';
-import MultiCarousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
+
+import React, { useEffect, useState } from 'react';
+import MultiCarousel from 'react-multi-carousel';
 import CarouselCard from './components/CarouselCard';
 import { Skeleton } from '@mui/material';
+import { useHomeContext } from '@/contexts/HomeContext';
+import { Banner } from '@/models/BannerInterface';
 
 type CarouselProps = {
 	loading?: boolean;
 };
+
 const Carousel = ({ loading }: CarouselProps) => {
+	const { fetchBanners, loadingBanners } = useHomeContext();
+	const [banners, setBanners] = useState<Banner[]>([]);
+
 	const responsive = {
 		desktop: {
 			breakpoint: { max: 3000, min: 1024 },
@@ -26,9 +33,15 @@ const Carousel = ({ loading }: CarouselProps) => {
 		},
 	};
 
+	useEffect(() => {
+		fetchBanners().then(res => {
+			setBanners(res);
+		});
+	}, []);
+
 	return (
 		<>
-			{loading ? (
+			{loadingBanners ? (
 				<Skeleton variant="rounded" width="100%" height={450} />
 			) : (
 				<MultiCarousel
@@ -44,25 +57,9 @@ const Carousel = ({ loading }: CarouselProps) => {
 					transitionDuration={1500}
 					removeArrowOnDeviceType={['tablet', 'mobile']}
 				>
-					<CarouselCard
-						imgUrl="/assets/images/banners/nike_01.jpeg"
-						imgBackground={true}
-						backgroundPositionX="start"
-						backgroundPositionY="top"
-					/>
-					<CarouselCard
-						imgUrl="/assets/images/banners/nike_02.2.jpeg"
-						imgBackground={true}
-						backgroundPositionX="start"
-						backgroundPositionY="bottom"
-					/>
-					<CarouselCard
-						textColor="black"
-						imgUrl="/assets/images/banners/nike_03.jpeg"
-						backgroundPositionX="start"
-						backgroundPositionY="bottom"
-						imgBackground={true}
-					/>
+					{banners.map(banner => (
+						<CarouselCard imgUrl={banner.imageUrl} imgBackground={true} backgroundPositionX="start" backgroundPositionY="top" />
+					))}
 				</MultiCarousel>
 			)}
 		</>
