@@ -27,8 +27,15 @@ export const MuiBoxActions = styled(Box)`
 `;
 export const MuiDrawer = styled(Drawer)`
 	& .MuiDrawer-paper {
+		width: 30%;
 		display: grid;
 		grid-template-rows: 0.1fr 1fr 0.35fr;
+	}
+
+	@media (max-width: 600px) {
+		& .MuiDrawer-paper {
+			width: 80%;
+		}
 	}
 `;
 export const MuiContainer = styled(Container)`
