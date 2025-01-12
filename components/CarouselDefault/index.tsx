@@ -58,7 +58,13 @@ const Carousel = ({ loading }: CarouselProps) => {
 					removeArrowOnDeviceType={['tablet', 'mobile']}
 				>
 					{banners.map(banner => (
-						<CarouselCard imgUrl={banner.imageUrl} imgBackground={true} backgroundPositionX="start" backgroundPositionY="top" />
+						<CarouselCard
+							key={banner.id}
+							imgUrl={banner.imageUrl}
+							imgBackground={true}
+							backgroundPositionX="start"
+							backgroundPositionY="top"
+						/>
 					))}
 				</MultiCarousel>
 			)}
