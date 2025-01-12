@@ -1,4 +1,4 @@
-import { Avatar, Badge, Container, Grid, IconButton, Menu, MenuItem } from '@mui/material';
+import { Avatar, Badge, Button, Container, Grid, IconButton, Menu, MenuItem } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Image from 'next/image';
 
@@ -26,6 +26,14 @@ export const MuiGridContainer = styled(Grid)`
 
 export const MuiButton = styled(IconButton)`
 	& {
+		align-items: center;
+	}
+`;
+
+export const MuiButtonSearch = styled(Button)`
+	& {
+		color: #333;
+		text-transform: none;
 		align-items: center;
 	}
 `;

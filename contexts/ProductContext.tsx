@@ -64,8 +64,8 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 	// Carrega produtos e categorias na primeira montagem
 	useEffect(() => {
 		// Exemplo: buscar produtos sem filtro e depois buscar categorias
-		fetchProducts();
-		fetchCategories();
+		// fetchProducts();
+		// fetchCategories();
 	}, []);
 
 	return (

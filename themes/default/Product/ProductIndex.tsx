@@ -32,6 +32,10 @@ const ProductIndex = () => {
 		return () => window.removeEventListener('scroll', handleScroll);
 	}, [isFetching, loading]);
 
+	useEffect(() => {
+		if (!products.length) fetchProducts();
+	}, []);
+
 	return (
 		<MuiContainer>
 			<MuiDrawer anchor="bottom" open={drawer} onClose={handleCloseDrawer}>

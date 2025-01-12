@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 
 import { Menu, PersonOutline, SearchOutlined, ShoppingBagOutlined } from '@mui/icons-material';
-import { useMediaQuery } from '@mui/material';
+import { Typography, useMediaQuery } from '@mui/material';
 
 import { useTheme } from '@mui/material/styles';
 
@@ -12,7 +12,18 @@ import DrawerCart from './components/DrawerCart';
 import ModalLogin from './components/ModalLogin';
 import DrawerSearch from './components/DrawerSearch';
 
-import { MuiBadge, NextImage, MuiAvatar, MuiMenuItem, MuiMenu, MuiButton, MuiContainer, MuiGrid, MuiGridContainer } from './style';
+import {
+	MuiBadge,
+	NextImage,
+	MuiAvatar,
+	MuiMenuItem,
+	MuiMenu,
+	MuiButton,
+	MuiContainer,
+	MuiGrid,
+	MuiGridContainer,
+	MuiButtonSearch,
+} from './style';
 import { useHeaderContext } from '@/contexts/HeaderContext';
 import { useRouter } from 'next/router';
 
@@ -62,9 +73,8 @@ const Header = () => {
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);
 
-	const handleAccount = () => {
-		router.push('/account');
-	};
+	const handleAccount = () => router.push('/account');
+	const handleSearch = () => router.push('/search');
 
 	const handleSignOut = () => {
 		signOut();
@@ -99,6 +109,10 @@ const Header = () => {
 							<MenuDefault menu={menu} />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
+							<MuiButtonSearch onClick={handleSearch} aria-label="search">
+								<SearchOutlined fontSize="medium" />
+								<Typography variant="body1">Buscar</Typography>
+							</MuiButtonSearch>
 							<MuiButton onClick={openLoginModal}>
 								{status === 'authenticated' ? <MuiAvatar src={''} /> : <PersonOutline fontSize="medium" />}
 							</MuiButton>
@@ -121,7 +135,7 @@ const Header = () => {
 							<NextImage alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
-							<MuiButton onClick={openDrawerSearch}>
+							<MuiButton onClick={handleSearch}>
 								<SearchOutlined fontSize="medium" />
 							</MuiButton>
 							<MuiButton onClick={openLoginModal}>
