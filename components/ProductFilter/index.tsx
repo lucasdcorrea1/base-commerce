@@ -1,16 +1,8 @@
-import React, { useState } from 'react';
-import { useTheme, useMediaQuery, Box, TextField, IconButton, Button, Typography } from '@mui/material';
-import {
-	TitleFilter,
-	MuiContainerBody,
-	MuiAccordion,
-	MuiAccordionSummary,
-	MuiAccordionDetails,
-	MuiIconButton,
-	MuiTypography,
-	MuiBoxClose,
-} from './style';
-import { ArrowForwardIos, Close } from '@mui/icons-material';
+import React, { useEffect, useState } from 'react';
+import { useTheme, useMediaQuery, Box, TextField, IconButton, Button } from '@mui/material';
+import { TitleFilter, MuiContainerBody, MuiBoxClose, MuiTypography } from './style';
+import { Close } from '@mui/icons-material';
+
 import { useProductContext } from '@/contexts/ProductContext';
 import { useGlobalContext } from '@/contexts/GlobalContext';
 
@@ -22,49 +14,41 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 	const theme = useTheme();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 	const { showAlert } = useGlobalContext();
-	const { categories, fetchProducts } = useProductContext();
+	const { categories, fetchProducts, fetchCategories } = useProductContext();
 
-	const [expanded, setExpanded] = useState<string | false>(false);
 	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 	const [minPrice, setMinPrice] = useState<number | undefined>(undefined);
 	const [maxPrice, setMaxPrice] = useState<number | undefined>(undefined);
 	const [search, setSearch] = useState<string>('');
 
-	const handleChange = (catName: string) => (event: React.ChangeEvent<{}>, isExpanded: boolean) => {
-		setExpanded(isExpanded ? catName : false);
-		setSelectedCategory(catName);
-	};
-
 	const handleClose = () => onClose();
 
-	const colors = [
-		{ name: 'Red', hex: '#FF0000' },
-		{ name: 'Blue', hex: '#0000FF' },
-		{ name: 'Green', hex: '#008000' },
-		{ name: 'Yellow', hex: '#FFFF00' },
-		{ name: 'Orange', hex: '#FFA500' },
-	];
-
-	const handleColorChange = (color: string) => {
-		console.log('Cor selecionada: ', color);
-	};
-
 	const handleApplyFilters = async () => {
-		await fetchProducts({
-			categoryName: selectedCategory || undefined,
-			minPrice,
-			maxPrice,
-			search,
-			page: 1,
-		})
-			.then(() => {
-				showAlert('Filtros aplicados com sucesso', 'success');
-				handleClose();
-			})
-			.catch(() => {
-				showAlert('Erro ao aplicar filtros', 'error');
+		try {
+			await fetchProducts({
+				categoryName: selectedCategory || undefined,
+				minPrice,
+				maxPrice,
+				search,
+				page: 1,
 			});
+			showAlert('Filtros aplicados com sucesso', 'success');
+			handleClose();
+		} catch (error) {
+			showAlert('Erro ao aplicar filtros', 'error');
+		}
 	};
+	const handleClear = async () => {
+		setSelectedCategory(null);
+		setMinPrice(undefined);
+		setMaxPrice(undefined);
+		setSearch('');
+		await handleApplyFilters();
+	};
+
+	useEffect(() => {
+		fetchCategories();
+	}, []);
 
 	return (
 		<MuiContainerBody>
@@ -76,27 +60,22 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 				</MuiBoxClose>
 			)}
 
-			{/* <Box mb={2}>
-				<Typography variant="subtitle1">Buscar</Typography>
-				<TextField value={search} onChange={e => setSearch(e.target.value)} placeholder="Pesquisar..." size="small" />
-			</Box> */}
-
-			<TitleFilter>Categorias</TitleFilter>
-			{categories.map(item => (
-				<MuiAccordion elevation={0} key={item.name} expanded={expanded === item.name} onChange={handleChange(item.name)} disableGutters>
-					<MuiAccordionSummary
-						expandIcon={<ArrowForwardIos sx={{ fontSize: '0.9rem' }} />}
-						aria-controls={`panel-${item.name}-content`}
-						id={`panel-${item.name}-header`}
-					>
-						{item.name} ({item.productCount || 0})
-					</MuiAccordionSummary>
-
-					<MuiAccordionDetails>
-						<Typography variant="body2">Nenhuma subcategoria (exemplo)</Typography>
-					</MuiAccordionDetails>
-				</MuiAccordion>
-			))}
+			{categories && (
+				<>
+					<TitleFilter>Categorias</TitleFilter>
+					<Box display="flex" flexDirection="column" gap={1}>
+						{categories.map(item => (
+							<Button
+								key={item.name}
+								variant={selectedCategory === item.name ? 'contained' : 'outlined'}
+								onClick={() => setSelectedCategory(item.name)}
+							>
+								{item.name} ({item.productCount || 0})
+							</Button>
+						))}
+					</Box>
+				</>
+			)}
 
 			<TitleFilter>Preço</TitleFilter>
 			<Box display="flex" alignItems="center" gap={1} mb={2}>
@@ -111,34 +90,11 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 				/>
 			</Box>
 
-			{/* <TitleFilter>Cores</TitleFilter>
-			<Box display="flex" gap={1} mb={2}>
-				{colors.map(color => (
-					<MuiIconButton
-						key={color.name}
-						onClick={() => handleColorChange(color.name)}
-						style={{
-							backgroundColor: color.hex,
-						}}
-					/>
-				))}
-			</Box> */}
-
 			<Box display="flex" justifyContent="space-between" gap={2}>
 				<Button fullWidth variant="contained" color="primary" onClick={handleApplyFilters}>
 					Aplicar Filtros
 				</Button>
-				<Button
-					variant="text"
-					color="error"
-					onClick={() => {
-						setSelectedCategory(null);
-						setMinPrice(undefined);
-						setMaxPrice(undefined);
-						setSearch('');
-						handleApplyFilters();
-					}}
-				>
+				<Button variant="text" color="error" onClick={handleClear}>
 					Limpar
 				</Button>
 			</Box>
