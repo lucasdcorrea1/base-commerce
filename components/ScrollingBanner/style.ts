@@ -1,15 +1,14 @@
 // style.ts
-
 import { styled } from '@mui/material/styles';
-import { keyframes } from '@emotion/react';
+import { keyframes, css } from '@emotion/react';
 import { Box } from '@mui/material';
 
-const marqueeAnimation = keyframes`
+const createMarqueeAnimation = (bannerCount: number, factor: number) => keyframes`
   0% {
-    transform: translateX(100%);
+    transform: translateX(100%); 
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-${bannerCount * factor * 100}%);
   }
 `;
 
@@ -24,14 +23,26 @@ export const ScrollingBanner = styled(Box)`
 	align-items: center;
 `;
 
-export const ScrollingContent = styled('div')`
+interface ScrollingContentProps {
+	bannerCount: number;
+	factor: number;
+	duration: number;
+}
+
+export const ScrollingContent = styled('div')<ScrollingContentProps>`
 	display: inline-block;
 	white-space: nowrap;
-	animation: ${marqueeAnimation} 30s linear infinite;
+
+	${({ bannerCount, factor, duration }) => css`
+		animation: ${createMarqueeAnimation(bannerCount, factor)} ${duration}s linear infinite;
+	`}
 `;
 
 export const ScrollingItem = styled('div')`
 	display: inline-block;
-	margin-right: 50%;
+	width: 100%;
+	margin-right: 10%;
 	font-size: 14px;
+	text-align: center;
+	box-sizing: border-box;
 `;
