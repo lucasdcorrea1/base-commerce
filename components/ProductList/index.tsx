@@ -53,7 +53,7 @@ const ProductList = ({ title, maxItems, loading, products, priority, xs, md, lg 
 				<MuiTypography variant={priority === 'h2' ? 'h2' : 'h6'} fontWeight={900}>
 					{title}
 					{priority === 'component' && (
-						<MuiButton variant="text" onClick={() => router.push('/produto')}>
+						<MuiButton variant="text" onClick={() => router.push('/produtos')}>
 							Ver tudo
 							<KeyboardArrowRight fontSize="small" />
 						</MuiButton>

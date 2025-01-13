@@ -29,19 +29,20 @@ import { Item, Menu, SubItem } from '@/models/HeaderInterface';
 type DrawerDefaultProps = {
 	open: boolean;
 	menu: Menu;
-	onClose: () => void;
+	onClose?: () => void;
 };
-const DrawerMenuItem = ({ item, level = 0 }: any) => {
+const DrawerMenuItem = ({ item, level = 0, onClose }: any) => {
 	const router = useRouter();
 
 	const [expanded, setExpanded] = useState<string | false>(false);
 
 	const handleChange = (item: Item) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-		if (item.subitem?.length) setExpanded(isExpanded ? item.itemName : false);
+		if (item.subitem?.length) setExpanded(isExpanded ? item.name : false);
 	};
 
 	const handleItemClick = (route: string) => {
 		if (!item.subitem || item.subitem.length === 0) {
+			if (onClose) onClose();
 			router.push(route, undefined, { shallow: true });
 		}
 	};
@@ -49,14 +50,14 @@ const DrawerMenuItem = ({ item, level = 0 }: any) => {
 	const isFinalItem = !item.subitem || item.subitem.length === 0;
 
 	return (
-		<MuiAccordion expanded={expanded === item.itemName} onChange={handleChange(item)} disableGutters elevation={0}>
+		<MuiAccordion expanded={expanded === item.name} onChange={handleChange(item)} disableGutters elevation={0}>
 			<MuiAccordionSummary
 				expandIcon={!isFinalItem ? <ArrowForwardIosSharpIcon sx={{ fontSize: '0.9rem' }} /> : null}
 				onClick={() => isFinalItem && handleItemClick(item.route)}
 				aria-controls="panel1d-content"
 				id="panel1d-header"
 			>
-				<Typography>{item.itemName}</Typography>
+				<Typography>{item.name}</Typography>
 			</MuiAccordionSummary>
 			{!isFinalItem && (
 				<MuiAccordionDetails sx={{ padding: '0 0 0 12px' }}>
@@ -78,7 +79,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 	const [currentSubmenu, setCurrentSubmenu] = useState<SubItem[]>([
 		{
 			id: 1,
-			itemName: 'Categorias',
+			name: 'Categorias',
 			route: '/',
 			subitem: null,
 		},
@@ -106,7 +107,7 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 			</MuiContainer>
 			<List component="nav" sx={{ margin: 0, width: '240px', display: 'flex', flexDirection: 'column' }}>
 				{menu.item.map(menuItem => (
-					<DrawerMenuItem item={menuItem} key={menuItem.id} />
+					<DrawerMenuItem item={menuItem} key={menuItem.id} onClose={handleClose} />
 				))}
 			</List>
 			<MuiMenu
@@ -125,8 +126,8 @@ const DrawerDefault = ({ menu, open, onClose }: DrawerDefaultProps) => {
 				{currentSubmenu &&
 					currentSubmenu.map((subItem: SubItem) => (
 						<MenuItem key={subItem.id} onClick={handleClose}>
-							<Link href={subItem.route} passHref>
-								<p>{subItem.itemName}</p>
+							<Link onClick={handleClose} href={subItem.route ?? '/'} passHref>
+								<p>{subItem.name}</p>
 							</Link>
 						</MenuItem>
 					))}

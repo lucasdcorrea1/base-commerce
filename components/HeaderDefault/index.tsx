@@ -23,6 +23,7 @@ import {
 	MuiGrid,
 	MuiGridContainer,
 	MuiButtonSearch,
+	BoxTitle,
 } from './style';
 import { useHeaderContext } from '@/contexts/HeaderContext';
 import { useRouter } from 'next/router';
@@ -95,9 +96,16 @@ const Header = () => {
 					'aria-labelledby': 'basic-button',
 				}}
 			>
-				<MuiMenuItem>Olá, {session?.user?.name}</MuiMenuItem>
+				<BoxTitle>
+					<Typography>
+						Olá, <span>{session?.user?.name?.split(' ').slice(0, 2).join(' ')}</span>
+					</Typography>
+				</BoxTitle>
+
 				<MuiMenuItem onClick={handleAccount}>Minha Conta</MuiMenuItem>
-				<MuiMenuItem onClick={handleSignOut}>Sair</MuiMenuItem>
+				<MuiMenuItem onClick={handleSignOut}>
+					<Typography color="error">Sair</Typography>
+				</MuiMenuItem>
 			</MuiMenu>
 			<MuiContainer fixed>
 				{isLargeScreen ? (

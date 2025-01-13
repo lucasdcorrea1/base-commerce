@@ -5,6 +5,7 @@ import { Close } from '@mui/icons-material';
 
 import { useProductContext } from '@/contexts/ProductContext';
 import { useGlobalContext } from '@/contexts/GlobalContext';
+import { useRouter } from 'next/router';
 
 type ProductFilterProps = {
 	onClose: () => void;
@@ -12,6 +13,7 @@ type ProductFilterProps = {
 
 const ProductFilter = ({ onClose }: ProductFilterProps) => {
 	const theme = useTheme();
+	const router = useRouter();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 	const { showAlert } = useGlobalContext();
 	const { categories, fetchProducts, fetchCategories } = useProductContext();
@@ -50,6 +52,9 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 		fetchCategories();
 	}, []);
 
+	const handleCategoryPages = (category: string) => {
+		router.push(`/categoria/${category}`);
+	};
 	return (
 		<MuiContainerBody>
 			{!isLargeScreen && (
@@ -68,7 +73,7 @@ const ProductFilter = ({ onClose }: ProductFilterProps) => {
 							<Button
 								key={item.name}
 								variant={selectedCategory === item.name ? 'contained' : 'outlined'}
-								onClick={() => setSelectedCategory(item.name)}
+								onClick={() => handleCategoryPages(item.name)}
 							>
 								{item.name} ({item.productCount || 0})
 							</Button>

@@ -7,10 +7,13 @@ import { useProductContext } from '@/contexts/ProductContext';
 import ProductList from '@/components/ProductList';
 import ProductFilter from '@/components/ProductFilter';
 import MuiContainer from '@/components/shared/MuiContainer';
+import { useParams } from 'next/navigation';
 
 const ProductIndex = () => {
 	const theme = useTheme();
 	const { products, loading, fetchProducts } = useProductContext();
+
+	const params = useParams<{ categoryName: string }>();
 
 	const [drawer, setDrawer] = useState<boolean>(false);
 	const [isFetching, setIsFetching] = useState<boolean>(false);
@@ -33,7 +36,7 @@ const ProductIndex = () => {
 	}, [isFetching, loading]);
 
 	useEffect(() => {
-		if (!products.length) fetchProducts();
+		if (!products.length) fetchProducts({ categoryName: params?.categoryName || '' });
 	}, []);
 
 	return (
@@ -58,7 +61,14 @@ const ProductIndex = () => {
 					</Grid>
 				)}
 				<Grid item xs={isLargeScreen ? 9 : 12}>
-					<ProductList priority="h2" title="Nossos Produtos" loading={loading} products={products} xs={6} lg={4} />
+					<ProductList
+						priority="h2"
+						title={params?.categoryName ?? 'Nossos Produtos'}
+						loading={loading}
+						products={products}
+						xs={6}
+						lg={4}
+					/>
 				</Grid>
 			</Grid>
 		</MuiContainer>

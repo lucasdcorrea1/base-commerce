@@ -61,7 +61,7 @@ const MenuDefault: React.FC<MenuDefaultProps> = ({ menu }) => {
 				{menu.item.map((menuItem: Item) => (
 					<MuiListItem key={menuItem.id} disablePadding>
 						<MuiButton onClick={e => handleOpenMenu(e, menuItem)} aria-controls="simple-menu" aria-haspopup="true">
-							{menuItem.itemName}
+							{menuItem.name}
 							{menuItem.subitem && menuItem.subitem.length > 0 && <KeyboardArrowRight fontSize="small" />}
 						</MuiButton>
 					</MuiListItem>
@@ -79,7 +79,7 @@ const MenuDefault: React.FC<MenuDefaultProps> = ({ menu }) => {
 			>
 				{currentSubmenu.map((sub: SubItem) => (
 					<MuiMenuItem key={sub.id} onClick={e => handleOpenSubMenu(e, sub)}>
-						{sub.itemName}
+						{sub.name}
 						{sub.subitem && sub.subitem.length > 0 && <KeyboardArrowRight fontSize="small" />}
 					</MuiMenuItem>
 				))}
@@ -105,7 +105,7 @@ const MenuDefault: React.FC<MenuDefaultProps> = ({ menu }) => {
 							handleCloseMenu();
 						}}
 					>
-						{subSub.itemName}
+						{subSub.name}
 					</MuiMenuItem>
 				))}
 			</MuiMenu>

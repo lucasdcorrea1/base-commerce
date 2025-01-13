@@ -72,7 +72,7 @@ const ProductSlider = ({ title, products, loading }: ProductSliderProps) => {
 			<MuiContainerPadding>
 				<MuiTypography variant="h5" fontWeight={900}>
 					{title}
-					<MuiButton variant="text" onClick={() => router.push('/produto')}>
+					<MuiButton variant="text" onClick={() => router.push('/produtos')}>
 						Ver tudo
 						<KeyboardArrowRight fontSize="small" />
 					</MuiButton>

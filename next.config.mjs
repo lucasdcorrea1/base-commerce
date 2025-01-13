@@ -55,8 +55,16 @@ const nextConfig = {
 	async rewrites() {
 		return [
 			{
-				source: '/produto',
+				source: '/produtos',
 				destination: '/product',
+			},
+			{
+				source: '/categoria',
+				destination: '/category',
+			},
+			{
+				source: '/categoria/:slug*',
+				destination: '/category/:slug*',
 			},
 			// Adicione mais reescritas conforme necessário
 		];
