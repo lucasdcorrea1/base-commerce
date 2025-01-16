@@ -18,7 +18,7 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children }) => {
 	const [theme, setTheme] = useState<string>('default');
-	const [themeJson, setThemeJson] = useState<any>('');
+	const [themeJson, setThemeJson] = useState<any>('{}');
 	const company = process.env.NEXT_PUBLIC_SHOP_NAME || 'defaultCompany';
 
 	const toggleTheme = () => {
