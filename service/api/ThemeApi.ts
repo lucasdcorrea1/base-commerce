@@ -15,6 +15,16 @@ class ThemeApi {
 		}
 	}
 
+	static async fetchTheme(company: string) {
+		try {
+			const response = await api.get(`/company/${company}`);
+
+			return response.data.data.themeJsonData;
+		} catch (error) {
+			console.error('Failed to register account:', error);
+			return [];
+		}
+	}
 	// static async loadHomePageData() {
 	// 	try {
 	// 		// Load SEO data first due to its priority
