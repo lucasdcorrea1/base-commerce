@@ -42,7 +42,7 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 
 	console.log({ themeJson });
 
-	const theme = createTheme(JSON.parse(themeJson || '{}'));
+	const theme = createTheme(JSON.parse(themeJson));
 
 	const fetchBanners = async () => {
 		const banners = await ThemeApi.fetchBanners();
