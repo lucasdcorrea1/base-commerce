@@ -1,62 +1,82 @@
-// /context/ProductContext.tsx
-import { Product } from '@/models/ProductInterface';
-import ProductApi from '@/service/api/ProductApi';
+// ProductContext.tsx
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { Category, Product } from '@/models/ProductInterface';
+import ProductApi from '@/service/api/ProductApi';
 
-// Interface para definir a estrutura dos dados do produto
-
-// Interface para definir o formato do contexto
-interface ProductContextType {
-	products: Product[];
-	loading: boolean;
-	fetchProducts: () => void;
+interface FetchProductsParams {
+	categoryName?: string;
+	minPrice?: number;
+	maxPrice?: number;
+	search?: string;
+	page?: number;
 }
 
-// Criação do contexto de produtos
+interface ProductContextType {
+	products: Product[];
+	categories: Category[];
+	loading: boolean;
+	fetchProducts: (filters?: FetchProductsParams) => Promise<void>;
+	fetchCategories: () => Promise<void>;
+}
+
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
 export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-	const [products, setProducts] = useState<Product[]>([
-		{
-			id: 0,
-			title: '',
-			src: '',
-			rating: 0,
-			price: 0,
-			description: '',
-		},
-	]);
-
+	const [products, setProducts] = useState<Product[]>([]);
+	const [categories, setCategories] = useState<Category[]>([]);
 	const [loading, setLoading] = useState<boolean>(true);
 
-	const fetchHomePage = async () => {
+	// Buscando produtos com filtros
+	const fetchProducts = async (filters?: FetchProductsParams): Promise<void> => {
 		setLoading(true);
-		const fetchedProducts = await ProductApi.fetchProducts();
+		try {
+			// Exemplo: se não passar page, default = 1
+			const page = filters?.page || 1;
 
-		if (fetchedProducts) {
-			setProducts(fetchedProducts);
+			const fetched = await ProductApi.fetchProducts({
+				...filters,
+				page,
+			});
+
+			setProducts(fetched || []);
+		} catch (error) {
+			console.error('Erro ao carregar produtos:', error);
+		} finally {
+			setLoading(false);
 		}
-		setLoading(false);
 	};
 
-	const fetchProducts = () => {
-		fetchHomePage().then(() => {});
+	const fetchCategories = async () => {
+		setLoading(true);
+		try {
+			const cat = await ProductApi.fetchCategories();
+			setCategories(cat);
+		} catch (error) {
+			console.error('Erro ao carregar categorias:', error);
+		} finally {
+			setLoading(false);
+		}
 	};
 
-	useEffect(() => {
-		fetchProducts();
-	}, []);
-
-	if (loading) {
-		return <div>Carregando...</div>;
-	}
-	return <ProductContext.Provider value={{ loading, products, fetchProducts }}>{children}</ProductContext.Provider>;
+	return (
+		<ProductContext.Provider
+			value={{
+				products,
+				categories,
+				loading,
+				fetchProducts,
+				fetchCategories,
+			}}
+		>
+			{children}
+		</ProductContext.Provider>
+	);
 };
 
 export const useProductContext = () => {
 	const context = useContext(ProductContext);
 	if (!context) {
-		throw new Error('useHomeContext must be used within a ProductProvider');
+		throw new Error('useProductContext must be used within a ProductProvider');
 	}
 	return context;
 };

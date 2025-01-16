@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { AccountProvider } from '@/contexts/AccountContext';
 import { getSession } from 'next-auth/react';
+import Loading from '../../components/Loading';
 
 export const getServerSideProps = async (context: any) => {
 	const session = await getSession(context);
@@ -18,7 +19,7 @@ export const getServerSideProps = async (context: any) => {
 	}
 
 	return {
-		props: { session }, // Envie a sessão para a página, se necessário
+		props: { session },
 	};
 };
 
@@ -35,17 +36,16 @@ const AccountPage: React.FC = () => {
 				setAccountProviderComponent(() => moduleProvider.default);
 			} catch (error) {
 				console.error(`Failed to load AccountProvider for theme "${theme}"`, error);
-				setAccountProviderComponent(null); // Considerar definir um fallback aqui
+				setAccountProviderComponent(null);
 			}
 		};
 
 		getAccountProvider();
 	}, [theme]);
 
-	// if (!AccountProviderComponent) {
-	// 	return <div>Carregando provedor de produtos ou componente não encontrado...</div>;
-	// }
-	// Renderiza o componente dinâmico com suporte para children
+	if (!AccountProviderComponent) {
+		return <Loading />;
+	}
 	return <AccountProvider>{AccountProviderComponent && <AccountProviderComponent />}</AccountProvider>;
 };
 

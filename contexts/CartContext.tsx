@@ -1,13 +1,13 @@
 // CartContext.js
 
 import React, { ReactNode, createContext, useContext, useState } from 'react';
-import { CartCheckout, CheckoutStage } from '@/models/CartInterface';
+import { CartItem } from '@/models/CartInterface';
 import { useRouter } from 'next/router';
 import { useCheckoutContext } from './CheckoutContext';
 
 interface CartContextType {
 	loading: boolean;
-	createCheckout: (checkout: CartCheckout) => void;
+	createCheckout: (checkout: CartItem[]) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -19,21 +19,22 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
 	const [loading, setLoading] = useState<boolean>(true);
 
-	const createCheckout = (checkout: CartCheckout) => {
+	const createCheckout = (checkoutItems: CartItem[]) => {
 		setLoading(true);
-		const checkoutCopy: CartCheckout = {
-			...checkout,
-			shipping: checkout.shipping,
-			stage: CheckoutStage.Reviewing,
-			items: checkoutItems,
-			total: getTotalPrice() + checkout.shipping.price ?? 0,
-		};
-		localStorage.setItem('checkout', JSON.stringify(checkoutCopy));
 
-		if (checkoutCopy.checkout.voucher.name !== '') updateCheckoutVoucher(checkoutCopy.checkout.voucher);
+		// const checkoutCopy: CartCheckout = {
+		// 	...checkout,
+		// 	shipping: checkout.shipping,
+		// 	stage: CheckoutStage.Reviewing,
+		// 	items: checkoutItems,
+		// 	total: getTotalPrice() + checkout.shipping.price ?? 0,
+		// };
+		// localStorage.setItem('checkout', JSON.stringify(checkoutCopy));
 
-		updateCheckout(checkoutCopy);
-		router.push('/checkout/account');
+		// if (checkoutCopy.checkout.voucher.name !== '') updateCheckoutVoucher(checkoutCopy.checkout.voucher);
+
+		// updateCheckout(checkoutCopy);
+		// router.push('/checkout/account');
 		setLoading(false);
 	};
 

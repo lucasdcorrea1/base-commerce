@@ -4,11 +4,6 @@ const nextConfig = {
 		styledComponents: true,
 	},
 	// Can be safely removed in newer versions of Next.js
-	future: {
-		// by default, if you customize webpack config, they switch back to version 4.
-		// Looks like backward compatibility approach.
-		webpack5: true,
-	},
 
 	webpack(config) {
 		config.resolve.fallback = {
@@ -41,6 +36,18 @@ const nextConfig = {
 				port: '',
 				pathname: '/produtos/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'picsum.photos',
+				port: '',
+				pathname: '/**',
+			},
+			{
+				protocol: 'https',
+				hostname: 'cf.shopee.com.br',
+				port: '',
+				pathname: '/file/**',
+			},
 		],
 	},
 
@@ -48,8 +55,16 @@ const nextConfig = {
 	async rewrites() {
 		return [
 			{
-				source: '/produto',
+				source: '/produtos',
 				destination: '/product',
+			},
+			{
+				source: '/categoria',
+				destination: '/category',
+			},
+			{
+				source: '/categoria/:slug*',
+				destination: '/category/:slug*',
 			},
 			// Adicione mais reescritas conforme necessário
 		];

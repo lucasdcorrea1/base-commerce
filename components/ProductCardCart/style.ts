@@ -14,6 +14,20 @@ export const MuiPaper = styled(Paper)`
 
 export const TitleProduct = styled(Typography)`
 	text-align: start;
+	line-height: 1.25;
+	margin-bottom: 8px;
+	overflow: hidden;
+	-webkit-text-decoration: none;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	width: 100%;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	word-wrap: break-word;
+	display: -webkit-box;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: normal;
 `;
 
 export const PriceCounter = styled(Typography)`

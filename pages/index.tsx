@@ -3,6 +3,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 import { HomeProvider } from '@/contexts/HomeContext';
+import Loading from '../components/Loading';
 
 const HomePage: React.FC = () => {
 	const context = useContext(ThemeContext);
@@ -26,7 +27,7 @@ const HomePage: React.FC = () => {
 	}, [theme]);
 
 	if (!HomeProviderComponent) {
-		return <div>Carregando provedor home ou componente não encontrado...</div>;
+		return <Loading />;
 	}
 
 	return (

@@ -27,7 +27,7 @@ import AddressCard from '../../Account/Address/components/AddressCard';
 
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { CreditCard, Delete, Edit } from '@mui/icons-material';
-import { useNotification } from '@/contexts/NotificationContext';
+import { useGlobalContext } from '@/contexts/GlobalContext';
 
 const CartPage = () => {
 	const { createCheckout } = useCartContext();
@@ -48,7 +48,7 @@ const CartPage = () => {
 	} = useCheckoutContext();
 
 	const { addressess, addAddress } = useAccountAddressContext();
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 	const theme = useTheme();
 
 	const [cartCheckout, setCartCheckout] = useState<CartCheckout>(initialStateCartCheckout);
@@ -157,7 +157,7 @@ const CartPage = () => {
 	};
 
 	const handleCheckout = () => {
-		createCheckout(cartCheckout);
+		// createCheckout(cartCheckout);
 		setCartCheckout(initialStateCartCheckout);
 	};
 
@@ -222,14 +222,21 @@ const CartPage = () => {
 						<Paper elevation={0} sx={{ margin: 2, marginLeft: 0 }}>
 							<MuiContainer>
 								{checkoutItems.map(product => (
-									<ProductCardCart maxHeight={150} id={product.id} src={product.src} title={product.title} price={product.price} />
+									<ProductCardCart
+										key={product.id}
+										maxHeight={150}
+										id={product.id}
+										src={product.src}
+										title={product.name}
+										price={product.price}
+									/>
 								))}
 							</MuiContainer>
 						</Paper>
 					) : (
 						<Paper elevation={0}>
 							{checkoutItems.map(product => (
-								<ProductCardCart id={product.id} src={product.src} title={product.title} price={product.price} />
+								<ProductCardCart key={product.id} id={product.id} src={product.src} title={product.name} price={product.price} />
 							))}
 						</Paper>
 					)}
@@ -324,7 +331,11 @@ const CartPage = () => {
 										Entregas Disponíveis
 									</Typography>
 									{shippings.map(shipping => (
-										<ListItemButton selected={selectedIndex === shipping.type} onClick={event => handleListItemClick(event, shipping.type)}>
+										<ListItemButton
+											key={shipping.id}
+											selected={selectedIndex === shipping.type}
+											onClick={event => handleListItemClick(event, shipping.type)}
+										>
 											<ListItemIcon>
 												<CreditCard />
 											</ListItemIcon>

@@ -1,34 +1,46 @@
 {
-  "name": "base-commerce",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "@emotion/react": "^11.11.4",
-    "@emotion/styled": "^11.11.5",
-    "@mui/icons-material": "^5.15.14",
-    "@mui/material": "^5.15.14",
-    "cpf-cnpj-validator": "^1.0.3",
-    "fs": "^0.0.1-security",
-    "next": "14.1.4",
-    "next-auth": "^4.24.7",
-    "path": "^0.12.7",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-multi-carousel": "^2.8.5",
-    "styled-components": "^6.1.8"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.1.4",
-    "typescript": "^5"
-  }
+	"name": "base-commerce-v1",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev -p 3000",
+		"build": "next build",
+		"start": "next start",
+		"lint": "next lint"
+	},
+	"engines": {
+		"npm": ">=10.0.0 <11.0.0",
+		"node": ">=18.17.1 <19.0.0"
+	},
+	"dependencies": {
+		"@emotion/react": "^11.11.4",
+		"@emotion/styled": "^11.11.5",
+		"@mui/icons-material": "^5.15.14",
+		"@mui/material": "^5.15.14",
+		"axios": "^1.7.9",
+		"classnames": "^2.5.1",
+		"cpf-cnpj-validator": "^1.0.3",
+		"fs": "^0.0.1-security",
+		"next": "14.1.4",
+		"next-auth": "^4.24.7",
+		"path": "^0.12.7",
+		"pdf-lib": "^1.17.1",
+		"react": "^18",
+		"react-beautiful-dnd": "^13.1.1",
+		"react-dnd": "^16.0.1",
+		"react-dnd-html5-backend": "^16.0.1",
+		"react-dom": "^18",
+		"react-multi-carousel": "^2.8.5",
+		"shortid": "^2.2.16",
+		"styled-components": "^6.1.8"
+	},
+	"devDependencies": {
+		"@types/node": "^20",
+		"@types/react": "^18",
+		"@types/react-beautiful-dnd": "^13.1.8",
+		"@types/react-dom": "^18",
+		"eslint": "^8",
+		"eslint-config-next": "14.1.4",
+		"typescript": "^5"
+	}
 }

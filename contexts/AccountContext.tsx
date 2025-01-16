@@ -2,14 +2,16 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import AccountApi from '@/service/api/AccountApi'; // Ajuste conforme o caminho correto do seu API service
 // Ajuste conforme o caminho correto da sua interface
-import { useNotification } from './NotificationContext';
+import { useGlobalContext } from './GlobalContext';
 import { AccountAddressProvider } from './AddressContext';
 import { AccountInterface } from '@/models/AddressInterface';
+import { RegisterAccountInterface } from '@/models/AccountInterface';
 
 interface AccountContextType {
 	account: AccountInterface | null;
 	loading: boolean;
 	fetchAccountData: () => Promise<void>;
+	registerAccount: (newAccount: RegisterAccountInterface, setAuth: (token: string, user: any) => void) => Promise<void>;
 	updateAccountData: (account: AccountInterface) => Promise<void>;
 }
 
@@ -27,7 +29,7 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
 		telefoneAdicional: '',
 	});
 	const [loading, setLoading] = useState<boolean>(true);
-	const { showAlert } = useNotification();
+	const { showAlert } = useGlobalContext();
 
 	const fetchAccountData = async () => {
 		setLoading(true);
@@ -56,12 +58,34 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
 		}
 	};
 
+	const registerAccount = async (newAccount: RegisterAccountInterface, setAuth: (token: string, user: any) => void) => {
+		setLoading(true);
+
+		try {
+			await AccountApi.registerAccount(
+				{
+					name: newAccount.name,
+					cpfCnpj: newAccount.cpfCnpj, // Mapeando o campo `cpf` para `cpfCnpj`
+					email: newAccount.email,
+					password: newAccount.password,
+				},
+				setAuth
+			);
+			showAlert('Conta registrada com sucesso! Faça login para continuar.', 'success');
+		} catch (error) {
+			showAlert('Erro ao registrar conta.', 'error');
+			console.error('Failed to register account:', error);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	useEffect(() => {
 		fetchAccountData();
 	}, []);
 
 	return (
-		<AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData }}>
+		<AccountContext.Provider value={{ account, loading, fetchAccountData, updateAccountData, registerAccount }}>
 			<AccountAddressProvider>{children}</AccountAddressProvider>
 		</AccountContext.Provider>
 	);

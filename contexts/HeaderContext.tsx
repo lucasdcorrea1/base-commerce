@@ -6,8 +6,8 @@ import React, { createContext, useContext, useState, useEffect, ReactNode, useCa
 interface HeaderContextType {
 	headers: Header;
 	loading: boolean;
-	handleSetLoginModal: (redirect: string | null, open: boolean) => void;
-	loginModalCallbackUrl: string | null;
+	handleSetLoginModal: (redirect: () => void, open: boolean) => void;
+	loginModalCallbackUrl: () => void;
 	loginModal: boolean;
 	fetchHeaders: () => void;
 }
@@ -25,7 +25,7 @@ export const HeaderProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 	const [headers, setHeaders] = useState<Header>({ shopName: '', menu: { id: 0, item: [] } });
 	const [loading, setLoading] = useState<boolean>(false);
 	const [loginModal, setLoginModal] = useState<boolean>(false);
-	const [loginModalCallbackUrl, setLoginModalCallbackUrl] = useState<string | null>(null);
+	const [loginModalCallbackUrl, setLoginModalCallbackUrl] = useState<() => void>(() => {});
 
 	const fetchHeaders = useCallback(async () => {
 		if (sessionCache.headers) {
@@ -46,11 +46,11 @@ export const HeaderProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 		}
 	}, []);
 
-	const handleSetLoginModal = (redirect: string | null, open: boolean) => {
-		setLoading(true);
+	const handleSetLoginModal = (redirect: () => void, open: boolean) => {
+		// setLoading(true);
 		setLoginModal(open);
 		setLoginModalCallbackUrl(redirect);
-		setLoading(false);
+		// setLoading(false);
 	};
 
 	useEffect(() => {

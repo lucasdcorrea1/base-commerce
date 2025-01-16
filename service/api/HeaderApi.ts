@@ -1,60 +1,50 @@
 // HeaderApi.ts
 
 import { Header } from '@/models/HeaderInterface';
-
+import { api } from './Api';
 class HeaderApi {
 	static async fetchMenu(): Promise<Header> {
-		// Simulação de uma chamada de API para buscar dados do SEO
-		return new Promise(resolve => {
-			setTimeout(() => {
-				resolve({
-					shopName: 'Loja Exemplo',
-					menu: {
+		const results = await api.get('product/categories');
+		const categories = results.data;
+		return {
+			shopName: 'Loja Exemplo',
+			menu: {
+				id: 1,
+				item: [
+					{
 						id: 1,
-						item: [
+						name: 'Início',
+						route: '/',
+						subitem: null,
+					},
+					{
+						id: 2,
+						name: 'Produtos',
+						route: '',
+						subitem: [
+							...categories.map((category: any) => ({
+								id: category.id,
+								name: category.name,
+								route: `/category/${category.name}`,
+								subitem: null,
+							})),
 							{
 								id: 1,
-								itemName: 'Início',
-								route: '/',
-								subitem: null,
-							},
-							{
-								id: 2,
-								itemName: 'Produtos',
-								route: '',
-								subitem: [
-									{
-										id: 1,
-										itemName: 'Categorias',
-										route: '',
-										subitem: [
-											{
-												id: 1,
-												itemName: 'Colete',
-												route: '/product',
-												subitem: [],
-											},
-										],
-									},
-									{
-										id: 2,
-										itemName: 'Best Seller',
-										route: '/product',
-										subitem: [],
-									},
-								],
-							},
-							{
-								id: 3,
-								itemName: 'Política',
-								route: '/',
+								name: 'Ver tudo',
+								route: '/produtos',
 								subitem: null,
 							},
 						],
 					},
-				});
-			}, 200); // Simula uma chamada de API assíncrona
-		});
+					{
+						id: 3,
+						name: 'Política',
+						route: '/',
+						subitem: null,
+					},
+				],
+			},
+		};
 	}
 
 	// Example function to demonstrate the loading priority

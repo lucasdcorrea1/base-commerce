@@ -2,13 +2,14 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import HomeApi from '@/service/api/HomeApi';
 import { HomePage } from '@/models/HomeInterface';
 import { Banner } from '@/models/BannerInterface';
+import Loading from '@/components/Loading';
 
 interface HomeContextType {
 	home: HomePage;
-	banners: Banner[];
 	loadingProducts: boolean;
 	loadingBanners: boolean;
 	fetchHomeData: () => void;
+	fetchBanners: () => Promise<Banner[]>;
 }
 
 const HomeContext = createContext<HomeContextType | undefined>(undefined);
@@ -21,7 +22,6 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 		banners: [],
 	});
 
-	const [banners, setBanners] = useState<Banner[]>([]);
 	const [loading, setLoading] = useState<boolean>(true);
 	const [loadingProducts, setLoadingProducts] = useState<boolean>(true);
 	const [loadingBanners, setLoadingBanners] = useState<boolean>(true);
@@ -46,14 +46,15 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	const fetchBanners = async () => {
 		setLoadingBanners(true);
 		const banners = await HomeApi.fetchBanners();
-
 		setLoadingBanners(false);
+
+		return banners;
 	};
 
 	const fetchHomeData = () => {
 		fetchHomePage().then(() => {
 			fetchProducts();
-			fetchBanners();
+			// fetchBanners();
 		});
 	};
 
@@ -62,9 +63,11 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	}, []);
 
 	if (loading) {
-		return <div>Carregando...</div>;
+		return <Loading />;
 	}
-	return <HomeContext.Provider value={{ home, banners, loadingProducts, loadingBanners, fetchHomeData }}>{children}</HomeContext.Provider>;
+	return (
+		<HomeContext.Provider value={{ home, loadingProducts, fetchBanners, loadingBanners, fetchHomeData }}>{children}</HomeContext.Provider>
+	);
 };
 
 export const useHomeContext = () => {

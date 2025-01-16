@@ -1,151 +1,107 @@
-import React, { useState } from 'react';
-import { useTheme, useMediaQuery, Box, TextField, IconButton } from '@mui/material';
-import {
-	TitleFilter,
-	MuiContainerBody,
-	MuiAccordion,
-	MuiAccordionSummary,
-	MuiAccordionDetails,
-	MuiIconButton,
-	MuiTypography,
-	MuiBoxClose,
-} from './style';
-import { ArrowForwardIos, Close } from '@mui/icons-material';
+import React, { useEffect, useState } from 'react';
+import { useTheme, useMediaQuery, Box, TextField, IconButton, Button } from '@mui/material';
+import { TitleFilter, MuiContainerBody, MuiBoxClose, MuiTypography } from './style';
+import { Close } from '@mui/icons-material';
+
+import { useProductContext } from '@/contexts/ProductContext';
+import { useGlobalContext } from '@/contexts/GlobalContext';
+import { useRouter } from 'next/router';
 
 type ProductFilterProps = {
 	onClose: () => void;
 };
+
 const ProductFilter = ({ onClose }: ProductFilterProps) => {
 	const theme = useTheme();
-	// const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-	// const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md'));
+	const router = useRouter();
 	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
+	const { showAlert } = useGlobalContext();
+	const { categories, fetchProducts, fetchCategories } = useProductContext();
 
-	// let skeletonsToRender = 4; // Padrão para desktop
-	// if (isMobile) {
-	// 	skeletonsToRender = 1; // Apenas 1 para mobile
-	// } else if (isTablet) {
-	// 	skeletonsToRender = 3; // 3 para tablet
-	// }
+	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+	const [minPrice, setMinPrice] = useState<number | undefined>(undefined);
+	const [maxPrice, setMaxPrice] = useState<number | undefined>(undefined);
+	const [search, setSearch] = useState<string>('');
 
-	const [expanded, setExpanded] = useState<string | false>(false);
+	const handleClose = () => onClose();
 
-	const handleChange = (item: any) => (event: React.ChangeEvent<{}>, isExpanded: boolean) => {
-		if (item.subitems && item.subitems.length > 0) {
-			setExpanded(isExpanded ? item.name : false);
-		} else {
-			console.log('handleFilter');
+	const handleApplyFilters = async () => {
+		try {
+			await fetchProducts({
+				categoryName: selectedCategory || undefined,
+				minPrice,
+				maxPrice,
+				search,
+				page: 1,
+			});
+			showAlert('Filtros aplicados com sucesso', 'success');
+			handleClose();
+		} catch (error) {
+			showAlert('Erro ao aplicar filtros', 'error');
 		}
 	};
-
-	const category = [
-		{
-			id: 1,
-			name: 'Masculino',
-			subitems: [],
-		},
-		{
-			id: 2,
-			name: 'Feminino',
-			subitems: [],
-		},
-		{
-			id: 3,
-			name: 'Infantil',
-			subitems: [
-				{
-					id: 1,
-					name: 'Nike',
-				},
-				{
-					id: 2,
-					name: 'Adidas',
-				},
-				{
-					id: 3,
-					name: 'Asics',
-				},
-			],
-		},
-		{
-			id: 4,
-			name: 'Unissex',
-			subitems: [
-				{
-					id: 1,
-					name: 'Nike',
-				},
-				{
-					id: 2,
-					name: 'Adidas',
-				},
-				{
-					id: 3,
-					name: 'Asics',
-				},
-			],
-		},
-	];
-
-	const colors = [
-		{ name: 'Red', hex: '#FF0000' },
-		{ name: 'Blue', hex: '#0000FF' },
-		{ name: 'Green', hex: '#008000' },
-		{ name: 'Yellow', hex: '#FFFF00' },
-		{ name: 'Orange', hex: '#FFA500' },
-	];
-
-	const isFinalItem = (item: any) => item.subitems.length > 0;
-
-	const handleColorChange = (color: string) => {
-		console.log('change');
+	const handleClear = async () => {
+		setSelectedCategory(null);
+		setMinPrice(undefined);
+		setMaxPrice(undefined);
+		setSearch('');
+		await handleApplyFilters();
 	};
 
-	const handleCLose = () => onClose();
+	useEffect(() => {
+		fetchCategories();
+	}, []);
 
+	const handleCategoryPages = (category: string) => {
+		router.push(`/categoria/${category}`);
+	};
 	return (
 		<MuiContainerBody>
 			{!isLargeScreen && (
 				<MuiBoxClose>
-					<IconButton onClick={handleCLose}>
+					<IconButton onClick={handleClose}>
 						<Close />
 					</IconButton>
 				</MuiBoxClose>
 			)}
-			<TitleFilter>Categorias</TitleFilter>
 
-			{category.map(item => (
-				<MuiAccordion elevation={0} key={item.id} expanded={expanded === item.name} onChange={handleChange(item)} disableGutters>
-					<MuiAccordionSummary
-						expandIcon={isFinalItem(item) ? <ArrowForwardIos sx={{ fontSize: '0.9rem' }} /> : null}
-						aria-controls={`panel-${item.id}-content`}
-						id={`panel-${item.id}-header`}
-					>
-						{item.name}
-					</MuiAccordionSummary>
-					{item.subitems.length > 0 &&
-						item.subitems.map(subitem => <MuiAccordionDetails key={subitem.id}>{subitem.name}</MuiAccordionDetails>)}
-				</MuiAccordion>
-			))}
+			{categories && (
+				<>
+					<TitleFilter>Categorias</TitleFilter>
+					<Box display="flex" flexDirection="column" gap={1}>
+						{categories.map(item => (
+							<Button
+								key={item.name}
+								variant={selectedCategory === item.name ? 'contained' : 'outlined'}
+								onClick={() => handleCategoryPages(item.name)}
+							>
+								{item.name} ({item.productCount || 0})
+							</Button>
+						))}
+					</Box>
+				</>
+			)}
 
 			<TitleFilter>Preço</TitleFilter>
-			<Box display="flex" alignItems="center" gap={1}>
-				<TextField placeholder="0" size="small" type="number" />
+			<Box display="flex" alignItems="center" gap={1} mb={2}>
+				<TextField placeholder="0" size="small" type="number" value={minPrice || ''} onChange={e => setMinPrice(Number(e.target.value))} />
 				<MuiTypography>-</MuiTypography>
-				<TextField placeholder="250" size="small" type="number" />
+				<TextField
+					placeholder="250"
+					size="small"
+					type="number"
+					value={maxPrice || ''}
+					onChange={e => setMaxPrice(Number(e.target.value))}
+				/>
 			</Box>
 
-			<TitleFilter>Cores</TitleFilter>
-			<Box display="flex">
-				{colors.map(color => (
-					<MuiIconButton
-						key={color.name}
-						onClick={() => handleColorChange(color.name)}
-						style={{
-							backgroundColor: color.hex,
-						}}
-					/>
-				))}
+			<Box display="flex" justifyContent="space-between" gap={2}>
+				<Button fullWidth variant="contained" color="primary" onClick={handleApplyFilters}>
+					Aplicar Filtros
+				</Button>
+				<Button variant="text" color="error" onClick={handleClear}>
+					Limpar
+				</Button>
 			</Box>
 		</MuiContainerBody>
 	);

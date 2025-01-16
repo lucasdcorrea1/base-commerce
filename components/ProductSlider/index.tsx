@@ -11,6 +11,7 @@ import ProductCard from '../ProductCard';
 import { Grid, Skeleton, useMediaQuery, useTheme } from '@mui/material';
 import ProductCardSkeleton from '../ProductCard/Skeleton';
 import { Product } from '@/models/ProductInterface';
+import { useRouter } from 'next/router';
 
 type ProductSliderProps = {
 	title?: string;
@@ -19,7 +20,9 @@ type ProductSliderProps = {
 };
 
 const ProductSlider = ({ title, products, loading }: ProductSliderProps) => {
+	const router = useRouter();
 	const theme = useTheme();
+
 	const responsive = {
 		desktop: {
 			breakpoint: { max: 3000, min: 1024 },
@@ -69,7 +72,7 @@ const ProductSlider = ({ title, products, loading }: ProductSliderProps) => {
 			<MuiContainerPadding>
 				<MuiTypography variant="h5" fontWeight={900}>
 					{title}
-					<MuiButton variant="text">
+					<MuiButton variant="text" onClick={() => router.push('/produtos')}>
 						Ver tudo
 						<KeyboardArrowRight fontSize="small" />
 					</MuiButton>

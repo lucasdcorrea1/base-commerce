@@ -1,82 +1,114 @@
+// MenuDefault.tsx
 import React, { useState } from 'react';
-
-import { useMediaQuery } from '@mui/material';
-
-import { useTheme } from '@mui/material/styles';
-import { MuiButton, MuiList, MuiListItem, MuiMenu, MuiMenuItem, MuiPaper, NextLink } from './style';
 import { useRouter } from 'next/router';
 import { KeyboardArrowRight } from '@mui/icons-material';
-import { Item, Menu, SubItem } from '@/models/HeaderInterface';
+
+import { MenuType, Item, SubItem } from '@/models/HeaderInterface';
+import { MuiButton, MuiList, MuiListItem, MuiMenu, MuiMenuItem } from './style';
 
 type MenuDefaultProps = {
-	menu: Menu;
+	menu: MenuType;
 };
 
-const MenuDefault = ({ menu }: MenuDefaultProps) => {
-	const theme = useTheme();
+const MenuDefault: React.FC<MenuDefaultProps> = ({ menu }) => {
 	const router = useRouter();
-	const isLargeScreen = useMediaQuery(theme.breakpoints.up('md'));
 
-	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-	const [submenuItemPosition, setSubmenuItemPosition] = useState<{ left: number; top: number } | null>(null);
-
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [currentSubmenu, setCurrentSubmenu] = useState<SubItem[]>([]);
+
+	const [submenuAnchorEl, setSubmenuAnchorEl] = useState<HTMLElement | null>(null);
 	const [currentSubmenuSubItem, setCurrentSubmenuSubItem] = useState<SubItem | null>(null);
 
-	const handleClick = (event: any, item: Item) => {
-		if (!item.subitem) {
-			router.push(item.route);
+	const handleOpenMenu = (event: React.MouseEvent<HTMLElement>, item: Item) => {
+		if (!item.subitem || item.subitem.length === 0) {
+			if (item.route) {
+				router.push(item.route);
+			}
 			return;
 		}
+
 		setAnchorEl(event.currentTarget);
-		setCurrentSubmenu(item.subitem || []);
+		setCurrentSubmenu(item.subitem);
 	};
 
-	const handleClickSubMenu = (event: React.MouseEvent<HTMLDivElement>, item: SubItem) => {
-		event.stopPropagation(); // Evita que o evento de clique se propague para os pais
-		if (!item.subitem?.length && item.route) {
-			router.push(item.route);
+	const handleCloseMenu = () => {
+		setAnchorEl(null);
+		setSubmenuAnchorEl(null);
+		setCurrentSubmenuSubItem(null);
+	};
+
+	const handleOpenSubMenu = (event: React.MouseEvent<HTMLElement>, sub: SubItem) => {
+		if (!sub.subitem || sub.subitem.length === 0) {
+			if (sub.route) {
+				router.push(sub.route);
+				handleCloseMenu();
+			}
 			return;
 		}
-		const rect = event.currentTarget.getBoundingClientRect();
-		setSubmenuItemPosition({
-			left: rect.right + 5, // Posiciona à direita do item
-			top: rect.top + window.scrollY, // Alinha ao topo do item
-		});
-		setCurrentSubmenuSubItem(item);
+
+		setSubmenuAnchorEl(event.currentTarget);
+		setCurrentSubmenuSubItem(sub);
+	};
+
+	const handleCloseSubMenu = () => {
+		setSubmenuAnchorEl(null);
+		setCurrentSubmenuSubItem(null);
 	};
 
 	return (
 		<>
-			<MuiList sx={{ margin: 0, width: '100%', display: 'flex', flexDirection: isLargeScreen ? 'row' : 'column' }}>
+			<MuiList>
 				{menu.item.map((menuItem: Item) => (
-					<MuiListItem onClick={e => handleClick(e, menuItem)} key={menuItem.id} disablePadding>
-						<MuiButton aria-controls="simple-menu" aria-haspopup="true">
-							{menuItem.itemName}
+					<MuiListItem key={menuItem.id} disablePadding>
+						<MuiButton onClick={e => handleOpenMenu(e, menuItem)} aria-controls="simple-menu" aria-haspopup="true">
+							{menuItem.name}
+							{menuItem.subitem && menuItem.subitem.length > 0 && <KeyboardArrowRight fontSize="small" />}
 						</MuiButton>
 					</MuiListItem>
 				))}
 			</MuiList>
-			<MuiMenu id="simple-menu" anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)}>
-				{currentSubmenu.map((subItem: SubItem) => (
-					<MuiMenuItem key={subItem.id} onClick={(e: any) => handleClickSubMenu(e, subItem)}>
-						<MuiButton>{subItem.itemName}</MuiButton>
-						{subItem.subitem && subItem.subitem.length > 0 && <KeyboardArrowRight />}
+
+			<MuiMenu
+				id="simple-menu"
+				anchorEl={anchorEl}
+				open={Boolean(anchorEl)}
+				onClose={handleCloseMenu}
+				keepMounted
+				anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+				transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+			>
+				{currentSubmenu.map((sub: SubItem) => (
+					<MuiMenuItem key={sub.id} onClick={e => handleOpenSubMenu(e, sub)}>
+						{sub.name}
+						{sub.subitem && sub.subitem.length > 0 && <KeyboardArrowRight fontSize="small" />}
 					</MuiMenuItem>
 				))}
 			</MuiMenu>
-			{currentSubmenuSubItem && submenuItemPosition && (
-				<MuiPaper
-					style={{ zIndex: 5000, position: 'absolute', left: `${submenuItemPosition.left}px`, top: `${submenuItemPosition.top}px` }}
-				>
-					{currentSubmenuSubItem.subitem?.map((subItem: SubItem) => (
-						<NextLink key={subItem.id} href={subItem.route} passHref>
-							{subItem.itemName}
-						</NextLink>
-					))}
-					{/* Exibe os itens do submenu do submenu aqui, se necessário */}
-				</MuiPaper>
-			)}
+
+			<MuiMenu
+				id="sub-submenu"
+				anchorEl={submenuAnchorEl}
+				open={Boolean(submenuAnchorEl)}
+				onClose={handleCloseSubMenu}
+				keepMounted
+				anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+				transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+			>
+				{currentSubmenuSubItem?.subitem?.map(subSub => (
+					<MuiMenuItem
+						key={subSub.id}
+						onClick={() => {
+							if (subSub.route) {
+								router.push(subSub.route);
+							}
+							handleCloseSubMenu();
+							handleCloseMenu();
+						}}
+					>
+						{subSub.name}
+					</MuiMenuItem>
+				))}
+			</MuiMenu>
 		</>
 	);
 };

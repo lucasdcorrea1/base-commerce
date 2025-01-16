@@ -1,11 +1,21 @@
 import React, { useState } from 'react';
 
-import { MuiButton, MuiContainer, MuiImage, MuiPaper, MuiRatting, PriceProduct, TitleProduct } from './style';
+import {
+	MuiButton,
+	MuiContainer,
+	MuiImage,
+	MuiPaper,
+	MuiRatting,
+	PriceDiscountProduct,
+	PriceProduct,
+	ProductPrice,
+	TitleProduct,
+} from './style';
 import 'react-multi-carousel/lib/styles.css';
 import { toMoney } from '@/utils/mask';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Rating, Typography } from '@mui/material';
-import { Close } from '@mui/icons-material';
+import { Close, FavoriteBorderOutlined, RemoveRedEye } from '@mui/icons-material';
 import { Product } from '@/models/ProductInterface';
 
 type ProductCardProps = {
@@ -15,15 +25,16 @@ type ProductCardProps = {
 
 const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 	const { addCheckoutItem } = useCheckoutContext();
-	const { id, title, src, price, rating, description } = product;
+
+	const { id, name, images, price, priceDiscount, description } = product;
 	const handleAddToCart = () => {
-		addCheckoutItem({ id, title, src, price, quantity: 1 });
+		addCheckoutItem({ id, name, src: images.find(image => image.isMain)?.url || '', price: priceDiscount || price, quantity: 1 });
 		handleCloseModal();
 	};
 
-	const handleOnClick = () => setModal(true);
-
+	// Modal Details
 	const [modal, setModal] = useState<boolean>(false);
+	const openModal = () => setModal(true);
 	const handleCloseModal = () => setModal(false);
 
 	return (
@@ -40,7 +51,7 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 							<Box minHeight={150}>
 								<MuiContainer>
 									<Box height={300} position="relative">
-										<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
+										<MuiImage src={images.find(image => image.isMain)?.url || ''} alt="Imagem banner" layout="fill" objectFit="contain" />
 									</Box>
 								</MuiContainer>
 							</Box>
@@ -48,12 +59,12 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 						<Grid item xs={12}>
 							<Box>
 								<Typography variant="h6" fontWeight={700}>
-									{title}
+									{name}
 								</Typography>
 								<Typography color="primary" variant="subtitle2" fontWeight={700}>
-									{toMoney(price)}
+									{toMoney(priceDiscount || price)}
 								</Typography>
-								<Rating value={rating} readOnly />
+								{/* <Rating value={rating} readOnly /> */}
 								<Typography variant="subtitle1">{description}</Typography>
 							</Box>
 						</Grid>
@@ -65,19 +76,29 @@ const ProductCard = ({ buttonText, product }: ProductCardProps) => {
 					</Grid>
 				</DialogContent>
 			</Dialog>
-			<MuiPaper elevation={0} onClick={handleOnClick}>
+			<MuiPaper elevation={0}>
+				{/* <Box position="absolute" right={2} display="flex" flexDirection="column">
+					<IconButton sx={{ zIndex: 5 }} onClick={openModal}>
+						<RemoveRedEye fontSize="small" />
+					</IconButton>
+					<IconButton disabled sx={{ zIndex: 5 }} onClick={openModal}>
+						<FavoriteBorderOutlined fontSize="small" />
+					</IconButton>
+				</Box> */}
 				<MuiContainer>
-					<MuiImage src={src} alt="Imagem banner" layout="fill" objectFit="contain" />
+					<MuiImage src={images.find(image => image.isMain)?.url || ''} alt="Imagem banner" layout="fill" objectFit="contain" />
 				</MuiContainer>
 
 				<TitleProduct variant="subtitle2" gutterBottom>
-					{title}
+					{name}
 				</TitleProduct>
-
-				<PriceProduct variant="subtitle1" gutterBottom fontWeight="bold">
-					{toMoney(price)}
-				</PriceProduct>
-				<MuiRatting value={rating} precision={0.5} />
+				<ProductPrice>
+					{priceDiscount && <PriceDiscountProduct>{toMoney(price)}</PriceDiscountProduct>}
+					<PriceProduct fontWeight="bold" color="primary">
+						{toMoney(priceDiscount || price)}
+					</PriceProduct>
+				</ProductPrice>
+				{/* <MuiRatting value={rating} precision={0.5} /> */}
 				<MuiButton variant="outlined" disableElevation onClick={handleAddToCart}>
 					{buttonText ? buttonText : 'Adicionar no Carrinho'}
 				</MuiButton>

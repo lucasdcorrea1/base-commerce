@@ -1,5 +1,4 @@
-import { Box, Button, Paper, Rating, Typography } from '@mui/material';
-import Image from 'next/image';
+import { Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 export const MuiBox = styled(Box)`

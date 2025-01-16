@@ -5,19 +5,23 @@ export interface Menu {
 
 export interface Item {
 	id: number;
-	itemName: string;
-	route: string;
+	name: string;
+	route?: string;
 	subitem: SubItem[] | null;
 }
 
 export interface SubItem {
 	id: number;
-	itemName: string;
-	route: string;
+	name: string;
+	route?: string;
 	subitem: SubItem[] | null;
 }
 
 export interface Header {
 	shopName: string;
 	menu: Menu;
+}
+
+export interface MenuType {
+	item: Item[];
 }
