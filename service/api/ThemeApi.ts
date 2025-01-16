@@ -21,7 +21,7 @@ class ThemeApi {
 
 			return response.data.data.themeJsonData;
 		} catch (error) {
-			console.error('Failed to register account:', error);
+			console.error('Failed  to register account:', error);
 			return [];
 		}
 	}
