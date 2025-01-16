@@ -19,7 +19,7 @@ class ThemeApi {
 		try {
 			const response = await api.get(`/company/${company}`);
 
-			return response.data.data.themeJsonData;
+			return response.data.data.themeJsonData.toString();
 		} catch (error) {
 			console.error('Failed  to register account:', error);
 			return [];
