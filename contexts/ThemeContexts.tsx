@@ -29,7 +29,9 @@ export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children 
 		const response = await ThemeApi.fetchTheme(company);
 		const themeName = response.themeName;
 
-		if (company === 'Company One') {
+		console.log({ company });
+
+		if (company == 'Company One') {
 			setTheme('default');
 		} else {
 			setTheme('neon');
