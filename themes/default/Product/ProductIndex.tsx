@@ -4,8 +4,8 @@ import { useTheme } from '@mui/material/styles';
 import { MuiBox, MuiDrawer, MuiFab, MuiPaper } from './ProductStyle';
 import { FilterAltOutlined } from '@mui/icons-material';
 import { useProductContext } from '@/contexts/ProductContext';
-import ProductList from '@/components/ProductList';
-import ProductFilter from '@/components/ProductFilter';
+import ProductList from '@/components/themes/default/ProductList';
+import ProductFilter from '@/components/themes/default/ProductFilter';
 import MuiContainer from '@/components/shared/MuiContainer';
 import { useParams } from 'next/navigation';
 

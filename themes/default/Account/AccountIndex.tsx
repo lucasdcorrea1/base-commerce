@@ -4,7 +4,7 @@ import { Box, Typography } from '@mui/material';
 
 import { OrderProvider } from '@/contexts/OrderContext';
 import MuiContainer from '@/components/shared/MuiContainer';
-import Account from '@/components/Account';
+import Account from '@/components/shared/Account';
 
 import { useSession } from 'next-auth/react';
 

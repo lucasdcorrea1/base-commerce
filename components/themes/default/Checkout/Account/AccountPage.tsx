@@ -6,7 +6,7 @@ import MuiContainer from '@/components/shared/MuiContainer';
 import { signOut, useSession } from 'next-auth/react';
 import { toMoney } from '@/utils/mask';
 import { useRouter } from 'next/router';
-import AddressCard from '@/components/Account/Address/components/AddressCard';
+import AddressCard from '@/components/shared/Account/Address/components/AddressCard';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
 import { AccountInterface, AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 import { useCheckoutContext } from '@/contexts/CheckoutContext';

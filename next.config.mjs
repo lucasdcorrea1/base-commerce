@@ -48,6 +48,12 @@ const nextConfig = {
 				port: '',
 				pathname: '/file/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'acdn.mitiendanube.com',
+				port: '',
+				pathname: '/stores/**',
+			},
 		],
 	},
 

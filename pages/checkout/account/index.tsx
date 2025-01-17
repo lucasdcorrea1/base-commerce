@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
 
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
-import Loading from '@/components/Loading';
+import Loading from '@/components/themes/default/Loading';
 
 // export const getServerSideProps = async (context: any) => {
 // 	const session = await getSession(context);

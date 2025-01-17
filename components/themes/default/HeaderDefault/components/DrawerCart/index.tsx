@@ -16,7 +16,7 @@ import {
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 
 import { toMoney } from '@/utils/mask';
-import ProductCardCart from '@/components/ProductCardCart';
+import ProductCardCart from '@/components/themes/default/ProductCardCart';
 import { useSession } from 'next-auth/react';
 import { useHeaderContext } from '@/contexts/HeaderContext';
 

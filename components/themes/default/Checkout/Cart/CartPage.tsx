@@ -17,13 +17,13 @@ import {
 
 import MuiContainer from '@/components/shared/MuiContainer';
 import { useCartContext } from '@/contexts/CartContext';
-import ProductCardCart from '@/components/ProductCardCart';
+import ProductCardCart from '@/components/themes/default/ProductCardCart';
 import { toMoney } from '@/utils/mask';
 import { useTheme } from '@mui/material/styles';
 import { CartCheckout, Shipping, initialStateCartCheckout } from '@/models/CartInterface';
 import { AddressInterface, initialStateAddressInterface } from '@/models/AddressInterface';
 import { useAccountAddressContext } from '@/contexts/AddressContext';
-import AddressCard from '../../Account/Address/components/AddressCard';
+import AddressCard from '../../../../shared/Account/Address/components/AddressCard';
 
 import { useCheckoutContext } from '@/contexts/CheckoutContext';
 import { CreditCard, Delete, Edit } from '@mui/icons-material';

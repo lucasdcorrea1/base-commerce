@@ -3,7 +3,7 @@ import MultiCarousel from 'react-multi-carousel';
 
 import 'react-multi-carousel/lib/styles.css';
 import { MuiButton, MuiContainerBody, MuiContainerPadding, MuiTypography } from './style';
-import MuiContainer from '../shared/MuiContainer';
+import MuiContainer from '../../../shared/MuiContainer';
 
 import { KeyboardArrowRight } from '@mui/icons-material';
 import ProductCard from '../ProductCard';

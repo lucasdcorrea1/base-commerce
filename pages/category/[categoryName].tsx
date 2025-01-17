@@ -5,7 +5,7 @@ import { ThemeContext } from '@/contexts/ThemeContexts';
 import { ProductProvider } from '@/contexts/ProductContext';
 import { useThemeContext } from '@/contexts/ThemeContexts';
 
-import Loading from '../../components/Loading';
+import Loading from '../../components/themes/default/Loading';
 
 const ProductPage: React.FC = () => {
 	const { toggleTheme } = useThemeContext();

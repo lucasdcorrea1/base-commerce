@@ -12,16 +12,16 @@ const createMarqueeAnimation = (bannerCount: number, factor: number) => keyframe
   }
 `;
 
-export const ScrollingBanner = styled(Box)`
-	position: relative;
-	overflow: hidden;
-	background-color: #2b3445;
-	color: white;
-	padding: 8px 0;
-	height: 40px;
-	display: flex;
-	align-items: center;
-`;
+export const ScrollingBanner = styled(Box)(({ theme }) => ({
+	position: 'relative',
+	overflow: 'hidden',
+	backgroundColor: theme.palette.primary.main,
+	color: theme.palette.primary.contrastText,
+	padding: '8px 0',
+	height: '40px',
+	display: 'flex',
+	alignItems: 'center',
+}));
 
 interface ScrollingContentProps {
 	bannerCount: number;

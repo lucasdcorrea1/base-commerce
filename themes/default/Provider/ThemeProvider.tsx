@@ -1,17 +1,17 @@
-// themes/default/ThemeProvider.tsx
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Header from '../Header';
 import { Public_Sans } from 'next/font/google';
-import MarqueeText from '@/components/ScrollingBanner';
-import Footer from '@/components/Footer';
+import Footer from '@/components/shared/Footer';
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
 import { SessionProvider } from 'next-auth/react';
 import ThemeApi from '@/service/api/ThemeApi';
 import { Banner } from '@/models/BannerInterface';
 import { useThemeContext } from '@/contexts/ThemeContexts';
+import MarqueeText from '@/components/themes/default/ScrollingBanner';
 
+// Aqui a importação da fonte
 const publicaSans = Public_Sans({
 	weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
 	style: ['normal', 'italic'],
@@ -40,18 +40,31 @@ export const StoreThemeProvider: React.FC<StoreThemeProviderProps> = ({ children
 		setThemeName(theme);
 	};
 
-	console.log({ themeJson });
+	function parseAndAdjustTheme(themeJsonString: string) {
+		try {
+			const parsed = JSON.parse(themeJsonString);
 
-	const theme = createTheme(JSON.parse(themeJson));
+			if (parsed.typography && parsed.typography.fontFamily === 'publicaSans.style.fontFamily') {
+				parsed.typography.fontFamily = publicaSans.style.fontFamily;
+			}
+
+			return parsed;
+		} catch (error) {
+			console.error('Erro ao fazer parse do themeJson:', error);
+			return {};
+		}
+	}
+
+	const muiThemeConfig = themeJson ? parseAndAdjustTheme(themeJson) : {};
+	const theme = createTheme(muiThemeConfig);
 
 	const fetchBanners = async () => {
 		const banners = await ThemeApi.fetchBanners();
-
 		return banners;
 	};
 
 	return (
-		<StoreThemeContext.Provider value={{ theme: 'light', toggleTheme, fetchBanners }}>
+		<StoreThemeContext.Provider value={{ theme: themeName, toggleTheme, fetchBanners }}>
 			<SessionProvider>
 				<ThemeProvider theme={theme}>
 					<CssBaseline enableColorScheme={true} />

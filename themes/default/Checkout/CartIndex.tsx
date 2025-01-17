@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import CartPage from '@/components/Checkout/Cart/CartPage';
+import CartPage from '@/components/themes/default/Checkout/Cart/CartPage';
 import { AccountAddressProvider } from '@/contexts/AddressContext';
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
 import { CartProvider } from '@/contexts/CartContext';

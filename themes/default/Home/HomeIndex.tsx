@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 
-import Carousel from '@/components/CarouselDefault';
-import ServiceList from '@/components/ServiceList';
-import ProductSlider from '@/components/ProductSlider';
-import ProductList from '@/components/ProductList';
-import PromotionalBanner from '@/components/PromotionalBanner';
-import PromotionalBanner2 from '@/components/PromotionalBanner2';
-import ModalNewsletter from '@/components/ModalNewsletter';
+import Carousel from '@/components/themes/default/CarouselDefault';
+import ServiceList from '@/components/themes/default/ServiceList';
+import ProductSlider from '@/components/themes/default/ProductSlider';
+import ProductList from '@/components/themes/default/ProductList';
+import PromotionalBanner from '@/components/themes/default/PromotionalBanner';
+import PromotionalBanner2 from '@/components/themes/default/PromotionalBanner2';
+import ModalNewsletter from '@/components/themes/default/ModalNewsletter';
 
 import { useHomeContext } from '@/contexts/HomeContext';
+import MarqueeText from '@/components/themes/default/ScrollingBanner';
 
 const HomeIndex = () => {
 	const { home } = useHomeContext();

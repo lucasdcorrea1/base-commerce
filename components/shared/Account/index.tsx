@@ -4,7 +4,7 @@ import { ArrowBack, HomeOutlined, LogoutOutlined, PersonOutlineOutlined, Shoppin
 import { signOut } from 'next-auth/react';
 import { useTheme } from '@mui/material/styles';
 
-import Address from '@/components/Account/Address';
+import Address from '@/components/shared/Account/Address';
 import Orders from './Orders';
 import AccountDetails from './AccountDetails';
 

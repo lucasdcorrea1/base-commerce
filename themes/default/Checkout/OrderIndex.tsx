@@ -1,6 +1,6 @@
 import React from 'react';
 
-import OrdePage from '@/components/Checkout/Order/OrdePage';
+import OrdePage from '@/components/themes/default/Checkout/Order/OrdePage';
 
 const OrderIndex = () => {
 	return (
