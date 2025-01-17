@@ -20,10 +20,11 @@ const MarqueeText: React.FC = () => {
 	const factor = 1.5;
 	const duration = 10 * bannerList.length;
 
+	const duplicatedBanners = [...bannerList, ...bannerList];
 	return (
 		<ScrollingBanner>
-			<ScrollingContent bannerCount={bannerList.length} factor={factor} duration={duration}>
-				{bannerList.map((banner, i) => (
+			<ScrollingContent bannerCount={duplicatedBanners.length} factor={factor} duration={duration}>
+				{duplicatedBanners.map((banner, i) => (
 					<ScrollingItem key={i}>{banner.description}</ScrollingItem>
 				))}
 			</ScrollingContent>
