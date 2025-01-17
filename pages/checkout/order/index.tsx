@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContexts';
-import Loading from '@/components/Loading';
+import Loading from '@/components/themes/default/Loading';
 
 const OrderPage: React.FC = () => {
 	const context = React.useContext(ThemeContext);

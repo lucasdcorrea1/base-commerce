@@ -4,7 +4,7 @@ import type { AppProps } from 'next/app';
 import './style.css';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
-import LoadingScreen from '@/components/LoadingScreen';
+import LoadingScreen from '@/components/themes/default/LoadingScreen';
 
 function MyApp({ Component, pageProps }: AppProps) {
 	const router = useRouter();

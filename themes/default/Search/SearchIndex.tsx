@@ -5,7 +5,7 @@ import { Grid, Button, Typography } from '@mui/material';
 
 import { useProductContext } from '@/contexts/ProductContext';
 
-import ProductList from '@/components/ProductList';
+import ProductList from '@/components/themes/default/ProductList';
 
 import MuiContainer from '@/components/shared/MuiContainer';
 import { MuiBox, MuiGridEmptySpace, MuiTextField } from './style';

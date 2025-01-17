@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { CheckoutProvider } from '@/contexts/CheckoutContext';
-import AccountPage from '@/components/Checkout/Account/AccountPage';
+import AccountPage from '@/components/themes/default/Checkout/Account/AccountPage';
 import { AccountAddressProvider } from '@/contexts/AddressContext';
 
 const AccountIndex = () => {

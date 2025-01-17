@@ -1,5 +1,5 @@
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, IconButton, Typography } from '@mui/material';
-import MuiContainer from '../shared/MuiContainer';
+import MuiContainer from '../../../shared/MuiContainer';
 import { styled } from '@mui/material/styles';
 
 export const TitleFilter = styled(Typography)`
