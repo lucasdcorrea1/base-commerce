@@ -29,9 +29,7 @@ export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children 
 		const response = await ThemeApi.fetchTheme(company);
 		const themeName = response.themeName;
 
-		console.log({ company });
-
-		if (company == 'Company One') {
+		if (themeName == 'Light Theme') {
 			setTheme('default');
 		} else {
 			setTheme('neon');
@@ -42,6 +40,7 @@ export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children 
 	useEffect(() => {
 		fetchTheme();
 	}, []);
+
 	const value = { theme, setTheme, toggleTheme, fetchTheme, themeJson };
 
 	return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
