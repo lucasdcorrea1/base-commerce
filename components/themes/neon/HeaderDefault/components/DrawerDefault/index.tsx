@@ -23,7 +23,7 @@ import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import { Typography, useTheme } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Close } from '@mui/icons-material';
-import { useStoreTheme } from '@/themes/neon/Provider/ThemeProvider';
+import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
 import { Item, Menu, SubItem } from '@/models/HeaderInterface';
 
 type DrawerDefaultProps = {

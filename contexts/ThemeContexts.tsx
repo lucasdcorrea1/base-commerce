@@ -17,7 +17,7 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children }) => {
-	const [theme, setTheme] = useState<string>('neon');
+	const [theme, setTheme] = useState<string>('default');
 	const [themeJson, setThemeJson] = useState<any>('{}');
 	const company = process.env.NEXT_PUBLIC_SHOP_NAME || 'defaultCompany';
 
@@ -29,11 +29,11 @@ export const ThemeProvider: FunctionComponent<ThemeProviderProps> = ({ children 
 		const response = await ThemeApi.fetchTheme(company);
 		const themeName = response.themeName;
 
-		if (themeName == 'Light Theme') {
-			setTheme('default');
-		} else {
-			setTheme('neon');
-		}
+		// if (themeName == 'Light Theme') {
+		// 	setTheme('default');
+		// } else {
+		// 	setTheme('neon');
+		// }
 		setThemeJson(response.themeJsonData.toString());
 	};
 

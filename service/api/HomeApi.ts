@@ -1,27 +1,19 @@
 // HomeApi.ts
 
 import { Banner } from '@/models/BannerInterface';
-import { HomePage } from '@/models/HomeInterface';
+
 import { Product } from '@/models/ProductInterface';
 import { api } from './Api';
 
 class HomeApi {
-	static async fetchHomePage(): Promise<HomePage> {
+	static async fetchHomePageStructure(companyName: string): Promise<any> {
 		// Simulação de uma chamada de API para buscar dados do SEO
-		return new Promise(resolve => {
-			setTimeout(() => {
-				resolve({
-					seo: {
-						title: 'Home',
-						description: 'Descrição da Home',
-						keywords: ['Home', 'SEO', 'React'],
-					},
-					shopName: 'Loja do React',
-					products: [],
-					banners: [],
-				});
-			}, 200); // Simula uma chamada de API assíncrona
-		});
+
+		const {
+			data: { data },
+		} = await api.get(`/company/${companyName}`);
+
+		return data;
 	}
 
 	static async fetchProducts(): Promise<Product[]> {
@@ -44,10 +36,10 @@ class HomeApi {
 	}
 
 	// Example function to demonstrate the loading priority
-	static async loadHomePageData() {
+	static async loadHomePageData(companyName: string) {
 		try {
 			// Load SEO data first due to its priority
-			const homePage = this.fetchHomePage();
+			const homePage = this.fetchHomePageStructure(companyName);
 			alert('SEO Data Loaded:');
 
 			// After SEO data, load products and banners in parallel since they are less critical

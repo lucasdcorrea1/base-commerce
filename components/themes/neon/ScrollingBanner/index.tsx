@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollingBanner, ScrollingContent, ScrollingItem } from './style';
 
-import { useStoreTheme } from '@/themes/neon/Provider/ThemeProvider';
+import { useStoreTheme } from '@/themes/default/Provider/ThemeProvider';
 import { Banner } from '@/models/BannerInterface';
 
 const MarqueeText: React.FC = () => {
