@@ -15,8 +15,15 @@ interface HomeContextType {
 const HomeContext = createContext<HomeContextType | undefined>(undefined);
 
 export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+	const company = process.env.NEXT_PUBLIC_SHOP_NAME || 'defaultCompany';
+
 	const [home, setHome] = useState<HomePage>({
-		seo: { title: '', description: '', keywords: [] },
+		seo: {
+			title: '',
+			description: '',
+			keywords: [],
+		},
+		components: [],
 		shopName: '',
 		products: [],
 		banners: [],
@@ -26,10 +33,15 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	const [loadingProducts, setLoadingProducts] = useState<boolean>(true);
 	const [loadingBanners, setLoadingBanners] = useState<boolean>(true);
 
-	const fetchHomePage = async () => {
+	const fetchHomePageStructure = async () => {
 		setLoading(true);
-		const homePage = await HomeApi.fetchHomePage();
-		setHome(homePage);
+		const homePage = await HomeApi.fetchHomePageStructure(company);
+
+		setHome(prevState => ({
+			...prevState,
+			components: JSON.parse(homePage.templateJsonData),
+		}));
+
 		setLoading(false);
 	};
 	const fetchProducts = async () => {
@@ -52,7 +64,7 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	};
 
 	const fetchHomeData = () => {
-		fetchHomePage().then(() => {
+		fetchHomePageStructure().then(() => {
 			fetchProducts();
 			// fetchBanners();
 		});
@@ -61,6 +73,10 @@ export const HomeProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	useEffect(() => {
 		fetchHomeData();
 	}, []);
+
+	useEffect(() => {
+		console.log({ home });
+	}, [home]);
 
 	if (loading) {
 		return <Loading />;

@@ -1,0 +1,49 @@
+// componentsMap.js
+import CarouselDefault from '@/components/themes/default/CarouselDefault';
+import ServiceListDefault from '@/components/themes/default/ServiceList';
+import ProductSliderDefault from '@/components/themes/default/ProductSlider';
+import ProductListDefault from '@/components/themes/default/ProductList';
+import PromotionalBannerDefault from '@/components/themes/default/PromotionalBanner';
+import PromotionalBanner2Default from '@/components/themes/default/PromotionalBanner2';
+import ModalNewsletterDefault from '@/components/themes/default/ModalNewsletter';
+import MarqueeTextDefault from '@/components/themes/default/ScrollingBanner';
+
+import CarouselNeon from '@/components/themes/neon/CarouselDefault';
+import ServiceListNeon from '@/components/themes/neon/ServiceList';
+import ProductSliderNeon from '@/components/themes/neon/ProductSlider';
+import ProductListNeon from '@/components/themes/neon/ProductList';
+import PromotionalBannerNeon from '@/components/themes/neon/PromotionalBanner';
+import PromotionalBanner2Neon from '@/components/themes/neon/PromotionalBanner2';
+import ModalNewsletterNeon from '@/components/themes/neon/ModalNewsletter';
+import MarqueeTextNeon from '@/components/themes/neon/ScrollingBanner2';
+
+const componentsMap: any = {
+	default: {
+		ModalNewsletter: ModalNewsletterDefault,
+		Carousel: CarouselDefault,
+		ServiceList: ServiceListDefault,
+		ProductSlider: ProductSliderDefault,
+		ProductList: ProductListDefault,
+		PromotionalBanner: PromotionalBannerDefault,
+		PromotionalBanner2: PromotionalBanner2Default,
+		ScrollingBanner: MarqueeTextDefault,
+	},
+	neon: {
+		ModalNewsletter: ModalNewsletterNeon,
+		Carousel: CarouselNeon,
+		ServiceList: ServiceListNeon,
+		ProductSlider: ProductSliderNeon,
+		ProductList: ProductListNeon,
+		PromotionalBanner: PromotionalBannerNeon,
+		PromotionalBanner2: PromotionalBanner2Neon,
+		ScrollingBanner: MarqueeTextNeon,
+	},
+};
+
+export type ComponentsMapType = {
+	[theme: string]: {
+		[componentName: string]: React.ComponentType<any>;
+	};
+};
+
+export default componentsMap;

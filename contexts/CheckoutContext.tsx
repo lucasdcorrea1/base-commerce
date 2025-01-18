@@ -68,9 +68,6 @@ export const CheckoutProvider: React.FC<{ children: ReactNode }> = ({ children }
 		showAlert(`Item adicionado ao carrinho com sucesso.`, 'success');
 	};
 
-	useEffect(() => {
-		console.log({ loading });
-	}, [loading]);
 	const removeCheckoutItem = (itemId: number) => {
 		const newItems = checkoutState.items.filter((item: CartItem) => item.id !== itemId);
 		setCheckoutState({ ...checkoutState, items: newItems });

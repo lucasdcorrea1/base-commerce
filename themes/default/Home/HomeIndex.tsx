@@ -1,35 +1,87 @@
-import React, { useEffect, useState } from 'react';
-
-import Carousel from '@/components/themes/default/CarouselDefault';
-import ServiceList from '@/components/themes/default/ServiceList';
-import ProductSlider from '@/components/themes/default/ProductSlider';
-import ProductList from '@/components/themes/default/ProductList';
-import PromotionalBanner from '@/components/themes/default/PromotionalBanner';
-import PromotionalBanner2 from '@/components/themes/default/PromotionalBanner2';
-import ModalNewsletter from '@/components/themes/default/ModalNewsletter';
+// src/pages/Home/HomeIndex.tsx
+import React, { useState, useCallback } from 'react';
 
 import { useHomeContext } from '@/contexts/HomeContext';
-import MarqueeText from '@/components/themes/default/ScrollingBanner';
 
-const HomeIndex = () => {
+import ModalNewsletterDefault from '@/components/themes/default/ModalNewsletter';
+import ModalNewsletterNeon from '@/components/themes/neon/ModalNewsletter';
+import { ComponentConfig, Theme } from '@/models/HomeInterface';
+import componentsMap from '@/components/componentsMap';
+
+const HomeIndex: React.FC = () => {
 	const { home } = useHomeContext();
 
-	const { products } = home;
+	const [openModalNewsletter, setOpenModalNewsletter] = useState(true);
 
-	const [openModalNewsletter, setOpenModalNewsletter] = useState(false);
-	const handleCloseModalNewsLetter = () => setOpenModalNewsletter(false);
+	const handleCloseModalNewsLetter = useCallback(() => setOpenModalNewsletter(false), []);
+	const handleOpenModalNewsletter = useCallback(() => setOpenModalNewsletter(true), []);
+
+	const functionMap: { [key: string]: () => void } = {
+		handleCloseModalNewsLetter,
+		handleOpenModalNewsletter,
+	};
+
+	const processProps = (props: { [key: string]: any }, theme: Theme) => {
+		const processedProps: { [key: string]: any } = {};
+
+		Object.entries(props).forEach(([key, value]) => {
+			if (typeof value === 'string') {
+				if (value.startsWith('home.')) {
+					const keys = value.split('.').slice(1);
+					let propValue: any = home;
+					keys.forEach(k => {
+						propValue = propValue ? propValue[k] : undefined;
+					});
+					processedProps[key] = propValue;
+				} else if (functionMap[value]) {
+					processedProps[key] = functionMap[value];
+				} else {
+					processedProps[key] = value;
+				}
+			} else {
+				processedProps[key] = value;
+			}
+		});
+
+		return processedProps;
+	};
+
+	const renderComponent = (component: ComponentConfig, index: number) => {
+		const theme: Theme = component.theme || 'default';
+		const Component = componentsMap[theme][component.type];
+
+		if (!Component) {
+			console.warn(`Componente "${component.type}" não encontrado no tema "${theme}".`);
+			return null;
+		}
+
+		const processedProps = processProps(component.props, theme);
+
+		return <Component key={index} {...processedProps} />;
+	};
+
+	const modalNewsletterDefaultConfig = home.components.find(
+		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'default'
+	);
+
+	const modalNewsletterNeonConfig = home.components.find(
+		(component: any) => component.type === 'ModalNewsletter' && component.theme === 'neon'
+	);
 
 	return (
 		<>
-			<ModalNewsletter open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />
-			<Carousel />
-			<ServiceList />
-			<ProductSlider products={products} title="Promoção Verão 2022" />
-			<ProductSlider products={products} title="Black Friday" />
-			<PromotionalBanner src="/assets/images/banners/promo_01.jpg" />
-			<ProductList xs={6} priority="component" products={products} title="Mais vendidos" maxItems={6} />
-			<PromotionalBanner2 src="https://bazaar.ui-lib.com/assets/images/products/bg-gradient.png" />
-			<PromotionalBanner src="/assets/images/banners/promo_02.jpeg" />
+			{modalNewsletterDefaultConfig && <ModalNewsletterDefault open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />}
+
+			{modalNewsletterNeonConfig && <ModalNewsletterNeon open={openModalNewsletter} onClose={handleCloseModalNewsLetter} />}
+
+			{/* Renderização Dinâmica dos Componentes Excluindo ModalNewsletter */}
+			{home.components
+				.filter(
+					(component: any) =>
+						component.type !== 'ModalNewsletter' ||
+						(component.type === 'ModalNewsletter' && component.theme !== 'default' && component.theme !== 'neon')
+				)
+				.map((component: any, index: any) => renderComponent(component, index))}
 		</>
 	);
 };
