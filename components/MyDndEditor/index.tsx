@@ -1,13 +1,15 @@
 // MyDndEditor.tsx
 
 import { useDynamicContext } from '@/contexts/DynamicContext';
+import { Button } from '@mui/material';
 import React, { useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { visiblePropsMap } from '../componentsMap';
 
 // 1) Mocks de componentes disponíveis - observe que alguns já têm props
 const availableBlocks = [
 	{
-		id: 'ModalNewsletter-default',
+		id: 'Alerta Informações',
 		type: 'ModalNewsletter',
 		theme: 'default',
 		props: {
@@ -16,50 +18,21 @@ const availableBlocks = [
 		},
 	},
 	{
-		id: 'Carousel-default',
+		id: 'Carousel de Imagens',
 		type: 'Carousel',
 		theme: 'default',
 		props: {},
 	},
 	{
-		id: 'Carousel-neon',
-		type: 'Carousel',
-		theme: 'neon',
-		props: {},
-	},
-	{
-		id: 'ServiceList-default',
+		id: 'Lista de serviços',
 		type: 'ServiceList',
 		theme: 'default',
 		props: {},
 	},
 	{
-		id: 'ServiceList-neon',
-		type: 'ServiceList',
-		theme: 'neon',
-		props: {},
-	},
-	{
-		id: 'ProductSlider-default',
-		type: 'ProductSlider',
-		theme: 'default',
-		props: {
-			title: 'Promoção Verão 2025',
-			products: 'home.products',
-		},
-	},
-	{
-		id: 'PromotionalBanner-default',
-		type: 'PromotionalBanner',
-		theme: 'default',
-		props: {
-			src: '/assets/images/banners/promo_01.jpg',
-		},
-	},
-	{
-		id: 'ProductList-neon',
+		id: 'Lista de Produtos',
 		type: 'ProductList',
-		theme: 'neon',
+		theme: 'default',
 		props: {
 			xs: 6,
 			title: 'Mais vendidos',
@@ -69,23 +42,32 @@ const availableBlocks = [
 		},
 	},
 	{
-		id: 'PromotionalBanner2-neon',
+		id: 'Slider de Produtos',
+		type: 'ProductSlider',
+		theme: 'default',
+		props: {
+			title: 'Promoção Verão 2025',
+			products: 'home.products',
+		},
+	},
+	{
+		id: 'Banner Promocional',
+		type: 'PromotionalBanner',
+		theme: 'default',
+		props: {
+			src: '/assets/images/banners/promo_01.jpg',
+		},
+	},
+	{
+		id: 'Banner Promocional 2',
 		type: 'PromotionalBanner2',
-		theme: 'neon',
+		theme: 'default',
 		props: {
 			src: 'https://bazaar.ui-lib.com/assets/images/products/bg-gradient.png',
 		},
 	},
 	{
-		id: 'PromotionalBanner-neon',
-		type: 'PromotionalBanner',
-		theme: 'neon',
-		props: {
-			src: '/assets/images/banners/promo_02.jpeg',
-		},
-	},
-	{
-		id: 'ScrollingBanner-default',
+		id: 'Scroll Banner',
 		type: 'ScrollingBanner',
 		theme: 'default',
 		props: {},
@@ -113,6 +95,7 @@ export default function MyDndEditor() {
 
 			// Clona para não afetar a "paleta"
 			const newBlock = {
+				id: block.id,
 				type: block.type,
 				theme: block.theme,
 				props: { ...block.props },
@@ -178,98 +161,28 @@ export default function MyDndEditor() {
 	const renderPropsForm = (block: any, index: number) => {
 		const { type, props } = block;
 
-		// Exemplo simples: dependendo do type, exibimos inputs específicos
-		switch (type) {
-			case 'ProductSlider':
-				return (
-					<div style={{ marginTop: 8 }}>
-						<label style={{ display: 'block' }}>
-							Title:
-							<input style={{ marginLeft: 4 }} value={props.title || ''} onChange={e => handlePropChange(index, 'title', e.target.value)} />
-						</label>
-						<label style={{ display: 'block' }}>
-							Products:
-							<input
-								style={{ marginLeft: 4 }}
-								value={props.products || ''}
-								onChange={e => handlePropChange(index, 'products', e.target.value)}
-							/>
-						</label>
-					</div>
-				);
+		// Pegamos as props que devem ser exibidas
+		const visibleProps = visiblePropsMap[type] || [];
 
-			case 'PromotionalBanner':
-			case 'PromotionalBanner2':
-				return (
-					<div style={{ marginTop: 8 }}>
-						<label style={{ display: 'block' }}>
-							src:
-							<input style={{ marginLeft: 4 }} value={props.src || ''} onChange={e => handlePropChange(index, 'src', e.target.value)} />
-						</label>
-					</div>
-				);
-
-			case 'ProductList':
-				return (
-					<div style={{ marginTop: 8 }}>
-						<label style={{ display: 'block' }}>
-							title:
-							<input style={{ marginLeft: 4 }} value={props.title || ''} onChange={e => handlePropChange(index, 'title', e.target.value)} />
-						</label>
-						<label style={{ display: 'block' }}>
-							xs:
-							<input style={{ marginLeft: 4 }} value={props.xs || ''} onChange={e => handlePropChange(index, 'xs', e.target.value)} />
-						</label>
-						<label style={{ display: 'block' }}>
-							maxItems:
-							<input
-								style={{ marginLeft: 4 }}
-								type="number"
-								value={props.maxItems || ''}
-								onChange={e => handlePropChange(index, 'maxItems', e.target.value)}
-							/>
-						</label>
-						<label style={{ display: 'block' }}>
-							priority:
-							<input
-								style={{ marginLeft: 4 }}
-								value={props.priority || ''}
-								onChange={e => handlePropChange(index, 'priority', e.target.value)}
-							/>
-						</label>
-						<label style={{ display: 'block' }}>
-							products:
-							<input
-								style={{ marginLeft: 4 }}
-								value={props.products || ''}
-								onChange={e => handlePropChange(index, 'products', e.target.value)}
-							/>
-						</label>
-					</div>
-				);
-
-			case 'ModalNewsletter':
-				return (
-					<div style={{ marginTop: 8 }}>
-						<label style={{ display: 'block' }}>
-							open:
-							<input style={{ marginLeft: 4 }} value={props.open || ''} onChange={e => handlePropChange(index, 'open', e.target.value)} />
-						</label>
-						<label style={{ display: 'block' }}>
-							onClose:
-							<input
-								style={{ marginLeft: 4 }}
-								value={props.onClose || ''}
-								onChange={e => handlePropChange(index, 'onClose', e.target.value)}
-							/>
-						</label>
-					</div>
-				);
-
-			default:
-				// Ex: Carousel, ServiceList, ScrollingBanner...
-				return null;
+		if (visibleProps.length === 0) {
+			// Nenhuma prop visível, então não renderiza nada
+			return null;
 		}
+
+		return (
+			<div style={{ marginTop: 8 }}>
+				{visibleProps.map(propName => (
+					<label style={{ display: 'block' }} key={propName}>
+						{propName}:
+						<input
+							style={{ marginLeft: 4 }}
+							value={props[propName] || ''}
+							onChange={e => handlePropChange(index, propName, e.target.value)}
+						/>
+					</label>
+				))}
+			</div>
+		);
 	};
 
 	return (
@@ -290,6 +203,11 @@ export default function MyDndEditor() {
 							}}
 						>
 							<h3>Blocos Disponíveis</h3>
+							<Button variant="contained" onClick={handleSave}>
+								Salvar Layout
+							</Button>
+							<br />
+							<br />
 							{availableBlocks.map((item, index) => (
 								<Draggable draggableId={item.id} index={index} key={item.id}>
 									{providedDrag => (
@@ -306,7 +224,7 @@ export default function MyDndEditor() {
 												...providedDrag.draggableProps.style,
 											}}
 										>
-											<strong>{item.type}</strong> - <em>{item.theme}</em>
+											<strong>{item.id}</strong>
 										</div>
 									)}
 								</Draggable>
@@ -347,12 +265,12 @@ export default function MyDndEditor() {
 											}}
 										>
 											<p style={{ margin: 0 }}>
-												<strong>{block.type}</strong> - <em>{block.theme}</em>
+												<strong>{block.id}</strong> - <em>{block.theme}</em>
 											</p>
 
 											{/* Seletor de Theme */}
 											<div style={{ marginTop: 8 }}>
-												<label style={{ marginRight: 6 }}>Theme:</label>
+												<label style={{ marginRight: 6 }}>Template:</label>
 												<select value={block.theme} onChange={e => handleThemeChange(index, e.target.value)}>
 													<option value="default">Default</option>
 													<option value="neon">Neon</option>
@@ -362,9 +280,9 @@ export default function MyDndEditor() {
 											{/* Formulário de edição das props de cada tipo */}
 											{renderPropsForm(block, index)}
 
-											<button onClick={() => handleDelete(index)} style={{ marginTop: 8 }}>
+											<Button color="error" onClick={() => handleDelete(index)} style={{ marginTop: 8 }}>
 												Remover
-											</button>
+											</Button>
 										</div>
 									)}
 								</Draggable>
@@ -374,12 +292,6 @@ export default function MyDndEditor() {
 					)}
 				</Droppable>
 			</DragDropContext>
-
-			{/* Coluna de Ações */}
-			<div>
-				<button onClick={handleSave}>Salvar Layout</button>
-				<pre style={{ marginTop: 20 }}>{JSON.stringify(layoutBlocks, null, 2)}</pre>
-			</div>
 		</div>
 	);
 }
