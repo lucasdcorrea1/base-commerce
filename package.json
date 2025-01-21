@@ -32,7 +32,8 @@
 		"react-dom": "^18",
 		"react-multi-carousel": "^2.8.5",
 		"shortid": "^2.2.16",
-		"styled-components": "^6.1.8"
+		"styled-components": "^6.1.8",
+		"uuid": "^11.0.5"
 	},
 	"devDependencies": {
 		"@types/node": "^20",

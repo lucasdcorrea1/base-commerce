@@ -1,39 +1,50 @@
-// PaymentContext.js
+// contexts/DynamicContext.tsx (exemplo)
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import DynamicApi from '@/service/api/DynamicApi';
-import { Component, DynamicComponent } from '@/models/DynamicInterface';
+import { Component } from '@/models/DynamicInterface';
 
 interface DynamicContextType {
-	component: Component[];
-	setComponent: React.Dispatch<React.SetStateAction<Component[]>>;
-	// fetchComponents: (route: string) => Promise<DynamicComponent>;
+	components: Component[]; // Renomeei 'component' -> 'components' para ficar mais claro
+	setComponents: React.Dispatch<React.SetStateAction<Component[]>>;
+	loading: boolean;
+	fetchPageComponents: (slug: string) => Promise<void>;
+	saveTemplate: (template: any) => Promise<void>;
 }
 
 const DynamicContext = createContext<DynamicContextType | undefined>(undefined);
 
-// const getStoredCheckout = () => {
-// 	const stored = localStorage.getItem('checkout');
-// 	return stored ? JSON.parse(stored) : { items: [], stage: CheckoutStage.Browsing, checkout: [] };
-// };
-
 export const DynamicProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [loading, setLoading] = useState<boolean>(false);
-	const [component, setComponent] = useState<Component[]>([{ id: 0, type: '', children: [] }]);
+	const [components, setComponents] = useState<Component[]>([]);
+	const company = process.env.NEXT_PUBLIC_SHOP_NAME || 'defaultCompany';
+	const token = process.env.NEXT_PUBLIC_ASAAS_ACCESS_TOKEN || 'default';
 
-	const fetchComponents = async (route: string) => {
-		setLoading(true);
-		const component = await DynamicApi.loadComponents(route);
-		setComponent(component);
-		setLoading(false);
+	const fetchPageComponents = async (slug: string) => {
+		try {
+			setLoading(true);
+			const fetchedComponents = await DynamicApi.loadComponentsBySlug(slug);
+			setComponents(fetchedComponents);
+		} catch (error) {
+			console.error('Failed to load components data', error);
+		} finally {
+			setLoading(false);
+		}
 	};
 
-	useEffect(() => {
-		const route = typeof window !== 'undefined' ? window.location.pathname : '';
-		fetchComponents(route);
-	}, []);
+	const saveTemplate = async (template: any): Promise<void> => {
+		try {
+			await DynamicApi.saveTemplate(company, template, token);
+		} catch (error) {
+			console.error('Failed to save template', error);
+		}
+	};
 
-	return <DynamicContext.Provider value={{ component, setComponent }}>{children}</DynamicContext.Provider>;
+	return (
+		<DynamicContext.Provider value={{ components, setComponents, loading, fetchPageComponents, saveTemplate }}>
+			{children}
+		</DynamicContext.Provider>
+	);
 };
 
 export const useDynamicContext = () => {
