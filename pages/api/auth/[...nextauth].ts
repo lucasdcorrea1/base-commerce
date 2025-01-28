@@ -13,7 +13,7 @@ export const authOptions: NextAuthOptions = {
 				password: { label: 'Senha', type: 'password' },
 			},
 			async authorize(credentials) {
-				const response = await axios.post('https://apihml.codecrafterrs.com.br/api/v1/auth/login', {
+				const response = await axios.post('https://api.brillify.com.br/api/v1/api/v1/auth/login', {
 					email: credentials?.email,
 					password: credentials?.password,
 				});
