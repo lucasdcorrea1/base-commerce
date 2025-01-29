@@ -31,7 +31,13 @@ const Footer = ({}: FooterProps) => {
 			<MuiContainer>
 				<MuiGridContainer container>
 					<MuiGrid item xs={12} sm={4}>
-						<NextImage src="https://bazaar.ui-lib.com/assets/images/logo.svg" alt="Logo" width={100} height={50} objectFit="contain" />
+						<NextImage
+							src="https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/WhatsApp Image 2025-01-27 at 02.51.32_1011ac76.png"
+							alt="Logo"
+							width={70}
+							height={50}
+							objectFit="contain"
+						/>
 						<MuiTypography variant="subtitle2">
 							A nossa loja tem como principal objetivo vender produtos de qualidade e com preços acessíveis. Acreditamos que a moda é para
 							todos e que todos devem ter acesso a ela. Aproveite nossas ofertas!

@@ -111,7 +111,12 @@ const Header = () => {
 				{isLargeScreen ? (
 					<MuiGridContainer container>
 						<MuiGrid item xs={1}>
-							<NextImage alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
+							<NextImage
+								alt="banner"
+								height={50}
+								width={70}
+								src="https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/WhatsApp Image 2025-01-27 at 02.51.32_1011ac76.png"
+							/>
 						</MuiGrid>
 						<MuiGrid item xs={6} justifyContent="start">
 							<MenuDefault menu={menu} />
@@ -140,7 +145,12 @@ const Header = () => {
 							<DrawerDefault open={drawer} onClose={handleCloseDrawer} menu={menu} />
 						</MuiGrid>
 						<MuiGrid item xs={2} justifyContent="center">
-							<NextImage alt="banner" height={60} width={60} src="https://bazaar.ui-lib.com/assets/images/bazaar-black-sm.svg" />
+							<NextImage
+								alt="banner"
+								height={60}
+								width={60}
+								src="https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/WhatsApp Image 2025-01-27 at 02.51.32_1011ac76.png"
+							/>
 						</MuiGrid>
 						<MuiGrid item xs={5} justifyContent="end">
 							<MuiButton onClick={handleSearch}>
