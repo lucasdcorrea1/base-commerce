@@ -54,6 +54,12 @@ const nextConfig = {
 				port: '',
 				pathname: '/stores/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com',
+				port: '',
+				pathname: '/code-crafterrs-ecommerce-admin-api/**',
+			},
 		],
 	},
 
