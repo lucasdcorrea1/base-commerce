@@ -5,7 +5,7 @@ const nextConfig = {
 	},
 	// Can be safely removed in newer versions of Next.js
 
-	webpack(config) {
+	webpack(config, { isServer, webpack }) {
 		config.resolve.fallback = {
 			// if you miss it, all the other options in fallback, specified
 			// by next.js will be dropped.
@@ -13,6 +13,31 @@ const nextConfig = {
 
 			fs: false, // the solution
 		};
+
+		if (!isServer) {
+			// Configura o Module Federation manualmente
+			config.plugins.push(
+				new webpack.container.ModuleFederationPlugin({
+					name: 'hostApp', // Nome do host
+					remotes: {
+						brillify: 'brillify@http://localhost:3000/remoteEntry.js', // Nome e URL do remote
+					},
+					shared: {
+						react: {
+							singleton: true,
+							eager: true,
+							requiredVersion: false,
+						},
+						'react-dom': {
+							singleton: true,
+							eager: true,
+							requiredVersion: false,
+						},
+						// Adicione outras dependências compartilhadas conforme necessário
+					},
+				})
+			);
+		}
 
 		return config;
 	},
