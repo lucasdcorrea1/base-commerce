@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# base-commerce
 
-## Getting Started
+[![Next.js](https://img.shields.io/badge/Next.js-14-000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![MUI](https://img.shields.io/badge/MUI-5-007FFF?logo=mui&logoColor=white)](https://mui.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-First, run the development server:
+**Base Commerce v1** — Next.js 14 foundation for CodeCrafterrs e-commerce projects. Ships with authentication (NextAuth), drag-and-drop interactions, MUI design tokens, PDF generation, and Brazilian CPF/CNPJ validation out of the box.
+
+## Highlights
+
+- **Next.js 14** with both App Router (`app/`) and Pages Router (`pages/`).
+- **NextAuth.js** for authentication flows.
+- **Material UI 5** + **styled-components** for theming.
+- **react-dnd + react-beautiful-dnd + react-multi-carousel** for interactive UX.
+- **pdf-lib** for in-browser PDF generation.
+- **cpf-cnpj-validator** for Brazilian document validation.
+
+## Getting started
 
 ```bash
+git clone https://github.com/lucasdcorrea1/base-commerce.git
+cd base-commerce
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Script             | What it does                              |
+| ------------------ | ----------------------------------------- |
+| `npm run dev`      | Starts Next.js in development mode.       |
+| `npm run build`    | Builds the production bundle.             |
+| `npm start`        | Serves the production build.              |
+| `npm run lint`     | Runs `next lint`.                         |
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+Create a `.env.local` at the project root (git-ignored):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=replace-with-a-strong-random-secret
+NEXT_PUBLIC_API_URL=https://api.example.com
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+.
+├── app/             # Next.js App Router
+├── pages/           # Legacy Pages Router routes
+├── components/      # Reusable UI components
+├── contexts/        # React Context providers
+├── models/          # Domain models
+├── public/          # Static assets
+├── service/         # API clients
+├── themes/          # MUI theme overrides
+├── types/           # TypeScript types
+└── utils/           # Helpers
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+**Lucas Damas Correa**
+- GitHub: [@lucasdcorrea1](https://github.com/lucasdcorrea1)
+- LinkedIn: [lucas-damas](https://www.linkedin.com/in/lucas-damas/)
+
+Released under the [MIT License](LICENSE).
